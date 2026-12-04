@@ -1,0 +1,104 @@
+# 强化学习：问题、方法与持续学习智能体
+
+> 温颖的强化学习课程，共 26 章，分表格方法、近似与现代智能体、持续强化学习三部分。每章有逐页课件、配套阅读稿、课件 PDF、实验代码与强化学习研究地图。
+
+作者：温颖（Ying Wen），上海交通大学人工智能学院。语言：中文。版本：2026-12-05（本站构建日期）。网址：https://yingwen.io/rl-course/
+
+每章的阅读稿是一张 HTML 页，公式以 KaTeX 渲染，页内同时带 MathML 与 TeX 注记。[llms-full.txt](https://yingwen.io/rl-course/llms-full.txt) 是全部阅读稿的纯文本合集，公式保留为 TeX。
+
+## 课程导论
+
+- [第 0 章 课程导论](https://yingwen.io/rl-course/reading/chapter-00.html): 课程导论与阅读路径：全课三部分结构、课件与阅读稿同步使用方法、教材与课程对照。
+
+## 第一部分 表格方法
+
+- [第 1 章 强化学习的基本问题](https://yingwen.io/rl-course/reading/chapter-01.html): 第 1 章讲强化学习的基本问题：心智与世界、以绝对控制权划定智能体与环境边界（含机械臂动作层次）、奖励与回报目标、预测控制与规划，主算例是企鹅冰面上的两步任务。
+- [第 2 章 多臂赌博机](https://yingwen.io/rl-course/reading/chapter-02.html): 第 2 章讲多臂赌博机：动作只影响当次结果时的探索与利用。内容包括动作价值与累计遗憾、增量估计、ε-贪心与乐观初值、UCB、梯度赌博机、汤普森采样、非平稳奖励与上下文赌博机。
+- [第 3 章 有限马尔可夫决策过程](https://yingwen.io/rl-course/reading/chapter-03.html): 第 3 章讲有限马尔可夫决策过程：马尔可夫性质、策略与回报、状态价值与 Bellman 期望方程、动作价值与最优策略、有限期决策、回报准则与奖励塑形。主算例是泥地格子。
+- [第 4 章 动态规划](https://yingwen.io/rl-course/reading/chapter-04.html): 第 4 章讲动态规划：模型已知时求解 Bellman 方程。内容包括迭代策略评价、Bellman 算子的收缩与误差界、策略改进定理、策略迭代、价值迭代、广义策略迭代与异步动态规划。
+- [第 5 章 蒙特卡洛与时序差分预测](https://yingwen.io/rl-course/reading/chapter-05.html): 第 5 章讲模型未知时的预测：蒙特卡洛与 TD(0)，自举偏差与采样方差，有限样本下的预测误差，批量 MC 与批量 TD，以及 DP、MC 与 TD 的统一视角。
+- [第 6 章 动作价值控制与离策略学习](https://yingwen.io/rl-course/reading/chapter-06.html): 第 6 章讲动作价值控制与离策略学习：行为策略与目标策略，SARSA 与 Expected SARSA，Q-learning，蒙特卡洛控制，逐决策重要性采样，最大化偏差与 Double Q-learning。
+- [第 7 章 多步学习与资格迹](https://yingwen.io/rl-course/reading/chapter-07.html): 第 7 章讲多步学习与资格迹：多步回报与自举，λ-回报，资格迹，在线更新与前向等价，以及动作价值与离策略多步学习。
+- [第 8 章 模型学习与规划](https://yingwen.io/rl-course/reading/chapter-08.html): 第 8 章讲模型学习与规划：转移模型与 Bellman 更新，Dyna-Q 与模拟经验，优先扫描与搜索控制，后台规划与决策时搜索，模型覆盖与多步误差，以及模型过时与探索奖励（Dyna-Q+）。
+
+## 第二部分 近似与现代智能体
+
+- [第 9 章 价值函数逼近](https://yingwen.io/rl-course/reading/chapter-09.html): 第 9 章讲价值函数逼近：梯度 MC 与半梯度 TD，线性 TD 的固定点与收敛，致命三元组，参数资格迹，LSTD、梯度 TD 与强调 TD，观测混叠与状态抽象，以及换成神经网络。
+- [第 10 章 深度价值学习](https://yingwen.io/rl-course/reading/chapter-10.html): 第 10 章讲深度价值学习：朴素网络 Q 学习为何不稳定，经验回放与目标网络，拟合 Q 迭代，Double DQN 及其他改进，Ape-X 与 R2D2，难探索游戏，数据效率与评价方法。
+- [第 11 章 策略梯度与行动者–评论者](https://yingwen.io/rl-course/reading/chapter-11.html): 第 11 章讲策略梯度与行动者–评论者：策略梯度定理，REINFORCE，基线与 GAE，TRPO 与 PPO，确定性策略梯度、DDPG、TD3，最大熵方法与 SAC。
+- [第 12 章 经验覆盖、模型规划与大规模训练](https://yingwen.io/rl-course/reading/chapter-12.html): 第 12 章讲经验覆盖、模型规划与大规模训练：固定数据下的策略改进，一步模型与多步预测误差，规划窗口，并行采样与策略滞后，推理与训练资源，自对弈。
+- [第 13 章 大语言环境下的强化学习](https://yingwen.io/rl-course/reading/chapter-13.html): 第 13 章共 12 节，系统讲述大语言环境下的强化学习：语言多尺度 MDP、预训练先验与锐化–发现边界、偏好对齐、长思维链与工具信用、测试时扩展、异步回流、多角色耦合、多模态、网络架构与扩展律、多智能体、递归自我改进与评测边界。
+- [大语言环境下的强化学习 · 第 13 章补充推导](https://yingwen.io/rl-course/reading/ch13/derivations.html): 第 13 章的补充推导：消息的行动价值估计、代理评分偏差校正、MC 投影与 TD 固定点、消息的策略梯度、KL 分解与估计量、元梯度、有限预算下探测与沿用记忆的价值等。
+- [大语言环境下的强化学习 · 公开基准数据](https://yingwen.io/rl-course/reading/ch13/jagged-data.html): 第 13 章公开基准数据页：按领域筛选、拖动年份，查看并下载大语言环境能力演进与行业增速基准数据。
+- [第 14 章 物理环境下的强化学习](https://yingwen.io/rl-course/reading/chapter-14.html): 第 14 章共 11 节，讲述物理环境下的强化学习：物理接口与接触动力学、有限工时目标、感知与奖励验证、模仿学习与生成式策略、真机后训练、仿实迁移与特权蒸馏、分层全身控制、技能编排、硬安全适应与无重置持续飞轮。
+- [物理环境下的强化学习 · 第 14 章研究来源](https://yingwen.io/rl-course/reading/ch14/research-sources.html): 第 14 章的研究来源整理，按真机试错、仿实迁移、视频与人体示范、语言指令与跨身体策略、失败与持续运行等主题列出 2016–2026 年的物理环境强化学习工作。
+
+## 第三部分 持续强化学习
+
+- [第 15 章 持续学习器与全程回报](https://yingwen.io/rl-course/reading/chapter-15.html): 第 15 章是持续强化学习部分的起点：评价对象从策略换成学习器，计算一段全生命期的全程回报，比较全生命期与遗憾等评价量，并讨论奖励与问题的来源。
+- [第 16 章 平均奖励与差分价值](https://yingwen.io/rl-course/reading/chapter-16.html): 第 16 章讲没有终点的持续任务：用平均奖励给策略打分，差分价值与差分动作价值，相对价值迭代，差分 TD 与差分 Q 学习，率估计误差与平均奖励策略梯度。
+- [第 17 章 流式学习与在线信用分配](https://yingwen.io/rl-course/reading/chapter-17.html): 第 17 章讲经验只读一遍时的流式学习：资格迹把后来的误差写回早先的预测，回放与资格迹的比较，真在线 TD 与期望迹，离策略数据，深度网络上的单步更新与实时期限。
+- [第 18 章 智能体状态的充分性](https://yingwen.io/rl-course/reading/chapter-18.html): 第 18 章讲智能体状态的充分性：观测混叠的预测代价，控制需要区分哪些历史，近似信息状态公理与充分性判据，递推维护与最粗分组，以及充分性相对于用途。
+- [第 19 章 通用价值函数与预测知识](https://yingwen.io/rl-course/reading/chapter-19.html): 第 19 章讲通用价值函数（GVF）与预测知识：预测问题的三项规格，GVF 的 Bellman 方程，一条转移上的多项 TD 更新，离策略与 GQ(λ)，预测问题的提出、筛选与控制用途。
+- [第 20 章 在线状态构造与快慢表示](https://yingwen.io/rl-course/reading/chapter-20.html): 第 20 章讲在线状态构造与快慢表示：以测试概率为状态坐标，用下一步预测训练状态，预测误差沿递推训练编码器，控制误差与共享编码器上的干扰，候选记忆的充分性。
+- [第 21 章 技能与时间抽象](https://yingwen.io/rl-course/reading/chapter-21.html): 第 21 章讲技能与时间抽象：技能的定义与执行，时长不同的调用怎样比较，调用途中的学习，内部策略与停止规则的学习，子目标从哪里来，技能值不值得保留。
+- [第 22 章 技能模型与规划](https://yingwen.io/rl-course/reading/chapter-22.html): 第 22 章讲技能模型与规划：从完成的调用学习技能的后果，跨步备份与策略改进，有限计分窗与 Dyna 规划，模型误差扩展与短截断展开，子目标模型与奖励改变后的复用。
+- [第 23 章 元学习与持续可塑性](https://yingwen.io/rl-course/reading/chapter-23.html): 第 23 章讲元学习与持续可塑性：用后续反馈调步长，逐坐标步长，规则改变行为时的元梯度，外层准则由谁定，跨环境发现更新规则，长全生命期中的可塑性保持。
+- [第 24 章 整体智能体架构](https://yingwen.io/rl-course/reading/chapter-24.html): 第 24 章讲整体智能体架构：聚焦六部件闭环耦合动力学、非加性干扰机理、全生命期回报逐步分解与配对比较，以及智能体架构与世界模型对照。
+- [第 25 章 知识的维护、检验与更新](https://yingwen.io/rl-course/reading/chapter-25.html): 第 25 章讲知识的维护、检验与更新：旧估计何时仍能排序，何时值得花真实步数探测，预测失准时再校准还是细分，练习时间的分配，一笔误差写到哪里。
+- [第 26 章 持续强化学习的基准设计与全生命期评价](https://yingwen.io/rl-course/reading/chapter-26.html): 第 26 章讲持续强化学习的基准设计与全生命期评价：配对全生命期差，现有基准能分辨哪些能力，公共挑战，基准规格，配对全生命期协议与机制归因，以及第三部分回顾。
+
+## 附录
+
+- [附录 读公式时需要的几种推理](https://yingwen.io/rl-course/reading/prerequisites.html): 附录。读本课公式时常用的几种推理：分清真值、估计与更新目标，用条件期望把求和变成采样，固定点与一次更新的区别，对数导数技巧，以及全课常用符号。
+
+## 强化学习研究地图
+
+- [强化学习研究地图](https://yingwen.io/rl-course/atlas/): 梳理强化学习核心问题维度与解法机制的课程知识图谱，汇总关键文献与开放问题。
+- [研究地图矢量海报 PDF](https://yingwen.io/rl-course/atlas/RL_Orthogonal_Research_Atlas_Poster.pdf): 独立矢量壁挂海报。
+
+## 课件与 PDF
+
+- [逐页课件](https://yingwen.io/rl-course/reader/): 全课逐页课件，按章节编排，每页附文字稿，可从任一页跳到对应的阅读稿小节。
+- [全课课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-all-20261204.pdf): 全部章节的课件合订本。
+- [核心框架课件 PDF](https://yingwen.io/rl-course/pdf/overview.pdf): 覆盖基本问题、表格方法、深度强化学习、语言与物理环境及持续强化学习的独立教学课件。
+- [阅读稿 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-reading-20261205.pdf): 全书阅读稿（二十六章与附录）的整本 PDF，含目录与书签。
+
+## 代码
+
+- [全书代码](https://yingwen.io/rl-course/code/rl-yingwen-code-all-20261203.zip): 各章实验代码的 zip 包。
+
+## 引用
+
+- [CITATION.cff](https://yingwen.io/rl-course/CITATION.cff): Citation File Format 1.2.0。
+- [rl-yingwen-citation-20261205.bib](https://yingwen.io/rl-course/rl-yingwen-citation-20261205.bib): BibTeX 条目。
+
+## Optional
+
+- [全书阅读稿（单页）](https://yingwen.io/rl-course/reading/book.html): 全书阅读稿，把第 0–26 章与附录合在一页，按章按需载入；分章阅读稿加载更快。
+- [第 1 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch01-20261205.pdf)
+- [第 2 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch02-20261205.pdf)
+- [第 3 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch03-20261205.pdf)
+- [第 4 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch04-20261205.pdf)
+- [第 5 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch05-20261205.pdf)
+- [第 6 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch06-20261205.pdf)
+- [第 7 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch07-20261205.pdf)
+- [第 8 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch08-20261205.pdf)
+- [第 9 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch09-20261205.pdf)
+- [第 10 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch10-20261205.pdf)
+- [第 11 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch11-20261205.pdf)
+- [第 12 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch12-20261205.pdf)
+- [第 13 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch13-20261205.pdf)
+- [第 14 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch14-20261205.pdf)
+- [第 15 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch15-20261205.pdf)
+- [第 16 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch16-20261205.pdf)
+- [第 17 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch17-20261205.pdf)
+- [第 18 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch18-20261205.pdf)
+- [第 19 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch19-20261205.pdf)
+- [第 20 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch20-20261205.pdf)
+- [第 21 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch21-20261205.pdf)
+- [第 22 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch22-20261205.pdf)
+- [第 23 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch23-20261205.pdf)
+- [第 24 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch24-20261205.pdf)
+- [第 25 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch25-20261205.pdf)
+- [第 26 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch26-20261205.pdf)
