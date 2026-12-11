@@ -1,0 +1,856 @@
+{
+ "built": "2026-12-12T02:56:33",
+ "edition": "正式版",
+ "course_source": "01-完整版课程/rl-course",
+ "course_pdf_pages": 3113,
+ "course_pdf_aligned": true,
+ "reading_pdf_pages": 3232,
+ "overview_pdf_pages": 304,
+ "code": {
+  "chapters": {
+   "1": {
+    "dir": "第01章-强化学习的基本问题",
+    "files": 14,
+    "raw_bytes": 297782,
+    "excluded": [],
+    "zip_bytes": 237994,
+    "where": "dist/code/rl-yingwen-code-ch01-20261210.zip"
+   },
+   "2": {
+    "dir": "第02章-多臂赌博机",
+    "files": 27,
+    "raw_bytes": 432080,
+    "excluded": [],
+    "zip_bytes": 114970,
+    "where": "dist/code/rl-yingwen-code-ch02-20261210.zip"
+   },
+   "3": {
+    "dir": "第03章-有限马尔可夫决策过程",
+    "files": 19,
+    "raw_bytes": 147221,
+    "excluded": [],
+    "zip_bytes": 47419,
+    "where": "dist/code/rl-yingwen-code-ch03-20261203.zip"
+   },
+   "4": {
+    "dir": "第04章-动态规划",
+    "files": 20,
+    "raw_bytes": 498061,
+    "excluded": [],
+    "zip_bytes": 101602,
+    "where": "dist/code/rl-yingwen-code-ch04-20261203.zip"
+   },
+   "5": {
+    "dir": "第05章-蒙特卡洛与时序差分预测",
+    "files": 15,
+    "raw_bytes": 3148284,
+    "excluded": [
+     {
+      "files": 1,
+      "bytes": 3040431,
+      "what": [
+       "assets/sample14-mctd/learning-by-seed.csv"
+      ],
+      "command": "python3 demos/sample14_mctd.py"
+     }
+    ],
+    "zip_bytes": 47474,
+    "where": "dist/code/rl-yingwen-code-ch05-20261203.zip"
+   },
+   "6": {
+    "dir": "第06章-状态-动作价值控制与离策略学习",
+    "files": 45,
+    "raw_bytes": 1011689,
+    "excluded": [],
+    "zip_bytes": 245711,
+    "where": "dist/code/rl-yingwen-code-ch06-20261210.zip"
+   },
+   "7": {
+    "dir": "第07章-多步学习与资格迹",
+    "files": 26,
+    "raw_bytes": 9671642,
+    "excluded": [],
+    "zip_bytes": 3607861,
+    "where": "dist/code/rl-yingwen-code-ch07-20261203.zip"
+   },
+   "8": {
+    "dir": "第08章-模型学习与规划",
+    "files": 85,
+    "raw_bytes": 6032099,
+    "excluded": [
+     {
+      "files": 1,
+      "bytes": 4262890,
+      "what": [
+       "demos/multiscale-results/raw.csv"
+      ],
+      "command": "python3 demos/multiscale_models.py"
+     }
+    ],
+    "zip_bytes": 484643,
+    "where": "dist/code/rl-yingwen-code-ch08-20261203.zip"
+   },
+   "9": {
+    "dir": "第09章-价值函数逼近",
+    "files": 53,
+    "raw_bytes": 1488313,
+    "excluded": [],
+    "zip_bytes": 902059,
+    "where": "dist/code/rl-yingwen-code-ch09-20261210.zip"
+   },
+   "10": {
+    "dir": "第10章-深度价值学习",
+    "files": 88,
+    "raw_bytes": 1626606,
+    "excluded": [],
+    "zip_bytes": 532924,
+    "where": "dist/code/rl-yingwen-code-ch10-20261203.zip"
+   },
+   "11": {
+    "dir": "第11章-策略梯度与行动者–评论者",
+    "files": 93,
+    "raw_bytes": 945800,
+    "excluded": [],
+    "zip_bytes": 535344,
+    "where": "dist/code/rl-yingwen-code-ch11-20261203.zip"
+   },
+   "12": {
+    "dir": "第12章-经验覆盖、模型规划与大规模训练",
+    "files": 59,
+    "raw_bytes": 5604921,
+    "excluded": [
+     {
+      "files": 1,
+      "bytes": 4262890,
+      "what": [
+       "demos/multiscale-results/raw.csv"
+      ],
+      "command": "python3 demos/multiscale_models.py"
+     }
+    ],
+    "zip_bytes": 378819,
+    "where": "dist/code/rl-yingwen-code-ch12-20261203.zip"
+   },
+   "13": {
+    "dir": "第13章-大语言环境下的强化学习",
+    "files": 92,
+    "raw_bytes": 9819206,
+    "excluded": [],
+    "zip_bytes": 2213646,
+    "where": "dist/code/rl-yingwen-code-ch13-20261210.zip"
+   },
+   "14": {
+    "dir": "第14章-物理环境下的强化学习",
+    "files": 50,
+    "raw_bytes": 1451855,
+    "excluded": [],
+    "zip_bytes": 892000,
+    "where": "dist/code/rl-yingwen-code-ch14-20261210.zip"
+   },
+   "15": {
+    "dir": "第15章-持续学习器与全程回报",
+    "files": 149,
+    "raw_bytes": 36267353,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py"
+     }
+    ],
+    "zip_bytes": 7479227,
+    "where": "dist/code/rl-yingwen-code-ch15-20261210.zip"
+   },
+   "16": {
+    "dir": "第16章-平均奖励与差分价值",
+    "files": 128,
+    "raw_bytes": 22623980,
+    "excluded": [
+     {
+      "files": 2,
+      "bytes": 5603966,
+      "what": [
+       "assets/sample14-avg-option/sample14-avg-td-updates.csv",
+       "assets/sample14-avg-option/sample14-option-skill-updates.csv"
+      ],
+      "command": "python3 demos/sample14_average_option.py"
+     }
+    ],
+    "zip_bytes": 4500852,
+    "where": "dist/code/rl-yingwen-code-ch16-20261203.zip"
+   },
+   "17": {
+    "dir": "第17章-流式学习与在线信用分配",
+    "files": 151,
+    "raw_bytes": 45784738,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py"
+     },
+     {
+      "files": 1,
+      "bytes": 9510444,
+      "what": [
+       "assets/course15-traces/training-values.csv"
+      ],
+      "command": "python3 demos/course15_traces.py --out assets/course15-traces"
+     }
+    ],
+    "zip_bytes": 7466317,
+    "where": "dist/code/rl-yingwen-code-ch17-20261203.zip"
+   },
+   "18": {
+    "dir": "第18章-智能体状态与在线构造",
+    "files": 186,
+    "raw_bytes": 46817045,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py"
+     },
+     {
+      "files": 2,
+      "bytes": 5603966,
+      "what": [
+       "assets/sample14-avg-option/sample14-avg-td-updates.csv",
+       "assets/sample14-avg-option/sample14-option-skill-updates.csv"
+      ],
+      "command": "python3 demos/sample14_average_option.py"
+     }
+    ],
+    "zip_bytes": 8905316,
+    "where": "dist/code/rl-yingwen-code-ch18-20261210.zip"
+   },
+   "19": {
+    "dir": "第19章-通用价值函数与预测知识",
+    "files": 147,
+    "raw_bytes": 36436694,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py"
+     }
+    ],
+    "zip_bytes": 7497666,
+    "where": "dist/code/rl-yingwen-code-ch19-20261210.zip"
+   },
+   "20": {
+    "dir": "第20章-选项与时间抽象",
+    "files": 129,
+    "raw_bytes": 22807533,
+    "excluded": [
+     {
+      "files": 2,
+      "bytes": 5603966,
+      "what": [
+       "assets/sample14-avg-option/sample14-avg-td-updates.csv",
+       "assets/sample14-avg-option/sample14-option-skill-updates.csv"
+      ],
+      "command": "python3 demos/sample14_average_option.py"
+     }
+    ],
+    "zip_bytes": 4526331,
+    "where": "dist/code/rl-yingwen-code-ch20-20261210.zip"
+   },
+   "21": {
+    "dir": "第21章-选项模型与非平稳规划",
+    "files": 178,
+    "raw_bytes": 46592025,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py"
+     },
+     {
+      "files": 2,
+      "bytes": 5603966,
+      "what": [
+       "assets/sample14-avg-option/sample14-avg-td-updates.csv",
+       "assets/sample14-avg-option/sample14-option-skill-updates.csv"
+      ],
+      "command": "python3 demos/sample14_average_option.py"
+     },
+     {
+      "files": 1,
+      "bytes": 4262890,
+      "what": [
+       "demos/multiscale-results/raw.csv"
+      ],
+      "command": "python3 demos/multiscale_models.py"
+     }
+    ],
+    "zip_bytes": 7578933,
+    "where": "dist/code/rl-yingwen-code-ch21-20261210.zip"
+   },
+   "22": {
+    "dir": "第22章-深度网络的可塑性维持与抗遗忘",
+    "files": 116,
+    "raw_bytes": 17059340,
+    "excluded": [],
+    "zip_bytes": 4741769,
+    "where": "dist/code/rl-yingwen-code-ch22-20261210.zip"
+   },
+   "23": {
+    "dir": "第23章-在线元学习与自适应更新规则",
+    "files": 176,
+    "raw_bytes": 37806001,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py"
+     }
+    ],
+    "zip_bytes": 7859175,
+    "where": "dist/code/rl-yingwen-code-ch23-20261210.zip"
+   },
+   "24": {
+    "dir": "第24章-整体智能体架构与分层记忆",
+    "files": 155,
+    "raw_bytes": 37832681,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py --output-dir runs/crl-joint"
+     }
+    ],
+    "zip_bytes": 7806612,
+    "where": "dist/code/rl-yingwen-code-ch24-20261210.zip"
+   },
+   "25": {
+    "dir": "第25章-知识的维护、检验与更新",
+    "files": 100,
+    "raw_bytes": 16719220,
+    "excluded": [],
+    "zip_bytes": 4420412,
+    "where": "dist/code/rl-yingwen-code-ch25-20261203.zip"
+   },
+   "26": {
+    "dir": "第26章-持续强化学习的基准设计与全生命期评价",
+    "files": 157,
+    "raw_bytes": 46241118,
+    "excluded": [
+     {
+      "files": 25,
+      "bytes": 15326373,
+      "what": [
+       "assets/crl-joint-v12/options-*-seed*.csv",
+       "assets/crl-joint-v12/meta-fixed-trajectory.csv"
+      ],
+      "command": "python3 demos/crl_joint_v12.py"
+     },
+     {
+      "files": 2,
+      "bytes": 5603966,
+      "what": [
+       "assets/sample14-avg-option/sample14-avg-td-updates.csv",
+       "assets/sample14-avg-option/sample14-option-skill-updates.csv"
+      ],
+      "command": "python3 demos/sample14_average_option.py"
+     },
+     {
+      "files": 1,
+      "bytes": 4262890,
+      "what": [
+       "demos/multiscale-results/raw.csv"
+      ],
+      "command": "python3 demos/multiscale_models.py"
+     }
+    ],
+    "zip_bytes": 7495816,
+    "where": "dist/code/rl-yingwen-code-ch26-20261210.zip"
+   }
+  },
+  "all": null
+ },
+ "pdfjs": {
+  "dir": "assets/pdfjs/",
+  "files": 172,
+  "bytes": 2919768,
+  "human": "2.8 MB"
+ },
+ "pages": {
+  "mode": "vector-pdf",
+  "source": "pdf",
+  "count": 3113,
+  "webp_files": 0,
+  "pdfjs": "assets/pdfjs/",
+  "og_cover": "assets/og-cover.webp"
+ },
+ "animations": [],
+ "fig_atlases": {
+  "mode": "vector-pdf",
+  "count": 26,
+  "bytes": 72224830,
+  "human": "68.9 MB"
+ },
+ "reading": {
+  "reading/chapter-00.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-00.html",
+   "bytes_in": 1737270,
+   "bytes_out": 259275,
+   "data_uri": 61,
+   "slide_label": 1
+  },
+  "reading/chapter-01.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-01.html",
+   "bytes_in": 5998471,
+   "bytes_out": 1793076,
+   "data_uri": 79,
+   "slide_label": 14
+  },
+  "reading/chapter-02.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-02.html",
+   "bytes_in": 4291120,
+   "bytes_out": 2697694,
+   "data_uri": 63,
+   "slide_label": 14
+  },
+  "reading/chapter-03.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-03.html",
+   "bytes_in": 4951394,
+   "bytes_out": 3004390,
+   "data_uri": 68,
+   "slide_label": 13
+  },
+  "reading/chapter-04.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-04.html",
+   "bytes_in": 4919988,
+   "bytes_out": 2990455,
+   "data_uri": 68,
+   "slide_label": 17
+  },
+  "reading/chapter-05.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-05.html",
+   "bytes_in": 3830642,
+   "bytes_out": 2278472,
+   "data_uri": 63,
+   "slide_label": 12
+  },
+  "reading/chapter-06.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-06.html",
+   "bytes_in": 5809743,
+   "bytes_out": 4262837,
+   "data_uri": 64,
+   "slide_label": 17
+  },
+  "reading/chapter-07.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-07.html",
+   "bytes_in": 6311334,
+   "bytes_out": 4762076,
+   "data_uri": 61,
+   "slide_label": 16
+  },
+  "reading/chapter-08.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-08.html",
+   "bytes_in": 4873554,
+   "bytes_out": 2976162,
+   "data_uri": 66,
+   "slide_label": 12
+  },
+  "reading/chapter-09.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-09.html",
+   "bytes_in": 9646350,
+   "bytes_out": 6592386,
+   "data_uri": 79,
+   "slide_label": 19
+  },
+  "reading/chapter-10.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-10.html",
+   "bytes_in": 6742946,
+   "bytes_out": 4604274,
+   "data_uri": 68,
+   "slide_label": 29
+  },
+  "reading/chapter-11.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-11.html",
+   "bytes_in": 10275571,
+   "bytes_out": 7691099,
+   "data_uri": 73,
+   "slide_label": 38
+  },
+  "reading/chapter-12.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-12.html",
+   "bytes_in": 9098571,
+   "bytes_out": 7221190,
+   "data_uri": 67,
+   "slide_label": 27
+  },
+  "reading/chapter-13.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-13.html",
+   "bytes_in": 18245197,
+   "bytes_out": 11474747,
+   "data_uri": 65,
+   "slide_label": 29
+  },
+  "reading/chapter-14.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-14.html",
+   "bytes_in": 18381432,
+   "bytes_out": 9260547,
+   "data_uri": 84,
+   "slide_label": 22
+  },
+  "reading/chapter-15.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-15.html",
+   "bytes_in": 7652710,
+   "bytes_out": 5077854,
+   "data_uri": 65,
+   "slide_label": 11
+  },
+  "reading/chapter-16.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-16.html",
+   "bytes_in": 10889632,
+   "bytes_out": 8506069,
+   "data_uri": 68,
+   "slide_label": 16
+  },
+  "reading/chapter-17.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-17.html",
+   "bytes_in": 8742367,
+   "bytes_out": 6707978,
+   "data_uri": 66,
+   "slide_label": 14
+  },
+  "reading/chapter-18.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-18.html",
+   "bytes_in": 11369641,
+   "bytes_out": 8697779,
+   "data_uri": 70,
+   "slide_label": 18
+  },
+  "reading/chapter-19.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-19.html",
+   "bytes_in": 8451999,
+   "bytes_out": 6551719,
+   "data_uri": 63,
+   "slide_label": 14
+  },
+  "reading/chapter-20.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-20.html",
+   "bytes_in": 7642544,
+   "bytes_out": 5666300,
+   "data_uri": 66,
+   "slide_label": 19
+  },
+  "reading/chapter-21.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-21.html",
+   "bytes_in": 10087321,
+   "bytes_out": 6760239,
+   "data_uri": 77,
+   "slide_label": 19
+  },
+  "reading/chapter-22.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-22.html",
+   "bytes_in": 5637750,
+   "bytes_out": 3820456,
+   "data_uri": 64,
+   "slide_label": 9
+  },
+  "reading/chapter-23.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-23.html",
+   "bytes_in": 5855338,
+   "bytes_out": 4208548,
+   "data_uri": 62,
+   "slide_label": 10
+  },
+  "reading/chapter-24.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-24.html",
+   "bytes_in": 7868926,
+   "bytes_out": 4737078,
+   "data_uri": 77,
+   "slide_label": 18
+  },
+  "reading/chapter-25.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-25.html",
+   "bytes_in": 9033053,
+   "bytes_out": 6923443,
+   "data_uri": 70,
+   "slide_label": 17
+  },
+  "reading/chapter-26.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-26.html",
+   "bytes_in": 6308012,
+   "bytes_out": 4832849,
+   "data_uri": 67,
+   "slide_label": 15
+  },
+  "reading/prerequisites.html": {
+   "source": "05-正式阅读网站/upstream/build/textbook-prerequisites.html",
+   "bytes_in": 2166891,
+   "bytes_out": 734215,
+   "data_uri": 60,
+   "slide_label": 0
+  },
+  "reading/book.html": {
+   "source": "05-正式阅读网站/upstream/textbook.html",
+   "bytes_in": 174653363,
+   "bytes_out": 141699607,
+   "data_uri": 284,
+   "slide_label": 460
+  },
+  "reading/ch13/derivations.html": {
+   "source": "01-完整版课程/web/chapter-13/reading/derivations.html",
+   "bytes_in": 368429,
+   "bytes_out": 371811,
+   "data_uri": 0,
+   "slide_label": 0
+  },
+  "reading/ch14/research-sources.html": {
+   "source": "01-完整版课程/web/chapter-14/research-sources.html",
+   "bytes_in": 123343,
+   "bytes_out": 126687,
+   "data_uri": 0,
+   "slide_label": 0
+  },
+  "reading/ch13/jagged-data.html": {
+   "source": "01-完整版课程/rl-course/assets/ch13-jagged-data/jagged-data.html",
+   "bytes_in": 107332,
+   "bytes_out": 107335,
+   "data_uri": 0,
+   "slide_label": 0
+  }
+ },
+ "stripped_links": {
+  "不存在：.html": {
+   "count": 22,
+   "examples": [
+    "01-完整版课程/web/planning.html",
+    "web/chapter-17/index.html",
+    "01-完整版课程/web/code.html",
+    "web/transfer.html"
+   ]
+  },
+  ".md": {
+   "count": 39,
+   "examples": [
+    "01-完整版课程/rl-course/assets/crl-research-index/sutton-research-index/研究阅读导览.md",
+    "01-完整版课程/rl-course/COURSE-STRUCTURE.md",
+    "01-完整版课程/rl-course/textbook/00-course.md",
+    "01-完整版课程/rl-course/textbook/01.md"
+   ]
+  },
+  "不存在：.md": {
+   "count": 4,
+   "examples": [
+    "01-完整版课程/rl-course/CODE-MAP.md",
+    "01-完整版课程/web/chapter-13/reading/derivations.md",
+    "01-完整版课程/web/chapter-14/data/embodied-research-sources.md"
+   ]
+  },
+  ".py": {
+   "count": 319,
+   "examples": [
+    "01-完整版课程/rl-course/demos/v17_bandit.py",
+    "01-完整版课程/rl-course/demos/course15_mdp_dp.py",
+    "01-完整版课程/rl-course/demos/sample14_mctd.py",
+    "01-完整版课程/rl-course/demos/course25_sarsa_q.py"
+   ]
+  },
+  ".csv": {
+   "count": 91,
+   "examples": [
+    "01-完整版课程/rl-course/demos/05-results/cue-learning.csv",
+    "01-完整版课程/rl-course/assets/v17-bandit/seed7-trace.csv",
+    "01-完整版课程/rl-course/assets/course15-mdp-dp/sample-trajectories.csv",
+    "01-完整版课程/rl-course/assets/course15-mdp-dp/finite-horizon.csv"
+   ]
+  },
+  ".json": {
+   "count": 208,
+   "examples": [
+    "01-完整版课程/rl-course/demos/05-results/problem-foundations.json",
+    "01-完整版课程/rl-course/assets/v18-problem/results.json",
+    "01-完整版课程/rl-course/assets/v18-classic/checks.json",
+    "01-完整版课程/rl-course/demos/classic-foundations-results.json"
+   ]
+  },
+  ".dat": {
+   "count": 11,
+   "examples": [
+    "01-完整版课程/rl-course/assets/classic-v10/mean-risk.dat",
+    "01-完整版课程/rl-course/assets/ch02-explore/gradient-runs.dat",
+    "01-完整版课程/rl-course/assets/v8-classic/gradient-bandit.dat",
+    "01-完整版课程/rl-course/assets/ch02-explore/regret-three-rules.dat"
+   ]
+  },
+  ".pdf": {
+   "count": 47,
+   "examples": [
+    "01-完整版课程/rl-course/assets/sample14-mctd/matched-steps-2000.pdf",
+    "01-完整版课程/rl-course/assets/ch06-control/mud-q-runs.pdf",
+    "01-完整版课程/rl-course/assets/ch06-double/example67.pdf",
+    "01-完整版课程/rl-course/assets/course15-traces/learning-n-cn.pdf"
+   ]
+  },
+  ".npz": {
+   "count": 11,
+   "examples": [
+    "01-完整版课程/rl-course/assets/course25-control/learned-q.npz",
+    "01-完整版课程/rl-course/assets/course15-fa/training-data.npz",
+    "01-完整版课程/rl-course/assets/dqn-model-v11/grid-weights.npz",
+    "01-完整版课程/rl-course/assets/ppo-sac-v11/policy-value-data.npz"
+   ]
+  },
+  "目录": {
+   "count": 1,
+   "examples": [
+    "01-完整版课程/rl-course/assets/ch06-control"
+   ]
+  },
+  "不存在：.py": {
+   "count": 2,
+   "examples": [
+    "01-完整版课程/web/chapter-13/reading/reader-source/probe_event_state.py",
+    "01-完整版课程/web/chapter-13/reading/reader-source/probe_policy_learning.py"
+   ]
+  },
+  "不存在：.pdf": {
+   "count": 1,
+   "examples": [
+    "01-完整版课程/web/chapter-13/reading/reading.pdf"
+   ]
+  }
+ },
+ "link_fallbacks": {
+  "slide": [],
+  "anchor": []
+ },
+ "reader_unknown_labels": 0,
+ "atlas": {
+  "index": "atlas/index.html",
+  "poster_pdf": "atlas/RL_Orthogonal_Research_Atlas_Poster.pdf",
+  "poster_pdf_bytes": 475410,
+  "poster_png": "atlas/RL_Orthogonal_Research_Atlas_Poster.png"
+ },
+ "dist": {
+  "bytes": 665751877,
+  "human": "634.9 MB",
+  "files": 779,
+  "largest": [
+   {
+    "path": "reading/book.html",
+    "bytes": 141699607,
+    "human": "135.1 MB"
+   },
+   {
+    "path": "pdf/rl-yingwen-reading-20261212.pdf",
+    "bytes": 85582602,
+    "human": "81.6 MB"
+   },
+   {
+    "path": "pdf/rl-yingwen-slides-all-20261212.pdf",
+    "bytes": 21746119,
+    "human": "20.7 MB"
+   },
+   {
+    "path": "reading/chapter-13.html",
+    "bytes": 11474747,
+    "human": "10.9 MB"
+   },
+   {
+    "path": "reading/chapter-14.html",
+    "bytes": 9260547,
+    "human": "8.8 MB"
+   },
+   {
+    "path": "media/figs/chapter-13-95123a78.pdf",
+    "bytes": 9109725,
+    "human": "8.7 MB"
+   },
+   {
+    "path": "code/rl-yingwen-code-ch18-20261210.zip",
+    "bytes": 8905316,
+    "human": "8.5 MB"
+   },
+   {
+    "path": "reading/chapter-18.html",
+    "bytes": 8697779,
+    "human": "8.3 MB"
+   },
+   {
+    "path": "reading/chapter-16.html",
+    "bytes": 8506069,
+    "human": "8.1 MB"
+   },
+   {
+    "path": "code/rl-yingwen-code-ch23-20261210.zip",
+    "bytes": 7859175,
+    "human": "7.5 MB"
+   }
+  ]
+ },
+ "stale": [
+  "CITATION.cff",
+  "llms-full.txt",
+  "llms.txt",
+  "pdf/rl-yingwen-reading-20261211.pdf",
+  "rl-yingwen-citation-20261212.bib",
+  "robots.txt",
+  "sitemap.xml"
+ ],
+ "warnings": [],
+ "files_changed": 62,
+ "postbuild": {
+  "version": "2026-12-12",
+  "assets": [
+   "assets/reading-624853f2f1.css",
+   "assets/reading-6fb8963be7.js",
+   "assets/reading-7d34c01086.css",
+   "assets/reading-974d71cf03.js"
+  ],
+  "files": [
+   "CITATION.cff",
+   "assets/search-index.json",
+   "llms-full.txt",
+   "llms.txt",
+   "rl-yingwen-citation-20261212.bib",
+   "robots.txt",
+   "sitemap.xml"
+  ],
+  "book_bytes": 3698027,
+  "book_split": {
+   "shell_bytes": 3698027,
+   "chapters": 26,
+   "mode": "reuse-chapters"
+  },
+  "search_index": {
+   "entries": 2670,
+   "bytes": 425816
+  },
+  "pages": 35
+ }
+}
