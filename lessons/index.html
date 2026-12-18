@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全 26 章交互式概念、算法与证明动画 · 强化学习：问题、方法与持续学习智能体</title><meta name="description" content="严格对齐课程 Slides v2.1 Academic Blue 视觉风格与统一数学记号。每章包含「核心概念分步演示 · 实时参数算法推演 · 定理证明几何演化 · 随堂数学自测」四至五节拍，内置 KaTeX 数学排版与纯矢量 SVG，离…"><meta name="author" content="温颖"><link rel="canonical" href="https://yingwen.io/rl-course/lessons/"><meta property="og:type" content="article"><meta property="og:site_name" content="强化学习：问题、方法与持续学习智能体"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="全 26 章交互式概念、算法与证明动画 · 强化学习：问题、方法与持续学习智能体"><meta property="og:description" content="严格对齐课程 Slides v2.1 Academic Blue 视觉风格与统一数学记号。每章包含「核心概念分步演示 · 实时参数算法推演 · 定理证明几何演化 · 随堂数学自测」四至五节拍，内置 KaTeX 数学排版与纯矢量 SVG，离…"><meta property="og:url" content="https://yingwen.io/rl-course/lessons/"><meta property="og:image" content="https://yingwen.io/rl-course/assets/og-cover.webp"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="全 26 章交互式概念、算法与证明动画 · 强化学习：问题、方法与持续学习智能体"><meta name="twitter:description" content="严格对齐课程 Slides v2.1 Academic Blue 视觉风格与统一数学记号。每章包含「核心概念分步演示 · 实时参数算法推演 · 定理证明几何演化 · 随堂数学自测」四至五节拍，内置 KaTeX 数学排版与纯矢量 SVG，离…"><meta name="twitter:image" content="https://yingwen.io/rl-course/assets/og-cover.webp"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="lib/rl-morph-engine.css">
+<style>
+.labs-showcase {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 68%, #EFF6FF 100%);
+  border: 1px solid #99F6E4;
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+  margin-bottom: 18px;
+}
+.labs-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+.labs-showcase-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.labs-v3-badge {
+  background: var(--teal);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+.labs-showcase-note {
+  font-size: 12.2px;
+  color: var(--teal);
+  font-weight: 600;
+}
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+@media (max-width: 960px) {
+  .labs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .labs-grid { grid-template-columns: 1fr; }
+}
+.lab-card {
+  background: var(--white);
+  border: 1px solid #CBD5E1;
+  border-top: 3px solid var(--teal);
+  border-radius: 9px;
+  padding: 11px 12px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.lab-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.13);
+}
+.lab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.lab-ch-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid #99F6E4;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.lab-kind-tag {
+  font-size: 10.8px;
+  font-weight: 600;
+  color: var(--subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lab-card-title {
+  font-size: 13.4px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.35;
+}
+.lab-card-sub {
+  font-size: 11.8px;
+  color: var(--muted);
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lab-card-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.lesson-card {
+  position: relative;
+}
+.lesson-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+.lesson-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.lesson-lab-pill {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid #99F6E4;
+  padding: 1px 8px;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.lesson-lab-pill:hover {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: var(--teal);
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://yingwen.io/rl-course/lessons/#webpage","url":"https://yingwen.io/rl-course/lessons/","name":"全 26 章交互式概念、算法与证明动画","description":"严格对齐课程 Slides v2.1 Academic Blue 视觉风格与统一数学记号。每章包含「核心概念分步演示 · 实时参数算法推演 · 定理证明几何演化 · 随堂数学自测」四至五节拍，内置 KaTeX 数学排版与纯矢量 SVG，离…","inLanguage":"zh-CN","author":{"@id":"https://yingwen.io/#person"},"isPartOf":{"@id":"https://yingwen.io/rl-course/#book"},"dateModified":"2026-12-18T23:27:33+08:00","image":"https://yingwen.io/rl-course/assets/og-cover.webp","isAccessibleForFree":true,"breadcrumb":{"@id":"https://yingwen.io/rl-course/lessons/#breadcrumb"},"@type":["WebPage","LearningResource"],"learningResourceType":"阅读稿"},{"@type":"BreadcrumbList","@id":"https://yingwen.io/rl-course/lessons/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"强化学习：问题、方法与持续学习智能体","item":"https://yingwen.io/rl-course/"},{"@type":"ListItem","position":2,"name":"全 26 章交互式概念、算法与证明动画","item":"https://yingwen.io/rl-course/lessons/"}]},{"@type":"Book","@id":"https://yingwen.io/rl-course/#book","name":"强化学习：问题、方法与持续学习智能体","url":"https://yingwen.io/rl-course/","author":{"@id":"https://yingwen.io/#person"},"inLanguage":"zh-CN"},{"@type":"WebSite","@id":"https://yingwen.io/rl-course/#website","name":"强化学习：问题、方法与持续学习智能体","url":"https://yingwen.io/rl-course/","inLanguage":"zh-CN","author":{"@id":"https://yingwen.io/#person"}},{"@type":"Person","@id":"https://yingwen.io/#person","name":"温颖","alternateName":"Ying Wen","url":"https://yingwen.io","affiliation":{"@type":"CollegeOrUniversity","name":"上海交通大学人工智能学院","alternateName":"Shanghai Jiao Tong University, School of Artificial Intelligence","url":"https://soai.sjtu.edu.cn/"},"sameAs":["https://orcid.org/0000-0003-1247-2382","https://scholar.google.com/citations?user=_A1CxG8AAAAJ","https://github.com/ying-wen","https://dblp.org/pid/41/4203-1.html"]}]}</script></head>
+<body>
+<div class="rlm-topbar">
+<div class="rlm-topbar-left">
+<a class="rlm-brand-link" href="../index.html"><span class="rlm-brand-dot"></span>强化学习课程主页</a>
+<span class="rlm-crumb">/ 全 26 章交互式动画书架</span>
+</div>
+<div class="rlm-topbar-right">
+<a class="rlm-nav-link" href="../reader/index.html">逐页课件</a>
+<a class="rlm-nav-link" href="../reading/book.html">全书阅读稿</a>
+<a class="rlm-nav-link" href="../atlas/index.html">研究地图</a>
+</div>
+</div>
+<section class="shelf-hero">
+<div class="shelf-hero-inner">
+<h1>全 26 章交互式概念、算法与证明动画</h1>
+<p>严格对齐课程 Slides v2.1 Academic Blue 视觉风格与统一数学记号。每章包含「核心概念分步演示 · 实时参数算法推演 · 定理证明几何演化 · 随堂数学自测」四至五节拍，内置 KaTeX 数学排版与纯矢量 SVG，离线即开。</p>
+<div class="shelf-pills">
+<span class="shelf-pill" id="shelf-count-pill">26 章 · 106 节拍交互动画</span>
+<span class="shelf-pill" id="shelf-labs-pill">v3.0 · 9 座实时真仿真微世界</span>
+<span class="shelf-pill">Slides v2.1 Academic Blue 风格一致</span>
+<span class="shelf-pill">实时滑块重算 · 纯矢量 SVG</span>
+<span class="shelf-pill" id="shelf-progress-pill">已完成打卡：0 / 26 章</span>
+</div>
+</div>
+</section>
+<main class="shelf-main">
+<section class="labs-showcase" id="labs-showcase" aria-label="v3.0 实时真仿真微世界精选">
+<div class="labs-showcase-head">
+<h2 class="labs-showcase-title">
+<span class="labs-v3-badge">实验室</span>
+        v3.0 实时真仿真微世界（精选）
+      </h2>
+<span class="labs-showcase-note">浏览器内零后端真实物理、谱分解与反向传播仿真 · 点击直接进入</span>
+</div>
+<div class="labs-grid" id="labs-grid"></div>
+</section>
+<div class="shelf-filters">
+<button class="shelf-chip active" data-part="all">全部 26 章</button>
+<button class="shelf-chip" data-part="1">第一部分：问题与基础 (Ch 1–4)</button>
+<button class="shelf-chip" data-part="2">第二部分：表格无模型与规划 (Ch 5–8)</button>
+<button class="shelf-chip" data-part="3">第三部分：逼近、深度与策略 (Ch 9–12)</button>
+<button class="shelf-chip" data-part="4">第四部分：大模型与物理具身 (Ch 13–14)</button>
+<button class="shelf-chip" data-part="5">第五部分：持续学习、平均奖励与选项 (Ch 15–20)</button>
+<button class="shelf-chip" data-part="6">第六部分：持续强化学习与统一架构 (Ch 21–26)</button>
+<input class="shelf-search" id="shelf-search" type="text" placeholder="搜索章名、算法或定理（如 Bellman、PPO、SAC、GRPO、VOC、e-过程）...">
+</div>
+<div id="shelf-root"></div>
+</main>
+
+<script src="lib/katex/katex.min.js"></script>
+<script src="lib/rl-morph-engine.js"></script>
+<script src="labs/lab-registry.js"></script>
+<script src="chapters/ch01.js"></script>
+<script src="chapters/ch02.js"></script>
+<script src="chapters/ch03.js"></script>
+<script src="chapters/ch04.js"></script>
+<script src="chapters/ch05.js"></script>
+<script src="chapters/ch06.js"></script>
+<script src="chapters/ch07.js"></script>
+<script src="chapters/ch08.js"></script>
+<script src="chapters/ch09.js"></script>
+<script src="chapters/ch10.js"></script>
+<script src="chapters/ch11.js"></script>
+<script src="chapters/ch12.js"></script>
+<script src="chapters/ch13.js"></script>
+<script src="chapters/ch14.js"></script>
+<script src="chapters/ch15.js"></script>
+<script src="chapters/ch16.js"></script>
+<script src="chapters/ch17.js"></script>
+<script src="chapters/ch18.js"></script>
+<script src="chapters/ch19.js"></script>
+<script src="chapters/ch20.js"></script>
+<script src="chapters/ch21.js"></script>
+<script src="chapters/ch22.js"></script>
+<script src="chapters/ch23.js"></script>
+<script src="chapters/ch24.js"></script>
+<script src="chapters/ch25.js"></script>
+<script src="chapters/ch26.js"></script>
+<script>
+(function () {
+  const PARTS = [
+    { id: "1", name: "第一部分：问题与数学基础", desc: "交互闭环、多臂赌博机、MDP 压缩算子与动态规划", range: [1, 4] },
+    { id: "2", name: "第二部分：无模型表格学习与规划", desc: "MC/TD(0)、SARSA/Q-learning、资格迹与 Dyna/MCTS", range: [5, 8] },
+    { id: "3", name: "第三部分：函数逼近、深度与策略优化", desc: "致命三元组、DQN/C51、PPO/TD3/SAC 策略优化与经验覆盖、模型规划", range: [9, 12] },
+    { id: "4", name: "第四部分：大模型与物理具身", desc: "RLHF/GRPO/自我验证边界、多接触动力学与视觉信道极限", range: [13, 14] },
+    { id: "5", name: "第五部分：持续学习器、平均奖励与选项", desc: "预算类与全程回报、Howard PI、ETD、POMDP/PSR、GVF 与时间抽象选项", range: [15, 20] },
+    { id: "6", name: "第六部分：持续强化学习与统一智能体", desc: "非平稳大世界、可塑性维持、在线元学习、OaK、主观知识检验与全生命期评价", range: [21, 26] }
+  ];
+
+  const labs = Array.isArray(window.RLLabCatalog) ? window.RLLabCatalog : [];
+  const labsByChapter = new Map();
+  labs.forEach(lab => {
+    if (!labsByChapter.has(lab.chapter)) labsByChapter.set(lab.chapter, []);
+    labsByChapter.get(lab.chapter).push(lab);
+  });
+
+  function renderLabsShowcase() {
+    const sec = document.getElementById("labs-showcase");
+    const grid = document.getElementById("labs-grid");
+    const pill = document.getElementById("shelf-labs-pill");
+    if (!labs.length) {
+      if (sec) sec.style.display = "none";
+      if (pill) pill.style.display = "none";
+      return;
+    }
+    if (pill) pill.textContent = `v3.0 · ${labs.length} 座实时真仿真微世界`;
+    grid.innerHTML = "";
+    labs.forEach(lab => {
+      const a = document.createElement("a");
+      a.className = "lab-card";
+      a.href = `lab.html?lab=${encodeURIComponent(lab.id)}`;
+      a.innerHTML = `
+        <div class="lab-card-top">
+          <span class="lab-ch-tag">第 ${lab.chapter} 章</span>
+          <span class="lab-kind-tag">${lab.tag || "真仿真"}</span>
+        </div>
+        <div class="lab-card-title">${lab.title}</div>
+        <div class="lab-card-sub">${lab.subtitle || ""}</div>
+        <div class="lab-card-cta">启动真仿真微世界 →</div>
+      `;
+      grid.appendChild(a);
+    });
+  }
+
+  let activePart = "all";
+  let query = "";
+
+  function renderThumb(svgEl, ch) {
+    const S = window.RLMorph.SVG;
+    svgEl.innerHTML = "";
+    S.defs(svgEl);
+    const b = ch.beats[0];
+    S.chrome(svgEl, {
+      chapterNum: ch.num,
+      chapterTitle: ch.title,
+      beatIdx: 0,
+      beatCount: ch.beats.length,
+      beatTag: b.tag,
+      beatTitle: b.title,
+      coreLine: b.core,
+      footer: ""
+    });
+    const g = S.el("g");
+    svgEl.appendChild(g);
+    const params = {};
+    (b.controls || []).forEach(c => { params[c.id] = c.default; });
+    const thumbCtx = {
+      sim: b.sim && b.sim.init ? b.sim.init(params) : null,
+      time: 2.0,
+      stepIdx: b.steps ? Math.max(0, b.steps.length - 1) : 0,
+      stepT: 0.85,
+      stepFocus: b.steps && b.steps.length ? (b.steps[b.steps.length - 1].focus || "free") : null,
+      playing: false,
+      hoverKey: null,
+      setHover() {},
+      registerDrag() {},
+      rerender() {},
+      resetSim() {},
+      stepOnce() {},
+      goStep() {},
+      isThumbnail: true
+    };
+    if (b.sim && b.sim.step && thumbCtx.sim) {
+      try { for (let k = 0; k < 6; k++) b.sim.step(thumbCtx.sim, 0.16, params, thumbCtx); } catch (e) {}
+    }
+    try { b.render(g, 0.85, params, S, thumbCtx); } catch (e) {}
+  }
+
+  function renderShelf() {
+    const all = window.RLMorph.all();
+    const prog = window.RLMorph.loadProgress();
+    const masteredCount = all.filter(c => prog[c.id] && prog[c.id].mastered).length;
+    const totalBeats = all.reduce((sum, c) => sum + (c.beats ? c.beats.length : 0), 0);
+    document.getElementById("shelf-count-pill").textContent = `${all.length} 章 · ${totalBeats} 节拍交互动画`;
+    document.getElementById("shelf-progress-pill").textContent = `已完成自测打卡：${masteredCount} / ${all.length} 章`;
+
+    const root = document.getElementById("shelf-root");
+    root.innerHTML = "";
+
+    PARTS.forEach(part => {
+      if (activePart !== "all" && activePart !== part.id) return;
+      const items = all.filter(c => {
+        if (c.num < part.range[0] || c.num > part.range[1]) return false;
+        if (query) {
+          const hay = `${c.num} ${c.title} ${c.subtitle} ${(c.tags || []).join(" ")} ${c.beats.map(b => b.title + " " + b.core).join(" ")}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+      if (!items.length) return;
+
+      const sec = document.createElement("section");
+      sec.className = "part-section";
+      sec.innerHTML = `<h2 class="part-heading">${part.name} <span>${part.desc}</span></h2><div class="lesson-grid"></div>`;
+      const grid = sec.querySelector(".lesson-grid");
+
+      items.forEach(ch => {
+        const p = prog[ch.id] || {};
+        const beatCount = ch.beats ? ch.beats.length : 0;
+        const statusHtml = p.mastered
+          ? `<span class="lesson-status mastered">✓ 已通关 (${p.quizScore}/${p.quizTotal})</span>`
+          : p.visited ? `<span class="lesson-status">学习中 · ${beatCount} 节拍</span>` : `<span class="lesson-status">${beatCount} 节拍</span>`;
+        const chLabs = labsByChapter.get(ch.num) || [];
+        const labPillsHtml = chLabs.map(lab =>
+          `<a class="lesson-lab-pill" href="lab.html?lab=${encodeURIComponent(lab.id)}" title="${lab.title}">真仿真微世界 →</a>`
+        ).join("");
+        const card = document.createElement("article");
+        card.className = "lesson-card";
+        card.innerHTML = `
+          <svg class="lesson-thumb" viewBox="0 0 1600 900"></svg>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <span class="lesson-num">第 ${ch.num} 章</span>
+              ${statusHtml}
+            </div>
+            <div class="lesson-title"><a class="lesson-card-link" href="lesson.html?ch=${String(ch.num).padStart(2, "0")}">${ch.title}</a></div>
+            <div class="lesson-sub">${ch.subtitle || ""}</div>
+            <div class="lesson-tags">${(ch.tags || []).map(t => `<span class="lesson-tag">${t}</span>`).join("")}${labPillsHtml}</div>
+          </div>
+        `;
+        renderThumb(card.querySelector("svg"), ch);
+        grid.appendChild(card);
+      });
+      root.appendChild(sec);
+    });
+  }
+
+  document.querySelectorAll(".shelf-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activePart = btn.dataset.part;
+      document.querySelectorAll(".shelf-chip").forEach(b => b.classList.toggle("active", b === btn));
+      renderShelf();
+    });
+  });
+  document.getElementById("shelf-search").addEventListener("input", e => {
+    query = e.target.value.trim().toLowerCase();
+    renderShelf();
+  });
+  renderLabsShowcase();
+  renderShelf();
+})();
+</script>
+</body>
+</html>
