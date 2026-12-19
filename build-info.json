@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T01:11:25",
+ "built": "2026-12-20T01:44:00",
  "edition": "正式版",
  "course_source": "01-完整版课程/rl-course",
  "course_pdf_pages": 3397,
@@ -22,15 +22,9 @@
   "pdfjs": "assets/pdfjs/",
   "og_cover": "assets/og-cover.webp"
  },
- "atlas": {
-  "index": "atlas/index.html",
-  "poster_pdf": "atlas/RL_Orthogonal_Research_Atlas_Poster.pdf",
-  "poster_pdf_bytes": 475493,
-  "poster_png": "atlas/RL_Orthogonal_Research_Atlas_Poster.png"
- },
  "dist": {
-  "bytes": 572780384,
-  "human": "546.2 MB",
+  "bytes": 572803161,
+  "human": "546.3 MB",
   "files": 868,
   "largest": [
    {
@@ -97,7 +91,7 @@
  "warnings": [
   "dist 里有 7 个本次没有产生的文件（例如 CITATION.cff）；加 --prune 移到 .stale/"
  ],
- "files_changed": 20,
+ "files_changed": 17,
  "postbuild": {
   "version": "2026-12-20",
   "assets": [
