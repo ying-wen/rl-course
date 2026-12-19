@@ -2,7 +2,7 @@
 
 > 温颖的强化学习课程，共 26 章 179 节及多智能体专题，分表格方法、近似与现代智能体、持续强化学习三部分。每章配有逐页课件、连续阅读稿、课件与核心框架 PDF、交互演示与强化学习研究地图。
 
-作者：温颖（Ying Wen），上海交通大学人工智能学院。语言：中文。版本：2026-12-18（本站构建日期）。网址：https://yingwen.io/rl-course/
+作者：温颖（Ying Wen），上海交通大学人工智能学院。语言：中文。版本：2026-12-19（本站构建日期）。网址：https://yingwen.io/rl-course/
 
 每章的阅读稿是一张 HTML 页，公式以 KaTeX 渲染，页内同时带 MathML 与 TeX 注记。[llms-full.txt](https://yingwen.io/rl-course/llms-full.txt) 是全部阅读稿的纯文本合集，公式保留为 TeX。
 
@@ -60,10 +60,10 @@
 ## 课件与 PDF
 
 - [逐页课件](https://yingwen.io/rl-course/reader/): 全课逐页课件，按章节编排，每页附文字稿，可从任一页跳到对应的阅读稿小节。
-- [全课课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-all-20261218.pdf): 全部章节的课件合订本。
+- [全课课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-all-20261219.pdf): 全部章节的课件合订本。
 - [基础版课件 PDF](https://yingwen.io/rl-course/pdf/undergrad.pdf): 面向零基础本科主讲与首次通读的基础版课件，覆盖第 1–13 章核心主线与第三部分持续强化学习导论，含全部小节过渡页。
 - [核心框架课件 PDF](https://yingwen.io/rl-course/pdf/overview.pdf): 覆盖基本问题、表格方法、深度强化学习、语言与物理环境及持续强化学习的独立教学课件。
-- [阅读稿 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-reading-20261218.pdf): 全书阅读稿（二十六章与附录）的整本 PDF，含目录与书签。
+- [阅读稿 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-reading-20261219.pdf): 全书阅读稿（二十六章与附录）的整本 PDF，含目录与书签。
 
 ## 代码
 
@@ -98,34 +98,34 @@
 ## 引用
 
 - [CITATION.cff](https://yingwen.io/rl-course/CITATION.cff): Citation File Format 1.2.0。
-- [rl-yingwen-citation-20261218.bib](https://yingwen.io/rl-course/rl-yingwen-citation-20261218.bib): BibTeX 条目。
+- [rl-yingwen-citation-20261219.bib](https://yingwen.io/rl-course/rl-yingwen-citation-20261219.bib): BibTeX 条目。
 
 ## Optional
 
 - [全书阅读稿（单页）](https://yingwen.io/rl-course/reading/book.html): 全书阅读稿，把第 0–26 章与附录合在一页，按章按需载入；分章阅读稿加载更快。
-- [第 1 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch01-20261218.pdf)
-- [第 2 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch02-20261218.pdf)
-- [第 3 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch03-20261218.pdf)
-- [第 4 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch04-20261218.pdf)
-- [第 5 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch05-20261218.pdf)
-- [第 6 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch06-20261218.pdf)
-- [第 7 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch07-20261218.pdf)
-- [第 8 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch08-20261218.pdf)
-- [第 9 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch09-20261218.pdf)
-- [第 10 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch10-20261218.pdf)
-- [第 11 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch11-20261218.pdf)
-- [第 12 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch12-20261218.pdf)
-- [第 13 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch13-20261218.pdf)
-- [第 14 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch14-20261218.pdf)
-- [第 15 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch15-20261218.pdf)
-- [第 16 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch16-20261218.pdf)
-- [第 17 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch17-20261218.pdf)
-- [第 18 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch18-20261218.pdf)
-- [第 19 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch19-20261218.pdf)
-- [第 20 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch20-20261218.pdf)
-- [第 21 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch21-20261218.pdf)
-- [第 22 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch22-20261218.pdf)
-- [第 23 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch23-20261218.pdf)
-- [第 24 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch24-20261218.pdf)
-- [第 25 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch25-20261218.pdf)
-- [第 26 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch26-20261218.pdf)
+- [第 1 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch01-20261219.pdf)
+- [第 2 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch02-20261219.pdf)
+- [第 3 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch03-20261219.pdf)
+- [第 4 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch04-20261219.pdf)
+- [第 5 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch05-20261219.pdf)
+- [第 6 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch06-20261219.pdf)
+- [第 7 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch07-20261219.pdf)
+- [第 8 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch08-20261219.pdf)
+- [第 9 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch09-20261219.pdf)
+- [第 10 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch10-20261219.pdf)
+- [第 11 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch11-20261219.pdf)
+- [第 12 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch12-20261219.pdf)
+- [第 13 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch13-20261219.pdf)
+- [第 14 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch14-20261219.pdf)
+- [第 15 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch15-20261219.pdf)
+- [第 16 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch16-20261219.pdf)
+- [第 17 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch17-20261219.pdf)
+- [第 18 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch18-20261219.pdf)
+- [第 19 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch19-20261219.pdf)
+- [第 20 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch20-20261219.pdf)
+- [第 21 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch21-20261219.pdf)
+- [第 22 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch22-20261219.pdf)
+- [第 23 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch23-20261219.pdf)
+- [第 24 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch24-20261219.pdf)
+- [第 25 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch25-20261219.pdf)
+- [第 26 章课件 PDF](https://yingwen.io/rl-course/pdf/rl-yingwen-slides-ch26-20261219.pdf)

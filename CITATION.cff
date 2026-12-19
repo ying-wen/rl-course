@@ -9,8 +9,8 @@ authors:
     affiliation: "Shanghai Jiao Tong University, School of Artificial Intelligence"
     orcid: "https://orcid.org/0000-0003-1247-2382"
     website: "https://yingwen.io"
-version: "2026-12-18"
-date-released: 2026-12-18
+version: "2026-12-19"
+date-released: 2026-12-19
 url: "https://yingwen.io/rl-course/"
 keywords:
   - 强化学习
@@ -27,8 +27,8 @@ preferred-citation:
       affiliation: "Shanghai Jiao Tong University, School of Artificial Intelligence"
       orcid: "https://orcid.org/0000-0003-1247-2382"
   year: 2026
-  version: "2026-12-18"
+  version: "2026-12-19"
   url: "https://yingwen.io/rl-course/"
   languages:
     - zho
-  notes: "课程阅读网站，版本 2026-12-18"
+  notes: "课程阅读网站，版本 2026-12-19"
