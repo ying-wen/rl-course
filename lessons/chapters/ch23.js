@@ -2055,7 +2055,7 @@
               x: 56, title: "一、$\\mathrm{IDBD}$ 逐坐标在线元步长", accent: P.brand, bg: P.pale,
               lines: [
                 "对数步长：$\\alpha_{t,i} = e^{\\beta_{t,i}} > 0$，保证正值与乘性放缩",
-                "元更新律：$\\beta_{t+1,i} = \\beta_{t,i} + \\theta\\,\\delta_t x_{t,i} h_{t,i}$",
+                "元更新规则：$\\beta_{t+1,i} = \\beta_{t,i} + \\theta\\,\\delta_t x_{t,i} h_{t,i}$",
                 "连续同号（$g_t h_t > 0$）抬升步长，过冲反号（$g_t h_t < 0$）收缩步长"
               ]
             },
@@ -2097,7 +2097,7 @@
         questions: [
           {
             type: "choice",
-            prompt: "1. 在 $\\mathrm{IDBD}$ 更新律 $\\beta_{t+1,i} = \\beta_{t,i} + \\theta\\,\\delta_t x_{t,i} h_{t,i}$（$\\alpha_{t,i}=e^{\\beta_{t,i}}$）中，若某活跃特征在目标突变后连续多步满足 $g_{t,i}\\cdot h_{t,i} = \\delta_t x_{t,i} h_{t,i} > 0$，其几何含义与调节方向是什么？",
+            prompt: "1. 在 $\\mathrm{IDBD}$ 更新规则 $\\beta_{t+1,i} = \\beta_{t,i} + \\theta\\,\\delta_t x_{t,i} h_{t,i}$（$\\alpha_{t,i}=e^{\\beta_{t,i}}$）中，若某活跃特征在目标突变后连续多步满足 $g_{t,i}\\cdot h_{t,i} = \\delta_t x_{t,i} h_{t,i} > 0$，其几何含义与调节方向是什么？",
             options: [
               "说明当前步长过大引发跨谷底过冲振荡，应减小 $\\beta_{t,i}$ 并收缩 $\\alpha_{t,i}$",
               "说明当前步长偏小、连续多步朝同一方向追赶目标仍未到达，应增大 $\\beta_{t,i}$ 并指数放大 $\\alpha_{t,i}$",

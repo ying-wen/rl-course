@@ -1390,7 +1390,7 @@
           const curEq = eqCardMap[showKey];
           S.richText(g, {
             x: 68, y: 653, w: 410, h: 22,
-            text: `当前聚焦更新律（${curEq.title}）`,
+            text: `当前聚焦更新规则（${curEq.title}）`,
             fontSize: 12.8, weight: 800, color: curEq.col
           });
           S.tex(g, {
