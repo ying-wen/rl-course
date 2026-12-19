@@ -2774,7 +2774,7 @@
           });
           S.richText(lg, {
             x: lx + 18, y: 614, w: lw - 36, h: 30,
-            text: "未来状态访问分布变化已隐式折叠进占有测度 $d_{\\pi_{\\boldsymbol\\theta}}$ 与 $q_{\\pi_{\\boldsymbol\\theta}}$ 中，无需显式对 $\\nabla_{\\boldsymbol\\theta} d_{\\pi_{\\boldsymbol\\theta}}$ 求导。",
+            text: "未来状态访问分布变化已隐式折叠进占用度量 $d_{\\pi_{\\boldsymbol\\theta}}$ 与 $q_{\\pi_{\\boldsymbol\\theta}}$ 中，无需显式对 $\\nabla_{\\boldsymbol\\theta} d_{\\pi_{\\boldsymbol\\theta}}$ 求导。",
             fontSize: 12.8, weight: 600, color: P.slate
           });
 

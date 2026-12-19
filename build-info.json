@@ -1,10 +1,10 @@
 {
- "built": "2026-12-19T22:33:00",
+ "built": "2026-12-19T23:34:50",
  "edition": "正式版",
  "course_source": "01-完整版课程/rl-course",
  "course_pdf_pages": 3397,
  "course_pdf_aligned": true,
- "reading_pdf_pages": 3332,
+ "reading_pdf_pages": 3331,
  "overview_pdf_pages": 262,
  "undergrad_pdf_pages": 612,
  "basic_chapter_pdfs": 13,
@@ -430,183 +430,183 @@
   },
   "reading/chapter-01.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-01.html",
-   "bytes_in": 6078160,
-   "bytes_out": 1872765,
+   "bytes_in": 6075767,
+   "bytes_out": 1870372,
    "data_uri": 79,
    "slide_label": 14
   },
   "reading/chapter-02.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-02.html",
-   "bytes_in": 4378153,
-   "bytes_out": 2784728,
+   "bytes_in": 4376645,
+   "bytes_out": 2783220,
    "data_uri": 63,
    "slide_label": 14
   },
   "reading/chapter-03.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-03.html",
-   "bytes_in": 4960589,
-   "bytes_out": 3013585,
+   "bytes_in": 4958928,
+   "bytes_out": 3011924,
    "data_uri": 68,
    "slide_label": 13
   },
   "reading/chapter-04.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-04.html",
-   "bytes_in": 5087571,
-   "bytes_out": 3158028,
+   "bytes_in": 5085879,
+   "bytes_out": 3156336,
    "data_uri": 68,
    "slide_label": 17
   },
   "reading/chapter-05.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-05.html",
-   "bytes_in": 4040981,
-   "bytes_out": 2488815,
+   "bytes_in": 4039337,
+   "bytes_out": 2487171,
    "data_uri": 63,
    "slide_label": 12
   },
   "reading/chapter-06.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-06.html",
-   "bytes_in": 5925555,
-   "bytes_out": 4378649,
+   "bytes_in": 5924102,
+   "bytes_out": 4377196,
    "data_uri": 64,
    "slide_label": 17
   },
   "reading/chapter-07.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-07.html",
-   "bytes_in": 6404476,
-   "bytes_out": 4855217,
+   "bytes_in": 6402455,
+   "bytes_out": 4853196,
    "data_uri": 61,
    "slide_label": 15
   },
   "reading/chapter-08.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-08.html",
-   "bytes_in": 5203768,
-   "bytes_out": 3306376,
+   "bytes_in": 5201498,
+   "bytes_out": 3304106,
    "data_uri": 66,
    "slide_label": 12
   },
   "reading/chapter-09.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-09.html",
-   "bytes_in": 9970058,
-   "bytes_out": 6916088,
+   "bytes_in": 9967002,
+   "bytes_out": 6913032,
    "data_uri": 79,
    "slide_label": 19
   },
   "reading/chapter-10.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-10.html",
-   "bytes_in": 6910301,
-   "bytes_out": 4771633,
+   "bytes_in": 6907411,
+   "bytes_out": 4768743,
    "data_uri": 68,
    "slide_label": 29
   },
   "reading/chapter-11.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-11.html",
-   "bytes_in": 10640022,
-   "bytes_out": 8055564,
+   "bytes_in": 10636204,
+   "bytes_out": 8051746,
    "data_uri": 73,
    "slide_label": 38
   },
   "reading/chapter-12.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-12.html",
-   "bytes_in": 9470384,
-   "bytes_out": 7592999,
+   "bytes_in": 9465311,
+   "bytes_out": 7587926,
    "data_uri": 67,
    "slide_label": 27
   },
   "reading/chapter-13.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-13.html",
-   "bytes_in": 18703971,
-   "bytes_out": 11933502,
+   "bytes_in": 18694679,
+   "bytes_out": 11924210,
    "data_uri": 65,
    "slide_label": 32
   },
   "reading/chapter-14.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-14.html",
-   "bytes_in": 19501184,
-   "bytes_out": 10380232,
+   "bytes_in": 19491997,
+   "bytes_out": 10371045,
    "data_uri": 84,
    "slide_label": 23
   },
   "reading/chapter-15.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-15.html",
-   "bytes_in": 7966784,
-   "bytes_out": 5391936,
+   "bytes_in": 7961682,
+   "bytes_out": 5386834,
    "data_uri": 65,
    "slide_label": 11
   },
   "reading/chapter-16.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-16.html",
-   "bytes_in": 11337200,
-   "bytes_out": 8953635,
+   "bytes_in": 11333052,
+   "bytes_out": 8949487,
    "data_uri": 68,
    "slide_label": 14
   },
   "reading/chapter-17.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-17.html",
-   "bytes_in": 9097232,
-   "bytes_out": 7062843,
+   "bytes_in": 9093419,
+   "bytes_out": 7059030,
    "data_uri": 66,
    "slide_label": 14
   },
   "reading/chapter-18.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-18.html",
-   "bytes_in": 12242875,
-   "bytes_out": 9571019,
+   "bytes_in": 12236574,
+   "bytes_out": 9564718,
    "data_uri": 70,
    "slide_label": 16
   },
   "reading/chapter-19.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-19.html",
-   "bytes_in": 8797967,
-   "bytes_out": 6897655,
+   "bytes_in": 8793911,
+   "bytes_out": 6893601,
    "data_uri": 63,
    "slide_label": 14
   },
   "reading/chapter-20.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-20.html",
-   "bytes_in": 8088981,
-   "bytes_out": 6112736,
+   "bytes_in": 8084235,
+   "bytes_out": 6107990,
    "data_uri": 66,
    "slide_label": 18
   },
   "reading/chapter-21.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-21.html",
-   "bytes_in": 10536040,
-   "bytes_out": 7208956,
+   "bytes_in": 10532265,
+   "bytes_out": 7205181,
    "data_uri": 77,
    "slide_label": 17
   },
   "reading/chapter-22.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-22.html",
-   "bytes_in": 6215745,
-   "bytes_out": 4398448,
+   "bytes_in": 6209550,
+   "bytes_out": 4392253,
    "data_uri": 64,
    "slide_label": 9
   },
   "reading/chapter-23.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-23.html",
-   "bytes_in": 6465254,
-   "bytes_out": 4818464,
+   "bytes_in": 6460625,
+   "bytes_out": 4813835,
    "data_uri": 62,
    "slide_label": 10
   },
   "reading/chapter-24.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-24.html",
-   "bytes_in": 7993843,
-   "bytes_out": 4862013,
+   "bytes_in": 7989164,
+   "bytes_out": 4857334,
    "data_uri": 77,
    "slide_label": 18
   },
   "reading/chapter-25.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-25.html",
-   "bytes_in": 9547199,
-   "bytes_out": 7437589,
+   "bytes_in": 9541599,
+   "bytes_out": 7431989,
    "data_uri": 70,
    "slide_label": 17
   },
   "reading/chapter-26.html": {
    "source": "05-正式阅读网站/upstream/build/textbook-26.html",
-   "bytes_in": 6613643,
-   "bytes_out": 5138438,
+   "bytes_in": 6605037,
+   "bytes_out": 5129832,
    "data_uri": 67,
    "slide_label": 15
   },
@@ -619,8 +619,8 @@
   },
   "reading/book.html": {
    "source": "05-正式阅读网站/upstream/textbook.html",
-   "bytes_in": 183918757,
-   "bytes_out": 150965325,
+   "bytes_in": 183809149,
+   "bytes_out": 150855719,
    "data_uri": 284,
    "slide_label": 456
   },
@@ -763,19 +763,19 @@
   "files": 66
  },
  "dist": {
-  "bytes": 725082521,
-  "human": "691.5 MB",
+  "bytes": 724708670,
+  "human": "691.1 MB",
   "files": 861,
   "largest": [
    {
     "path": "reading/book.html",
-    "bytes": 150965325,
-    "human": "144.0 MB"
+    "bytes": 150855719,
+    "human": "143.9 MB"
    },
    {
     "path": "pdf/rl-yingwen-reading-20261219.pdf",
-    "bytes": 87946627,
-    "human": "83.9 MB"
+    "bytes": 87819883,
+    "human": "83.8 MB"
    },
    {
     "path": "pdf/rl-yingwen-slides-all-20261219.pdf",
@@ -784,17 +784,17 @@
    },
    {
     "path": "reading/chapter-13.html",
-    "bytes": 11933502,
+    "bytes": 11924210,
     "human": "11.4 MB"
    },
    {
     "path": "reading/chapter-14.html",
-    "bytes": 10380232,
+    "bytes": 10371045,
     "human": "9.9 MB"
    },
    {
     "path": "reading/chapter-18.html",
-    "bytes": 9571019,
+    "bytes": 9564718,
     "human": "9.1 MB"
    },
    {
@@ -804,7 +804,7 @@
    },
    {
     "path": "reading/chapter-16.html",
-    "bytes": 8953635,
+    "bytes": 8949487,
     "human": "8.5 MB"
    },
    {
@@ -828,7 +828,7 @@
   "sitemap.xml"
  ],
  "warnings": [],
- "files_changed": 112,
+ "files_changed": 40,
  "postbuild": {
   "version": "2026-12-19",
   "assets": [
