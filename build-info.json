@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T00:05:58",
+ "built": "2026-12-20T00:41:29",
  "edition": "正式版",
  "course_source": "01-完整版课程/rl-course",
  "course_pdf_pages": 3397,
@@ -22,16 +22,10 @@
   "pdfjs": "assets/pdfjs/",
   "og_cover": "assets/og-cover.webp"
  },
- "atlas": {
-  "index": "atlas/index.html",
-  "poster_pdf": "atlas/RL_Orthogonal_Research_Atlas_Poster.pdf",
-  "poster_pdf_bytes": 475485,
-  "poster_png": "atlas/RL_Orthogonal_Research_Atlas_Poster.png"
- },
  "dist": {
-  "bytes": 596639431,
-  "human": "569.0 MB",
-  "files": 881,
+  "bytes": 575548800,
+  "human": "548.9 MB",
+  "files": 868,
   "largest": [
    {
     "path": "pdf/rl-yingwen-reading-20261219.pdf",
@@ -89,28 +83,15 @@
   "CITATION.cff",
   "llms-full.txt",
   "llms.txt",
-  "pdf/rl-yingwen-slides-basic-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch01-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch02-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch03-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch04-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch05-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch06-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch07-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch08-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch09-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch10-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch11-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch12-20261219.pdf",
-  "pdf/rl-yingwen-slides-basic-ch13-20261219.pdf",
   "rl-yingwen-citation-20261219.bib",
+  "rl-yingwen-citation-20261220.bib",
   "robots.txt",
   "sitemap.xml"
  ],
  "warnings": [
-  "dist 里有 20 个本次没有产生的文件（例如 CITATION.cff）；加 --prune 移到 .stale/"
+  "dist 里有 7 个本次没有产生的文件（例如 CITATION.cff）；加 --prune 移到 .stale/"
  ],
- "files_changed": 20,
+ "files_changed": 17,
  "postbuild": {
   "version": "2026-12-20",
   "assets": [
