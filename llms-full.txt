@@ -1,6 +1,6 @@
 # 强化学习：问题、方法与持续学习智能体（全文）
 
-> 作者：温颖（Ying Wen）。版本：2026-12-19。网址：https://yingwen.io/rl-course/
+> 作者：温颖（Ying Wen）。版本：2026-12-20。网址：https://yingwen.io/rl-course/
 > 本文件由各章阅读稿源文件生成：去掉了站内链接、版式标记与图片；公式保留为 TeX。
 
 
