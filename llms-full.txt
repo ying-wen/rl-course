@@ -525,7 +525,7 @@ $$
 
 构造状态之所以难，还因为世界远大于智能体。先把这一贯穿全课的基本工作假设明确写下来：
 
-**命题 1.1（大世界假设，Big World Hypothesis）**
+**命题 1.1（大世界假设，Big World Hypothesis；Javed & Sutton, 2024）**
 智能体的观测带宽、记忆容量与单步算力，相对于环境的复杂程度均严格受限。世界中同时发生的事远多于智能体所能观测、记住和处理的范围；即便环境规律固定，行动也会不断改变后续遭遇，有限智能体必须从持续经验中主动选择值得学习的内容。
 
 **条件论证：命题 1.1（有限表征下控制冲突的严格下界与选择性学习）**
@@ -2370,7 +2370,7 @@ $$\frac{\partial J}{\partial\theta_a}=\mathbb E_{A\sim\pi_{\boldsymbol\theta}}\!
 
 给定历史 $H_t$，用当前奖励减历史基线代替 $q_*(A_t)$，梯度估计保持条件无偏，同时恰当选取基线可显著降低方差（Sutton 与 Barto §2.8，式 (2.12)–(2.15)）。先陈述核心命题，再给出手算验证与完整算法。
 
-**命题 2.2（带基线样本梯度的条件无偏性与最小方差基线）**
+**命题 2.2（带基线样本梯度的条件无偏性与最小方差基线；本课推导，Lean 已核）**
 给定决策前历史 $H_t$，令 $\beta$ 为任意仅依赖 $H_t$（与本轮动作 $A_t$ 及奖励 $R_{t+1}$ 条件独立）的基线，记 $\mathbf g(x)\triangleq\nabla_{\boldsymbol\theta}\ln\pi_{\boldsymbol\theta_t}(x)$。则样本梯度估计 $\hat{\mathbf g}(\beta)\triangleq (R_{t+1}-\beta)\,\mathbf g(A_t)$ 满足：
 
 1. **条件无偏性**：$\mathbb E[\hat{\mathbf g}(\beta)\mid H_t]=\nabla_{\boldsymbol\theta}J(\boldsymbol\theta_t)$，与 $\beta$ 取值无关；
@@ -3812,7 +3812,7 @@ $$\mathrm{S4}\xrightarrow{\;0\;}\mathrm{S4}\xrightarrow{\;0\;}\mathrm{S4}\xright
 
 折扣率 $\gamma$ 接近 $1$ 时，折扣价值先按长期平均每步奖励排序，相同再按暂态（差分价值或偏差）排序；$\gamma$ 较小时，暂态可以反超胜出。
 
-**定理 3.2（折扣价值的 Laurent 展开）**
+**定理 3.2（折扣价值的 Laurent 展开；Puterman, 1994, §8.2）**
 设有限 MDP 在平稳策略 $\pi$ 下只有一个常返类，马尔可夫链的平稳分布记为 $\mu_\pi$（以区分前文的归一化折扣占领分布 $d_\pi$），长期平均每步奖励为 $r(\pi)=\mu_\pi^\top r_\pi$。令**差分价值**（偏差）$\tilde v_\pi$ 为 Poisson 方程
 
 $$(I-P_\pi)\tilde v_\pi=r_\pi-r(\pi)\mathbf 1,\qquad \mu_\pi^\top \tilde v_\pi=0$$
@@ -4146,7 +4146,7 @@ $$V_{k+1}(\mathrm{S4})=0.1\times[1+0.9\cdot 0]+0.9\times[0+0.9V_k(\mathrm{S4})]=
 
 （图：横轴是同步评价的轮数，从第 6 轮画起；纵轴是各格的最大差。红线是新表离真值的最大差，即误差；蓝线是这一轮的改变量。两线一起下降，第 6 轮起误差约为改变量的 4.3 倍，第十轮分别为 .071 与 .0167。只看改变量，不知道停下时还差多少。）
 
-**定理 4.1 Banach 压缩映射定理与 Bellman 期望算子的唯一不动点收敛**
+**定理 4.1 Banach 压缩映射定理与 Bellman 期望算子的唯一不动点收敛（Banach, 1922；Puterman, 1994）**
 1. **一般 Banach 压缩映射定理**：设完备赋范空间 $(X,\|\cdot\|)$（例如有限维空间 $(\mathbb R^{|\mathcal S_{\mathrm{nt}}|},\|\cdot\|_\infty)$）上的算子 $\mathcal T:X\to X$ 为 $\gamma$-压缩映射（$0\le\gamma<1$），即对任意 $U,V\in X$ 满足 $\|\mathcal TU-\mathcal TV\|\le\gamma\|U-V\|$。则 $\mathcal T$ 存在**唯一**不动点 $v_*=\mathcal Tv_*$，且对任意初值 $V_0\in X$，迭代序列 $V_{k+1}=\mathcal TV_k$ 几何收敛：
    $$\|V_k-v_*\|\le\gamma^k\|V_0-v_*\|\longrightarrow 0\quad(k\to\infty).$$
 2. **特化至 Bellman 期望算子**：在有限平稳 MDP（奖励有界 $|R_t|\le R_{\max}$、$0\le\gamma<1$）与固定平稳策略 $\pi$ 下，Bellman 期望算子 $\mathcal T_\pi$ 在最大范数 $\|\cdot\|_\infty$ 下满足 $\gamma$-收缩性 $\|\mathcal T_\pi U-\mathcal T_\pi V\|_\infty\le\gamma\|U-V\|_\infty$。由此方程 $v=\mathcal T_\pi v$ 存在唯一解 $v_\pi$，同步迭代 $V_{k+1}=\mathcal T_\pi V_k$ 从任意有限初表出发均按 $\|V_k-v_\pi\|_\infty\le\gamma^k\|V_0-v_\pi\|_\infty\to 0$ 收敛（4.5 节的非线性最优算子 $\mathcal T_*$ 亦直接由此一般定理完成存在唯一性闭环）。
@@ -4193,7 +4193,7 @@ $$
 
 算法运行中不知道真实价值 $v_\pi$，但完成一次同步更新 $W=\mathcal T_\pi V_k$ 后，总能直接测得旧表的 **Bellman 残差** $\Delta_k=\|W-V_k\|_\infty=\|\mathcal T_\pi V_k-V_k\|_\infty$（不另起单字母符号，以免与第 6 章重要性比 $\rho$ 混淆）。结合收缩性与三角不等式，相邻两表之差即可直接给出返回新表 $W$ 的严格误差上界 $\|W-v_\pi\|_\infty\le\gamma\Delta_k+\gamma^2\Delta_k+\cdots=\frac{\gamma\Delta_k}{1-\gamma}$。
 
-**命题 4.1 Bellman 残差与同步停机误差界**
+**命题 4.1 Bellman 残差与同步停机误差界（Puterman, 1994, §6.3）**
 在定理 4.1 条件下，对任意价值表 $V\in\mathbb R^{|\mathcal S|}$ 有残差误差界：
 $$\|V-v_\pi\|_\infty\le\frac{\|\mathcal T_\pi V-V\|_\infty}{1-\gamma}.$$
 特别地，在同步迭代策略评价（算法 4.1）中，令 $\Delta_k\triangleq\|V_{k+1}-V_k\|_\infty=\|\mathcal T_\pi V_k-V_k\|_\infty$，则返回新表 $V_{k+1}$ 满足更紧的后验误差界：
@@ -4233,7 +4233,7 @@ $$\|V_{k+1}-v_\pi\|_\infty\le\frac{\gamma\Delta_k}{1-\gamma}.$$
 
 对任意价值表 $V$，记 **$\operatorname{greedy}(V)$** 为所有在每个状态把全部概率置于最优一步动作集 $\arg\max_a q_V(s,a)$ 中的平稳策略集合（特别地，确定性贪心策略在每态任选其中一个最大动作）。下面的定理说明：只要“单步改用新策略、此后恢复旧策略”在每个状态都不劣于旧策略，那么“全程永久改用新策略”就必然全面不劣于旧策略。
 
-**定理 4.2 策略改进定理**
+**定理 4.2 策略改进定理（Howard, 1960；Sutton & Barto, 2018, §4.2）**
 在有限折扣 MDP（奖励有界，$0\le\gamma<1$）中，设 $\pi$ 与 $\pi'$ 为任意两条平稳马尔可夫策略。若对所有状态 $s\in\mathcal S$ 均有
 $$(\mathcal T_{\pi'}v_\pi)(s)=\sum_{a\in\mathcal A(s)}\pi'(a\mid s)\,q_\pi(s,a)\ge v_\pi(s),$$
 则对所有状态 $s\in\mathcal S$ 必有 $v_{\pi'}(s)\ge v_\pi(s)$。
@@ -4310,7 +4310,7 @@ $$q_V(s,a')-q_V(s,a)>2\gamma\varepsilon \quad\Longrightarrow\quad q_\pi(s,a')>q_
 3. 对每个非终止状态 $s\in\mathcal S_{\mathrm{nt}}$，计算 $Q(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma V(s')]$，取 $\pi'(s)\in\arg\max_a Q(s,a)$（**并列最优时优先保留旧动作**）。（贪心改进）
 4. **若** $\pi'=\pi$，则**返回** $(\pi,V)$；否则令 $\pi\leftarrow\pi'$，回到第 2 步。
 
-**定理 4.4 策略迭代的有限步最优收敛**
+**定理 4.4 策略迭代的有限步最优收敛（Howard, 1960；Puterman, 1994, §6.4）**
 在有限折扣 MDP（$0\le\gamma<1$）中，若算法 4.2 每轮精确求解 $v_\pi$ 并在并列最优动作时优先保留旧动作，则生成的策略序列价值逐状态单调不降，且必在有限步内停机于全局最优策略与最优价值：
 $$v_{\pi_0}\le v_{\pi_1}\le\cdots\le v_{\pi_K}=v_*,\qquad K\le\prod_{s\in\mathcal S_{\mathrm{nt}}}|\mathcal A(s)|<\infty.$$
 
@@ -4367,7 +4367,7 @@ $$(\mathcal T_*V)(s)\triangleq\max_{a\in\mathcal A(s)}\sum_{s',r}p(s',r\mid s,a)
 3. 计算最大改变量 $\Delta\leftarrow\max_{s\in\mathcal S}|W(s)-V(s)|$，令 $V\leftarrow W$。
 4. **直到** $\gamma\Delta/(1-\gamma)\le\theta$；返回 $V$ 并提取贪心策略 $\pi(s)\in\arg\max_a q_V(s,a)$。
 
-**命题 4.2 同步价值迭代的停机误差保障**
+**命题 4.2 同步价值迭代的停机误差保障（Puterman, 1994, §6.3）**
 在有限折扣 MDP（$0\le\gamma<1$）中，记同步价值迭代最后一轮的最大改变量 $\Delta\triangleq\|V-V_{\text{旧}}\|_\infty$（其中 $V=\mathcal T_*V_{\text{旧}}$）。若满足停机条件 $\gamma\Delta/(1-\gamma)\le\theta$，则返回表 $V$ 及其贪心策略 $\pi\in\operatorname{greedy}(V)$ 同时满足：
 $$\|V-v_*\|_\infty\le\theta,\qquad \|\mathcal T_*V-V\|_\infty\le\gamma\Delta\le(1-\gamma)\theta,\qquad \|v_*-v_\pi\|_\infty\le 2\theta.$$
 
@@ -4406,7 +4406,7 @@ $\mathcal T_*V$ 先对每个动作按转移概率 $p$ 计算“即时奖励与�
 
 下面严格给出上述三条性质的核心定理与证明骨架。
 
-**定理 4.5 最优算子的 γ-收缩性与唯一最优不动点**
+**定理 4.5 最优算子的 γ-收缩性与唯一最优不动点（Bellman, 1957；Puterman, 1994, §6.2）**
 在有限平稳 MDP（奖励有界 $|R_t|\le R_{\max}$，$0\le\gamma<1$）中，对任意有限表 $U,V\in\mathbb R^{|\mathcal S|}$ 有：
 $$\|\mathcal T_*U-\mathcal T_*V\|_\infty\le\gamma\|U-V\|_\infty.$$
 由此 $\mathcal T_*$ 存在唯一不动点 $w=\mathcal T_*w$，从任意有限初表 $V_0$ 迭代均有 $\mathcal T_*^k V_0\to w$；并且 $w=v_*=\sup_{\pi\in\Pi_{\mathrm{HR}}}v_\pi$，任一贪心确定性策略 $\pi_w\in\operatorname{greedy}(w)$ 均全局最优。
@@ -4490,7 +4490,7 @@ $$q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)\Bigl[\,r+\gamma\max_{a'}q_*(s',a')\,\Bigr]
 - **评价过程**：将 $V$ 推向当前策略的真实价值 $v_\pi$（例如在全部或部分状态上施加若干次 $\mathcal T_\pi$）；
 - **改进过程**：相对当前表 $V$ 改进策略（例如在全部或部分状态上取贪心 $\arg\max_a q_V(s,a)$）。
 
-**命题 4.3 GPI 同步稳定点的最优性**
+**命题 4.3 GPI 同步稳定点的最优性（Sutton & Barto, 2018, §4.6；本课推导）**
 在有限折扣 MDP（奖励有界，$0\le\gamma<1$）中，若一对 $(V,\pi)$ 同时满足评价稳定 $V=\mathcal T_\pi V$ 与改进稳定 $\pi\in\operatorname{greedy}(V)$，则必有 $V=v_*$ 且 $\pi$ 为全局最优策略。
 
 **完整证明：命题 4.3（GPI 同步稳定点的最优性）**
@@ -4730,7 +4730,7 @@ $$\mathcal I^* \in \arg\sup_{\mathcal I \in \mathfrak I}\bigl[v_{\mathcal I(\pi)
    $$\max_{d\ge 0}\sum_{s,a}d(s,a)\,r(s,a)\qquad\text{s.t.}\quad\sum_a d(s',a)=(1-\gamma)d_0(s')+\gamma\sum_{s,a}p(s'\mid s,a)d(s,a),\ \forall s'.$$
    其可行解恰好是策略的归一化折扣状态–动作**占用度量** $d_\pi(s,a)$，为第 11–13 章的策略梯度、DICE 分布校正与离线优化提供对偶几何基础。
 
-**命题 4.4 有限折扣 MDP 的原–对偶线性规划强对偶性**
+**命题 4.4 有限折扣 MDP 的原–对偶线性规划强对偶性（Puterman, 1994, §6.9）**
 设有限折扣 MDP 满足 $0\le\gamma<1$、奖励有界，且初始分布严格为正 $d_0(s)>0$（$\forall s\in\mathcal S_{\mathrm{nt}}$）。则原线性规划 $\min_{V} (1-\gamma)d_0^\top V$（约束 $V(s)\ge r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)V(s'),\;\forall s,a$）的唯一最优解为 $v_*$；其对偶规划的最优解 $d^*$ 对应最优策略 $\pi_*$ 的归一化折扣占用度量 $d_{\pi_*}$，且原–对偶强对偶成立：$(1-\gamma)d_0^\top v_*=\sum_{s,a}d^*(s,a)r(s,a)$。
 
 **完整证明：命题 4.4（有限折扣 MDP 原–对偶线性规划强对偶性）**
@@ -5503,7 +5503,7 @@ $$\frac{1}{N(s)}\sum_{i:\,s_i=s}V_k(s'_i)=\sum_{s'}\frac{N(s,s')}{N(s)}V_k(s')=(
 
 尽管使用完全相同的数据集与停止条件，批量首访 MC 与批量 TD 收敛到**两个不同的方程解**：
 
-**命题 5.1 批量 TD 的确定性等价闭式解**
+**命题 5.1 批量 TD 的确定性等价闭式解（Sutton, 1988；Sutton & Barto, 2018, §6.3）**
 由固定数据集 $\mathcal D$ 统计经验转移频率与经验平均奖励：
 $$\hat P(s'\mid s)\triangleq\frac{N(s,s')}{N(s)},\qquad \hat r(s)\triangleq\frac{1}{N(s)}\sum_{(s,r,s')\in\mathcal D}r.$$
 当 $(I-\gamma\hat P)$ 可逆时（例如 $\gamma<1$，或 $\gamma=1$ 且经验转移图无不可退出闭环），批量 TD 同步归一化迭代收敛至经验 Bellman 方程的唯一闭式解，即**确定性等价估计（certainty-equivalence estimate；表格型最小二乘时序差分 Least-Squares Temporal Difference, LSTD）**：
@@ -6299,7 +6299,7 @@ $$\begin{aligned}
 
 上述命题刻画的是期望算子 $\mathcal T_*$ 的确定性收缩性。Q-learning 每步只用单条采样转移，要保证随机迭代几乎必然收敛，还须满足每个表项被无限次访问且步长满足 Robbins–Monro 条件。行为策略决定哪些条目得到更新，条件期望正确本身并不能替代这两项随机逼近前提。
 
-**定理 6.1（表格 Q-learning、Expected SARSA 与 SARSA 几乎必然收敛定理）**
+**定理 6.1（表格 Q-learning、Expected SARSA 与 SARSA 几乎必然收敛定理；Tsitsiklis, 1994；Jaakkola 等, 1994；Singh 等, 2000）**
 设有限平稳 MDP、$\gamma\in[0,1)$、奖励有界 $|R_t|\le R_{\max}$、表格表示，每个 $(s,a)$ 被无限次更新。令 $n$ 计该表项的更新次数（不是全局时间），步长对当步转移前历史可预测且逐对满足 Robbins–Monro 条件
 
 $$0<\alpha_n(s,a)\le1,\qquad\sum_{n=1}^\infty\alpha_n(s,a)=\infty,\qquad\sum_{n=1}^\infty\alpha_n(s,a)^2<\infty .$$
@@ -6655,7 +6655,7 @@ $$Q_K(s,a)\triangleq\frac{1}{N_K(s,a)}\sum_{i=1}^{N_K(s,a)}G^{(i)}\;\Longleftrig
 
 在给出在线蒙特卡洛控制算法之前，先确立该策略类内的核心单调改进保证：在 $\varepsilon$-软策略类 $\Pi_\varepsilon$ 里，对精确状态-动作价值 $q_\pi$ 取 $\varepsilon$-贪心，新策略仍落在 $\Pi_\varepsilon$ 内且全局状态价值单调不降。
 
-**定理 6.3（ε-软策略单调改进定理，Sutton & Barto, §5.4）**
+**定理 6.3（ε-软策略单调改进定理，Sutton & Barto, 2018, §5.4）**
 设有限平稳 MDP 中奖励有界，满足 $0\le\gamma<1$（或在所涉策略下回合均以概率 $1$ 终止），$\varepsilon\in(0,1)$，旧策略 $\pi\in\Pi_\varepsilon$（即对每个状态 $s\in\mathcal S$ 的 $m=|\mathcal A(s)|$ 个动作均满足 $\pi(a\mid s)\ge\varepsilon/m$）且已知精确状态-动作价值 $q_\pi$。令 $\pi'\in\Pi_\varepsilon$ 为对 $q_\pi$ 的 $\varepsilon$-贪心策略 $\pi'(a\mid s)\triangleq\frac{\varepsilon}{m}+(1-\varepsilon)\mathbf 1\{a=g(s)\}$（其中 $g(s)\in\arg\max_a q_\pi(s,a)$），则对所有 $s\in\mathcal S$，
 
 $$q_\pi(s,\pi'(s))\triangleq\sum_{a}\pi'(a\mid s)\,q_\pi(s,a)\ge v_\pi(s)\quad\Longrightarrow\quad v_{\pi'}(s)\ge v_\pi(s).$$
@@ -7546,7 +7546,7 @@ $G_{k:k+n}$ 的前 $n$ 项是实际观测到的奖励，最后一项 $\gamma^nV(
 
 步数 $n$ 增大时，$n$ 步回报越少依赖尾值估计，越多纳入实得随机奖励，这构成了偏差与方差之间的取舍。先给出约束目标期望偏差的误差缩减定理，再在泥地任务上用精确分布检验偏差与方差的反向变化。
 
-**定理 7.1（n 步回报误差缩减性质）**
+**定理 7.1（n 步回报误差缩减性质；Sutton & Barto, 2018, §7.1）**
 固定策略 $\pi$，冻结同一张 $V$，约定终止后（$k+n\ge T$）奖励与尾值均补为 $0$（$V(S_T)=0$）。记 $\lVert f\rVert_\infty\triangleq\max_{s\in\mathcal S}|f(s)|$，则对任意 $n\in\mathbb Z^+$：
 
 $$\max_{s\in\mathcal S}\bigl|\mathbb E_\pi[G_{k:k+n}\mid S_k=s]-v_\pi(s)\bigr|\le\gamma^n\lVert V-v_\pi\rVert_\infty .$$
@@ -7740,7 +7740,7 @@ $$G_t^\lambda=R_{t+1}+\gamma\Bigl[\underbrace{(1-\lambda)\,V(S_{t+1})}_{\text{�
 
 ### 7.2.3 $\lambda$ 在偏差与方差之间移动
 
-**定理 7.2（λ-回报误差缩减与 TD 误差展开定理）**
+**定理 7.2（λ-回报误差缩减与 TD 误差展开定理；Sutton & Barto, 2018, §12.1）**
 固定策略 $\pi$ 与冻结表 $V$（终止后奖励与估值补零），设单步奖励有界（或各状态单步绝对奖励条件均值 $\mathbb E_\pi[|R_{t+1}|\mid S_t=s]<\infty$）。当 $\gamma\in[0,1)$、$\lambda\in[0,1)$ 时，$\lambda$-回报满足 TD 误差几何展开
 
 $$G_k^\lambda-V(S_k)=\sum_{j=0}^{T-k-1}(\gamma\lambda)^j\,\delta_{k+j}\qquad\bigl(\delta_t\triangleq R_{t+1}+\gamma V(S_{t+1})-V(S_t)\bigr),$$
@@ -8075,7 +8075,7 @@ $$\begin{aligned}
 
 第一个等号代入误差恒等式，要求各 $\delta_t$ 读同一张表；第二个等号交换两个有限和的次序，外层由访问 $k$ 换成误差时刻 $t$。第三个等号则认出内层和正好是累积迹 $e_t(s)$ 的展开式。
 
-**定理 7.4（TD(λ) 冻结表批更新前向–后向等价定理，Sutton & Barto §12.2）**
+**定理 7.4（TD(λ) 冻结表批更新前向–后向等价定理，Sutton & Barto, 2018, §12.2）**
 设回合内价值表 $V$ 冻结（保持初表 $V_0$ 不变），所有增量在回合末统一批量累加写入（即**冻结表批更新**，区别于按时间次序依次覆写的离线 $\lambda$-回报，也不同于第 12 章的离线 RL）。同时设前向与后向采用同一标量常数步长 $\alpha>0$，且累积资格迹在回合初清零（$e_{-1}(s)=0$）。则对每个状态 $s\in\mathcal S$，前向视角按访问求和的回合总增量严格等于后向视角按误差到达次序求和的回合总增量：
 
 $$\sum_{k:\,S_k=s}\alpha\bigl[G_k^\lambda-V(s)\bigr]=\sum_{t=0}^{T-1}\alpha\,\delta_t\,e_t(s).$$
@@ -8932,6 +8932,7 @@ $$
 $$
 \mathbf e_t = \gamma\lambda\,\mathbf e_{t-1} + \boldsymbol\alpha_t\odot\nabla_{\mathbf w}\hat v(S_t,\mathbf w_t),\qquad \mathbf w_{t+1} = \mathbf w_t + \delta_t\,\mathbf e_t.
 $$
+
 如果先构造无步长资格迹 $\bar{\mathbf e}_t = \gamma\lambda\bar{\mathbf e}_{t-1} + \nabla_{\mathbf w}\hat v(S_t,\mathbf w_t)$ 再在外部乘当前步长 $\boldsymbol\alpha_t$，过去访问 $S_k$ 的梯度会被误乘未来时刻 $t$ 的步长 $\boldsymbol\alpha_t$ 而非 $\boldsymbol\alpha_k$。一旦把 $\boldsymbol\alpha_t$ 放进迹内，计算 $\boldsymbol\alpha_t$ 就不能依赖包含未来误差的前向梯度，因此 Adam、RMSProp 与 TIDBD 在理论上不存在精确在线后向资格迹视图；兼容在线后向迹的**函数空间距离预条件器（Function-Space Distance, FSD）**将在[第 17 章 17.5 节](https://yingwen.io/rl-course/reading/chapter-17.html)完整推导。
 
 （图：变步长资格迹的内置与外置对比示意。上：步长内置于资格迹内锁定访问时刻 $\boldsymbol\alpha_t$，延迟误差 $\delta_{t+k}$ 对应系数 $(\gamma\lambda)^k\boldsymbol\alpha_t\delta_{t+k}\nabla\hat v_t$ 与前向严格重合。下：外置步长错乘误差到达时刻的 $\boldsymbol\alpha_{t+k}\ne\boldsymbol\alpha_t$，破坏前向–后向等价并诱发线性不动点偏移。）
@@ -9741,7 +9742,7 @@ S4 向上的成功次数服从参数 $N$、$.1$ 的二项分布，$\hat p$ 的�
 
 在奖励有界、$0\le\gamma<1$ 的有限 MDP 中，本节用状态价值 $v_*,U$ 及 Bellman 最优算子 $\mathcal T_*,\widehat{\mathcal T}_*$ 表述误差界（后文示意图中以 $\tilde v$ 记当前估值；换成状态-动作价值 $Q$ 与相应最优算子时，推导完全相同）。冻结一张价值表 $U$ 时，$\mathcal T_*U-\widehat{\mathcal T}_*U$ 是模型后果加权不同造成的单步价值更新偏差。
 
-**定理 8.1（模型算子误差与价值误差界）**
+**定理 8.1（模型算子误差与价值误差界；Kearns & Singh, 2002；本课推导）**
 设有限折扣 MDP 满足奖励有界 $|R|\le R_{\max}$、$0\le\gamma<1$，真实最优价值为 $v_*$。对当前任意规划估值 $U$，定义依赖 $U$ 的一步模型误差与模型内求解残差：
 
 $$\Delta_{\mathrm{model}}(U)\triangleq\|\mathcal T_*U-\widehat{\mathcal T}_*U\|_\infty,\qquad \Delta_{\mathrm{plan}}(U)\triangleq\|\widehat{\mathcal T}_*U-U\|_\infty.$$
@@ -9807,7 +9808,7 @@ $\Delta_{\mathrm{plan}}(U)=0$ 只说明 $U$ 是模型的最优价值 $\hat v_*$�
 
 误差界把模型误差与规划残差分开以后，可以进一步追问：搜索深度 $h$ 怎样改变模型误差与叶值误差进入根估值的方式？一般的控制问题允许在搜索树内部重新选动作，深度误差界可以严格逐层递推。
 
-**定理 8.2（搜索深度误差递推界与动作排序保持条件）**
+**定理 8.2（搜索深度误差递推界与动作排序保持条件；本课推导）**
 设有限 MDP、奖励有界且 $0\le\gamma<1$。令 $U_h\triangleq\widehat{\mathcal T}_*^h U_0$ 表示在模型中以 $U_0$ 为叶值展开 $h$ 层后的价值，记 $e_h\triangleq\lVert v_*-U_h\rVert_\infty$，并在真实最优值 $v_*$ 处定义状态价值层面的后最大不动点模型误差 $\Delta_{\mathrm{model}}^*\triangleq\|\mathcal T_*v_*-\widehat{\mathcal T}_*v_*\|_\infty$（区别于上一小节随 $U$ 变化的 $\Delta_{\mathrm{model}}(U)$）。则对任意展开深度 $h\in\mathbb N$，
 
 $$e_h\le\underbrace{\gamma^h e_0}_{\text{叶值误差}}+\underbrace{\Delta_{\mathrm{model}}^*\sum_{j=0}^{h-1}\gamma^j}_{\text{各层模型误差}}=\gamma^h e_0+\frac{1-\gamma^h}{1-\gamma}\Delta_{\mathrm{model}}^*.$$
@@ -10432,7 +10433,7 @@ $$\mathbf w_{t+1}=\mathbf w_t+\alpha\bigl[G_t-\hat v(S_t,\mathbf w_t)\bigr]\nabl
 
 （图：梯度 MC 的一次更新沿时间轴读：从 $S_t$ 出发一直走到回合终止，把完整回报 $G_t$ 作为目标，再沿 $\nabla_{\mathbf w}\hat v(S_t,\mathbf w)$ 修正参数。目标不含 $\mathbf w$，所以期望更新是价值误差的负梯度；代价是回合不结束就不能更新。）
 
-**命题（梯度 MC 的无偏随机梯度与线性收敛性）**
+**命题（梯度 MC 的无偏随机梯度与线性收敛性；Sutton & Barto, 2018, §9.3）**
 固定参数 $\mathbf w\in\mathbb R^d$，设 $S_t\sim d_\pi$、完整回报 $G_t$ 按策略 $\pi$ 采样且 $\mathbb E[G_t^2]<\infty$；在可微预测器 $\hat v(s,\mathbf w)$ 满足期望与求导可交换条件（如有限状态空间）下，梯度 MC 的期望更新恰好等于价值误差的负梯度：
 
 $$\frac{\mathbb E_{d_\pi,\pi}[\Delta\mathbf w]}{\alpha}=-\frac12\nabla_{\mathbf w}\overline{\mathrm{VE}}_{d_\pi}(\mathbf w).$$
@@ -10718,7 +10719,7 @@ $$\mathbf A\triangleq\mathbf X^\top\mathbf D_\pi(I-\gamma P_\pi)\mathbf X=\mathb
 
 在 $d_\pi$ 加权内积空间中定义向可表示子空间 $\mathcal F=\{\mathbf X\mathbf w:\mathbf w\in\mathbb R^d\}$ 的正交投影算子 $\Pi_{d_\pi}\triangleq\mathbf X(\mathbf X^\top\mathbf D_\pi\mathbf X)^{-1}\mathbf X^\top\mathbf D_\pi$（$\mathbf D_\pi^{1/2}\mathbf X$ 满列秩时逆存在；更一般情形见 9.3 节），即可在同一几何框架下并列刻画梯度 MC 与半梯度 TD(0) 的不动点。
 
-**命题（线性 MC 与 TD(0) 不动点的投影刻画）**
+**命题（线性 MC 与 TD(0) 不动点的投影刻画；Tsitsiklis & Van Roy, 1997）**
 设线性子空间 $\mathcal F\triangleq\{\mathbf X\mathbf w:\mathbf w\in\mathbb R^d\}$，Bellman 期望算子为 $T_\pi f\triangleq r_\pi+\gamma P_\pi f$，则梯度 MC 解 $f_{\mathrm{MC}}=\mathbf X\mathbf w_{\mathrm{MC}}$ 与半梯度 TD(0) 不动点 $f_{\mathrm{TD}}=\mathbf X\mathbf w_{\mathrm{TD}}$ 分别满足
 
 $$f_{\mathrm{MC}}=\Pi_{d_\pi} v_\pi,\qquad f_{\mathrm{TD}}=\Pi_{d_\pi} T_\pi f_{\mathrm{TD}}\;\Longleftrightarrow\;\mathbf X^\top\mathbf D_\pi(T_\pi f_{\mathrm{TD}}-f_{\mathrm{TD}})=\mathbf 0\;\Longleftrightarrow\;\mathbf A\mathbf w_{\mathrm{TD}}=\mathbf b_0.$$
@@ -10743,7 +10744,7 @@ $$f_{\mathrm{MC}}=\Pi_{d_\pi} v_\pi,\qquad f_{\mathrm{TD}}=\Pi_{d_\pi} T_\pi f_{
 
 进一步地，仿射向量场 $\mathbf b_0-\mathbf A\mathbf w$ 是否可能是某个未知标量目标函数的负梯度？下面的充要条件给出了明确否定答案。
 
-**命题（仿射向量场为梯度场的充要条件与 TD 非梯度性）**
+**命题（仿射向量场为梯度场的充要条件与 TD 非梯度性；Barnard, 1993；本课推导）**
 设线性 TD(0) 平均更新场为 $\bar g(\mathbf w)=\mathbf b_0-\mathbf A\mathbf w$（$\mathbf w\in\mathbb R^d$），其中 $\mathbf A=\mathbf X^\top\mathbf D_\pi(I-\gamma P_\pi)\mathbf X$，则
 
 $$\exists\,\Phi\in C^2(\mathbb R^d)\text{ 使 }\bar g(\mathbf w)=-\nabla\Phi(\mathbf w)\quad\Longleftrightarrow\quad\mathbf A=\mathbf A^\top.$$
@@ -10976,7 +10977,7 @@ $$\overline{\mathrm{VE}}_{d_\pi}(\mathbf w_{\mathrm{TD}})=\|v_\pi-f_{\mathrm{TD}
 
 在离策略线性 TD(0)（9.1 节算法 9.2）中，单步动作重要性比率 $\rho_t\triangleq\pi(A_t\mid S_t)/b(A_t\mid S_t)$ 仅校正给定起点下的条件动作分布，更新起点依然按行为状态分布 $d_b$ 加权，因此期望更新写为 $\mathbb E_b[\rho_t\delta_t\mathbf x_t]=\mathbf b_0-\mathbf A_b\mathbf w$。
 
-**定理（离策略线性半梯度 TD(0) 矩阵稳定性判据）**
+**定理（离策略线性半梯度 TD(0) 矩阵稳定性判据；Tsitsiklis & Van Roy, 1997；Sutton 等, 2016）**
 设线性特征阵为 $\mathbf X$，覆盖策略 $b$ 诱导行为状态分布 $d_b$（$\mathbf D_b\triangleq\operatorname{diag}(d_b)$），定义离策略矩阵与右端项为
 
 $$\mathbf A_b\triangleq\mathbf X^\top\mathbf D_b(I-\gamma P_\pi)\mathbf X,\qquad \mathbf b_0\triangleq\mathbf X^\top\mathbf D_br_\pi.$$
@@ -11562,7 +11563,7 @@ $$q_v(s,a)=\bar r(\phi(s),a)+\gamma\sum_{\bar s'\in\bar{\mathcal S}}\bar P(\bar 
 
 例如将 $s_1,s_2$ 合并为抽象状态 $\bar s_1$，若两者在动作 $a$ 下期望奖励均为 $0$ 且到 $\bar s_1,\bar s_2$ 的概率均为 $.3,.7$，则二者共享同一更新式 $\gamma[.3\,\bar v(\bar s_1)+.7\,\bar v(\bar s_2)]$，价值迭代可直接运行于聚合模型之上（讲义中的聚合模型）。进一步地，状态空间的对称结构给出无损参数共享的对称性定理（Ravindran 与 Barto，2004，MDP 同态；Li、Walsh 与 Littman，2006，$Q^*$-无关抽象）。
 
-**定理（MDP 状态对称性与最优状态-动作价值不变性）**
+**定理（MDP 状态对称性与最优状态-动作价值不变性；Ravindran & Barto, 2001；van der Pol 等, 2020）**
 设有限折扣 MDP 满足 $0\le\gamma<1$，双射 $\sigma:\mathcal S\to\mathcal S$ 保持可用动作集，且对所有 $s,s'\in\mathcal S,\ a\in\mathcal A(s)$ 均有 $r(\sigma(s),a)=r(s,a)$ 与 $P(\sigma(s')\mid\sigma(s),a)=P(s'\mid s,a)$，则
 
 $$q_*(\sigma(s),a)=q_*(s,a),\qquad \forall\,s\in\mathcal S,\ a\in\mathcal A(s).$$
@@ -12720,7 +12721,7 @@ $$\|v_*-v_{\pi_Q}\|_\infty\le\frac{2}{1-\gamma}\,\|Q-q_*\|_\infty.$$
 
 **问题。** 即使每个动作的价值估计本身完全无偏，Q-learning 与 DQN 的自举标签仍需对各动作估值取最大 $\max_c\hat q_c$。这一非线性极大值算子为什么会系统性引入正向偏差，甚至颠倒前驱状态的最优决策？
 
-**定理 10.3　最大化偏差不等式（Jensen）**
+**定理 10.3　最大化偏差不等式（Jensen, 1906；van Hasselt, 2010）**
 设有限动作集 $|\mathcal A|=K<\infty$，各动作随机估计 $\hat q_c$ 满足 $\mathbb E[|\hat q_c|]<\infty$（$\forall c\in\mathcal A$），则：
 $$\mathbb E\bigl[\max_{c\in\mathcal A}\hat q_c\bigr]\ge\max_{c\in\mathcal A}\mathbb E[\hat q_c].$$
 当所有估计均无偏（$\mathbb E[\hat q_c]=q_c$）时，偏差恒非负；当且仅当不存在单一固定动作几乎必然取最大（等价地，对任一 $c^*\in\arg\max_c q_c$ 均有 $\mathbb P(\max_c\hat q_c>\hat q_{c^*})>0$）时，最大值期望严格高于真实最优价值 $\max_c q_c$。
@@ -13698,7 +13699,7 @@ $$\mathbf g_{\mathrm{pre}}=\mathbf g_h\odot(1-\mathbf h\odot\mathbf h),\qquad \n
 
 承接 10.4.1 节的 $K$ 动作高斯误差表，下面三步推出正向最大化偏差的经典上界：
 
-**命题 10.2　高斯最大值偏差上界**
+**命题 10.2　高斯最大值偏差上界（本课推导）**
 设 $\varepsilon_c\sim\mathcal N(0,\sigma^2)$（$c=1,\dots,K$，无需相互独立），记 $M\triangleq\max_{1\le c\le K}\varepsilon_c$，则：
 $$\mathbb E[M]\le\sigma\sqrt{2\ln K}.$$
 
@@ -14277,7 +14278,7 @@ $$
 
 （图：11.2 节的逻辑。读法同 11.1 节的图：左列主线，箭头旁红字是走下一步的原因；虚线框是旁支或选读；顶部灰框上接，底部金框下接。）
 
-**命题　REINFORCE 无偏估计量与状态基线不变性**
+**命题　REINFORCE 无偏估计量与状态基线不变性（Williams, 1992；Sutton & Barto, 2018, §13.4）**
 设满足 11.1 节策略梯度求导与得分可积前提，固定当前参数 $\boldsymbol\theta$ 按 $\pi_{\boldsymbol\theta}$ 独立采集 $N\ge 1$ 条完整回合 $\tau^{(1)},\dots,\tau^{(N)}$，取仅依赖当前状态（在本次行动 $A_t$ 前可知）的可测函数 $b:\mathcal S\to\mathbb R$ 作为基线，且回报得分项与基线得分项满足绝对可积条件 $\sum_{t=0}^{\infty}\mathbb E_{\pi_{\boldsymbol\theta}}\bigl[\mathbf 1_{\{t<T\}}\gamma^t(|G_t|+|b(S_t)|)\,\|\nabla_{\boldsymbol\theta}\log\pi_{\boldsymbol\theta}(A_t\mid S_t)\|\bigr]<\infty$（在有限状态、有界回报与有界时域下自动满足），构造蒙特卡洛估计量
 $$
 \widehat{\mathbf g}_{\mathrm{MC}}
@@ -14519,7 +14520,7 @@ $$
 
 **读法**　$\widehat A_t^{\mathrm{GAE}}+V_{\mathbf w}(S_t)$ 正是[第 7 章](https://yingwen.io/rl-course/reading/chapter-07.html)的 $\lambda$-回报，$\widehat A_t=\delta_t+\gamma\lambda\widehat A_{t+1}$ 是其反向递推。$\lambda=0$ 退化为一步 TD 优势 $\delta_t$，$\lambda=1$ 在完整终止回合上退化为蒙特卡洛回报减基线 $G_t-V_{\mathbf w}(S_t)$。
 
-**命题　GAE 评论者误差传播恒等式**
+**命题　GAE 评论者误差传播恒等式（本课推导，Lean 已核）**
 记评论者逼近误差 $\chi(s)\triangleq V_{\mathbf w}(s)-v_\pi(s)$（终止态 $S_T$ 处规定 $\chi(S_T)=0$）。在有限终止回合 $\{S_t,A_t,R_{t+1}\}_{t=0}^{T-1}$ 上，由近似评论者 $V_{\mathbf w}$ 与精确价值 $v_\pi$ 分别构造的 GAE 优势精确满足
 $$
 \widehat A_t^{\lambda,V}-\widehat A_t^{\lambda,v_\pi}
@@ -14631,7 +14632,7 @@ $$
 $$
 几何上，这等价于残差 $q_\pi-Q_{\mathbf w^\star}$ 在内积 $\langle f,h\rangle_{n_\pi,\pi_{\boldsymbol\theta}}=\mathbb E_{n_\pi,\pi_{\boldsymbol\theta}}[fh]$ 下与得分子空间 $\operatorname{span}(\boldsymbol\phi_{\boldsymbol\theta})$ 严格正交。当 Fisher 矩阵 $F(\boldsymbol\theta)$ 正定时，解唯一为 $\mathbf w^\star=F(\boldsymbol\theta)^{-1}\nabla_{\boldsymbol\theta}J(\boldsymbol\theta)$；当深度过参数化网络导致 $F(\boldsymbol\theta)$ 奇异时，由 $\nabla_{\boldsymbol\theta}J(\boldsymbol\theta)\in\operatorname{Range}(F(\boldsymbol\theta))$（因任取 $u\in\ker(F)$ 有 $\mathbb E[(u^\top\boldsymbol\phi_{\boldsymbol\theta})^2]=0\implies u^\top\nabla J=0$），正规方程仍有解，最小范数自然策略梯度方向由 Moore–Penrose 伪逆唯一给出：$\mathbf w^\star=F(\boldsymbol\theta)^+\nabla_{\boldsymbol\theta}J(\boldsymbol\theta)$。$\square$
 
-从计算神经科学视角看，行动者–评论者结构也与哺乳动物基底神经节（basal ganglia）的分工相呼应。腹侧纹状体（ventral striatum）参与状态价值预测，中脑多巴胺神经元则编码时序差分预测误差 $\delta_t$。该信号同时投射至腹侧与背侧纹状体（dorsal striatum），驱动评论者预测校准与行动者运动策略选择（[Barto 1995](https://doi.org/10.1016/0004-3702%2894%2900011-O)；Joel、Niv 与 Ruppin 2002；Niv 2009）。这一生物学类比为“共享同一 TD 误差驱动双模块协同演化”提供了跨学科印证。
+从计算神经科学视角看，行动者–评论者结构也与哺乳动物基底神经节（basal ganglia）的分工相呼应。腹侧纹状体参与状态价值预测，中脑多巴胺神经元则编码时序差分预测误差 $\delta_t$。该信号同时投射至腹侧与背侧纹状体，驱动评论者预测校准与行动者运动策略选择（[Barto 1995](https://doi.org/10.1016/0004-3702%2894%2900011-O)；Joel、Niv 与 Ruppin 2002；Niv 2009）。这一生物学类比为“共享同一 TD 误差驱动双模块协同演化”提供了跨学科印证。
 
 （图：相容函数逼近的得分子空间正交投影几何。真实状态-动作价值 $q_\pi$ 正交投影至策略得分子空间 $\operatorname{span}(\nabla\log\pi_{\boldsymbol\theta})$ 得到最小二乘解 $Q_{\mathbf w^\star}$，残差 $q_\pi-Q_{\mathbf w^\star}$ 与得分正交，故替代 $q_\pi$ 不引入梯度偏差，且 $\mathbf w^\star=F^{-1}\nabla_{\boldsymbol\theta}J$ 直接衔接 11.4 节自然梯度。）
 
@@ -15138,7 +15139,7 @@ $$
 
 在从同策略（11.1–11.5）转向经验回放（11.6–11.9）之际，可以把全章主流算法置于同一个**单状态正则化策略改进问题**旁对照。
 
-**命题　逐状态 KL 与熵正则改进的指数闭式解**
+**命题　逐状态 KL 与熵正则改进的指数闭式解（Peters 等, 2010；本课推导）**
 在固定状态 $s$ 与给定状态-动作价值 $q(a)$、旧策略 $\pi_o(a)>0$、步长系数 $\eta>0$ 与熵温度 $\kappa\ge 0$ 下，在概率单纯形 $\Delta(\mathcal A)$ 上求解
 $$
 \max_{\nu\in\Delta(\mathcal A)}\;\sum_a\nu(a)\,q(a)+\kappa\,\mathcal H(\nu)-\frac{1}{\eta}\,D_{\mathrm{KL}}(\nu\,\Vert\,\pi_o),
@@ -15495,7 +15496,7 @@ $$
 
 固定状态 $s$ 与动作估值 $Q_a\triangleq Q(s,a)$，单步熵正则策略改进具有唯一解析解。
 
-**命题　熵正则改进的 Boltzmann 闭式解**
+**命题　熵正则改进的 Boltzmann 闭式解（Ziebart, 2010；Haarnoja 等, 2018）**
 在固定状态 $s$、有限动作估值 $Q_a$ 与 $\kappa>0$ 下，于单纯形 $\sum_a u_a=1$ 上最大化严格凹函数 $F_Q(u)\triangleq\sum_a u_a[Q_a-\kappa\log u_a]$，由拉格朗日一阶条件 $Q_a-\kappa(1+\log u_a)=\nu_{\mathrm{lag}}$，唯一极大点必落于单纯形内部（边界处熵导数趋 $+\infty$）且为 **Boltzmann 分布**：
 $$
 u_Q(a)=\frac{\exp(Q_a/\kappa)}{Z(s)},\qquad Z(s)\triangleq\sum_{c\in\mathcal A}\exp(Q_c/\kappa).
@@ -15892,7 +15893,7 @@ $$
 
 ### 11.10.1 从局部到全程
 
-**定理　正则化性能差异恒等式（含最大熵）**
+**定理　正则化性能差异恒等式（含最大熵；Geist 等, 2019；本课推导）**
 设有限离散动作空间（或策略熵一致有界），策略 $\pi',\pi_o$ 共用初始分布 $d_0$ 与环境转移分布 $K$，$\gamma\in[0,1)$ 且奖励有界。记软状态-动作价值 $q^\kappa_o(s,a)$（含当前奖励及后续各步熵，不含首动作熵），定义单状态局部改善量
 $$
 F_s(\nu)\triangleq\sum_a\nu(a)\,q^\kappa_o(s,a)+\kappa\,\mathcal H(\nu),\qquad
@@ -16921,7 +16922,7 @@ $$C^\star(\pi)\triangleq\sup_{(s,a)}\frac{d_\pi(s,a)}{d_{\mathcal D}(s,a)},\qqua
 
 然而，仅有良好覆盖与**可实现性**（realizability，即真实价值 $q_\pi\in\mathcal F$）仍不足以保证离线价值迭代收敛，包括拟合 Q 评价（Fitted Q-Evaluation, FQE）与拟合 Q 迭代（Fitted Q-Iteration, FQI）。离线价值迭代的关键理论前提是**贝尔曼完备性**（Bellman completeness），即函数类 $\mathcal F$ 在 Bellman 算子 $\mathcal T_\pi$ 作用下近似闭合（见[第 9 章 9.6 节](https://yingwen.io/rl-course/reading/chapter-09.html)）。
 
-**定理（贝尔曼完备性与离线悲观样本界）**
+**定理（贝尔曼完备性与离线悲观样本界；Chen & Jiang, 2019；Xie 等, 2021）**
 设离线样本 $\mathcal D$ 由 $N$ 条独立同分布转移构成且奖励有界（如 $r\in[0,1]$）。有限（闭）价值函数类 $\mathcal F$ 与候选策略类 $\Pi$（含 $\pi^\star\in\Pi$）对全部 $\pi\in\Pi$ 满足逐点贝尔曼完备性（$\forall f\in\mathcal F,\ \mathcal T_\pi f\in\mathcal F$）与可实现性（$q_\pi\in\mathcal F$），且 $\pi^\star$ 满足单策略覆盖 $C^\star(\pi^\star)<\infty$。则对任意 $\delta\in(0,1)$，以至少 $1-\delta$ 的概率，离线悲观策略 $\hat\pi_{\mathrm{pess}}$ 满足次优间隙界（[Chen 与 Jiang 2019](https://proceedings.mlr.press/v97/chen19e.html)；[Jin 等 2021](https://proceedings.mlr.press/v139/jin21e.html)；[Rashidinejad 等 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/60ce36723c17bbac504f2ef4c8a46995-Abstract.html)；[Xie 等 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/34f98c7c5d7063181da890ea8d25265a-Abstract.html)；[Foster 等 2021](https://arxiv.org/abs/2111.10919)）：
 $$J(\pi^\star)-J(\hat\pi_{\mathrm{pess}})\le \tilde O\!\left(\frac{1}{(1-\gamma)^2}\sqrt{\frac{C^\star(\pi^\star)\log(|\mathcal F||\Pi|/\delta)}{N}}\right).$$
 该界仅依赖比较策略的单策略集中系数 $C^\star(\pi^\star)$ 而非全策略集中系数。另注数据分布下的 $\varepsilon_{\mathrm{bc}}\triangleq\sup_{f\in\mathcal F}\inf_{g\in\mathcal F}\|g-\mathcal T_\pi f\|_{2,d_{\mathcal D}}=0$ 只蕴含 $L_2(d_{\mathcal D})$ 闭包内近似，在非闭函数类或未覆盖状态处不等价于逐点封闭性。当 $\varepsilon_{\mathrm{bc}}>0$ 时，上述无偏一致收敛保证不再成立：最坏情形下自举投影残差可与分布偏移耦合，在样本量 $N\to\infty$ 后仍留下不可消除的系统偏差（具体轨迹是否放大取决于初值与函数类几何，并非只要 $\varepsilon_{\mathrm{bc}}>0$ 就必然逐步发散）。
@@ -17404,7 +17405,7 @@ $$\widehat{\boldsymbol\psi}\in\arg\max_{\boldsymbol\psi}\;\mathbb E_{(s,a,r,s')\
 
 **有限时域仿真引理与策略损失界。** 当单步奖励误差与转移分布总变差误差一致有界时，有限时域价值误差呈 $O(H^2)$ 累积。由此可得模型内最优策略的真实性能损失上界（[Kearns 与 Singh 1998](https://web.eecs.umich.edu/~baveja/Papers/ICML98_KS.pdf)/2002，Simulation Lemma），并导出后续的短分支截断（MBPO）与不确定性分解：
 
-**定理（有限时域仿真引理与模型规划损失界，Simulation Lemma）**
+**定理（有限时域仿真引理与模型规划损失界，Simulation Lemma；Kearns & Singh, 2002）**
 设每步奖励 $r\in[0,R_{\max}]$，时域为 $H$（$\gamma=1$），环境与模型共用状态、动作与起点，且**对全部 $(s,a)\in\mathcal S\times\mathcal A$ 一致成立**：平均即时奖励误差 $|\widehat r(s,a)-r(s,a)|\le\epsilon_r$，转移分布总变差距离 $\operatorname{TV}\big(\widehat P(\cdot\mid s,a),P(\cdot\mid s,a)\big)\le\epsilon_p$。令 $\widehat\pi\in\arg\max_\pi\widehat J(\pi)$ 为模型内最优策略、$\pi^\star$ 为真实最优策略，记 $E_H\triangleq H\epsilon_r+\tfrac12H(H-1)R_{\max}\epsilon_p$，则
 $$\forall\pi:\;\big|\widehat J(\pi)-J(\pi)\big|\le E_H,\qquad J(\pi^\star)-J(\widehat\pi)\le 2E_H.$$
 
@@ -17551,7 +17552,7 @@ $$e_h=\widehat v_h-v_h=\underbrace{(\widehat p-p)\,v_{h-1}}_{\text{本门通过�
 
 第 8 章 8.5 节留下一个问题：用一步模型递推多步时，模型只保留条件均值够不够？在随机环境中，均方误差回归只能给出条件均值，一旦遇上非线性后继动力学、非线性价值函数或 $\max_a$ 取大，串联一步均值就会触发 **Jensen 偏差**（[Sutton 2024](http://incompleteideas.net/IncIdeas/OneStepTrap.html)，One-Step Trap；[Kudashkina 等 2021](https://arxiv.org/abs/2104.08543)）：
 
-**命题（非线性均值模型偏差与概率分布递推）**
+**命题（非线性均值模型偏差与概率分布递推；本课推导）**
 记均方一步期望模型为 $m(s,a)\triangleq\arg\min_f\mathbb E[\|S'-f\|^2\mid s,a]=\mathbb E[S'\mid s,a]$。对非线性读出 $g$（如非线性后继映射 $m(\cdot)$、非线性价值 $v(\cdot)$ 或贪心算子 $\max_a$），一般有
 $$\mathbb E\!\big[g(S')\mid s,a\big]\neq g\!\big(\mathbb E[S'\mid s,a]\big)=g\!\big(m(s,a)\big).$$
 标量读出 $g$ 对**全部可能后继分布**均无偏，当且仅当 $g$ 为仿射函数；对固定非退化分布，当 $g$ 在支撑上严格凸或严格凹时严格存在 Jensen 偏差（但特定对称分布下个别非凸凹非线性读出仍可碰巧无偏）。传播完整条件概率分布 $\widehat p_{\boldsymbol\psi}(s',r\mid s,a)$（如以最大似然拟合，并在含吸收终点的状态空间递推 $d_{k+1}=d_k P_\pi$、前 $K$ 步回报 $\sum_{k=0}^{K-1}\gamma^k d_k r_\pi$）可对任意可积读出消除偏差；若仅查询少量特定读出，亦可直接学习对应充分统计量或期望。
@@ -17597,7 +17598,7 @@ $$\mathbb E\!\big[g(S')\mid s,a\big]\neq g\!\big(\mathbb E[S'\mid s,a]\big)=g\!\
 $$R(s,o)\triangleq\mathbb E\!\left[\sum_{t=0}^{K_o-1}\gamma^t R_{t+1}\,\middle|\,S_0=s,o\right],\qquad P_\gamma(s'\mid s,o)\triangleq\sum_{k=1}^{\infty}\gamma^k\Pr(S_k=s',K_o=k\mid S_0=s,o).$$
 在半马尔可夫决策过程（Semi-Markov Decision Process, SMDP）抽象层上，多步串联折叠为单次抽象转移，规划直接执行选项级 Bellman 最优方程：$Q(s,o)=R(s,o)+\sum_{s'}P_\gamma(s'\mid s,o)\max_{o'}Q(s',o')$。（此处为第 II 部分衔接第 III 部分的先导引介；严格 SMDP 理论与选项模型学习见[第 20 章](https://yingwen.io/rl-course/reading/chapter-20.html)–[第 21 章](https://yingwen.io/rl-course/reading/chapter-21.html)。）
 
-**推论（时间抽象的规划误差降阶）**
+**推论（时间抽象的规划误差降阶；本课推导）**
 设每原子步奖励落于 $[0,R_{\max}]$，选项模型的宏观奖励误差至多为 $\varepsilon_R$、多步跳变转移总变差误差至多为 $\varepsilon_{\mathrm{opt}}$。若每个选项具有固定时长 $K_o\equiv K$（且 $K\mid H$，故覆盖原子时域 $H$ 恰需 $H_{\mathrm{eff}}=H/K$ 个宏观决策步，单选项累积奖励严格满足 $R_{\mathrm{opt},\max}=K R_{\max}$），则在原语总回报量纲下，规划评估误差满足
 $$\big|\widehat V_{\mathrm{opt}}-V_{\mathrm{opt}}\big|\;\le\; H_{\mathrm{eff}}\varepsilon_R + \frac{1}{2}H_{\mathrm{eff}}(H_{\mathrm{eff}}-1)\,K R_{\max}\,\varepsilon_{\mathrm{opt}} \;\le\; \frac{H}{K}\varepsilon_R + \frac{H^2}{2K}\,\varepsilon_{\mathrm{opt}}\,R_{\max}.$$
 若改以单选项奖励尺度 $R_{\mathrm{opt},\max}=K R_{\max}$ 书写，上式即 $H_{\mathrm{eff}}\varepsilon_R+O(H_{\mathrm{eff}}^2\varepsilon_{\mathrm{opt}}R_{\mathrm{opt},\max})$。可见时间抽象对主导误差项带来按 $K$ **线性压缩**（前提是直接多步监督习得使 $\varepsilon_{\mathrm{opt}}<K\varepsilon_p$，不随 $K$ 线性膨胀），而非平方级压缩。对于随机持续时长 $K_o$：若在固定 $H_{\mathrm{eff}}$ 个宏观决策步上规划且各选项期望时长一致满足 $\sup_{s,o}\mathbb E[K_o\mid s,o]\le\bar K_o$，则仅单选项**期望**奖励满足 $0\le R(s,o)\le\bar K_o R_{\max}$（逐路径单选项奖励仍可达到 $K_{\max}R_{\max}>\bar K_o R_{\max}$，不可将平均时长 $\bar K_o$ 等同于逐路径奖励上界），上述仿射界仍对固定 $H_{\mathrm{eff}}$ 个宏观步成立（以 $\bar K_o$ 代 $K$）；若改为固定原子总时域 $H$ 且 $1\le K_{\min}\le K_o\le K_{\max}$，则须按有界时长与随机停时截断分析（最坏宏观步数至多 $\lceil H/K_{\min}\rceil$，逐路径单选项奖励上界为 $K_{\max}R_{\max}$），不能直接以 $H/\bar K_o$ 替换。
@@ -17622,7 +17623,7 @@ $$\big|\widehat V_{\mathrm{opt}}-V_{\mathrm{opt}}\big|\;\le\; H_{\mathrm{eff}}\v
 
 从监督学习看，模型拟合损失只约束训练数据的访问分布 $d_{\mathcal D}$，但规划器比较众多候选时会主动搜寻预测回报最高的区域，令规划查询分布 $d_P$ 偏离 $d_{\mathcal D}$。两者的风险关系与 12.1 节的集中系数完全同形：
 
-**命题（规划查询分布偏移风险界，Model-Query Contract）**
+**命题（规划查询分布偏移风险界，Model-Query Contract；本课推导）**
 固定模型，记非负单步预测损失 $\ell(s,a)\ge 0$、训练经验风险 $\mathcal L_{\mathcal D}\triangleq\mathbb E_{d_{\mathcal D}}[\ell]$ 与规划查询风险 $\mathcal L_P\triangleq\mathbb E_{d_P}[\ell]$。若 $\operatorname{supp}(d_P)\subseteq\operatorname{supp}(d_{\mathcal D})$ 且密度比一致有界 $d_P(s,a)/d_{\mathcal D}(s,a)\le C$，则
 $$\mathcal L_P=\mathbb E_{d_{\mathcal D}}\!\left[\frac{d_P(S,A)}{d_{\mathcal D}(S,A)}\,\ell(S,A)\right]\le C\,\mathcal L_{\mathcal D}.$$
 若规划器查询落入 $d_{\mathcal D}=0$ 的未见区域，则连有限的 $C$ 也不存在。
@@ -18738,7 +18739,7 @@ $$\begin{aligned}
 
 此外，CE 与 CCE 无需显式求解大规模线性规划，可由各方独立运行在线**无悔学习（No-Regret Learning）**与**反事实悔恨最小化（Counterfactual Regret Minimization, CFR）**算法自动收敛抵达（[Zinkevich 等 2007](https://proceedings.neurips.cc/paper_files/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html)；[Blum 与 Mansour 2007](https://jmlr.org/papers/v8/blum07a.html)；[Brown 与 Sandholm 2018](https://doi.org/10.1126/science.aao1733), 2019）：
 
-**定理（无悔学习收敛定理与反事实悔恨最小化 CFR）**
+**定理（无悔学习收敛定理与反事实悔恨最小化 CFR；Zinkevich 等, 2007）**
 记第 $t$ 轮联合策略分布为 $\sigma_t$、前 $T$ 轮历史经验平均分布为 $\bar\sigma_T\triangleq\frac1T\sum_{t=1}^T\sigma_t$。其中**外部悔恨** $R_T^{\mathrm{ext}}$ 衡量“与事后全程固定单一动作 $\tilde a^i$ 的最优收益之差”，而更强的**交换悔恨（Swap Regret）** $R_T^{\mathrm{swap}}\triangleq\max_{\phi:\mathcal A^i\to\mathcal A^i}\sum_{t=1}^T\mathbb E_{\sigma_t}[u_i(\phi(a^i),\mathbf a^{-i})-u_i(\mathbf a)]$ 允许把历史上每次选动作 $a^i$ 统一替换为另一动作 $\phi(a^i)$。若各方独立运行无悔算法，使其平均外部悔恨或平均交换悔恨趋于零，则
 $$\frac{R_T^{\mathrm{ext}}}{T}\to 0\;\;\Longrightarrow\;\;\bar\sigma_T\to\mathrm{CCE},\qquad \frac{R_T^{\mathrm{swap}}}{T}\to 0\;\;\Longrightarrow\;\;\bar\sigma_T\to\mathrm{CE}.$$
 代表性的 **CFR** 在每个信息集上按**悔恨匹配（Regret Matching）**规则将动作概率正比于正累计悔恨：
@@ -19905,7 +19906,7 @@ $$[(1+w)-w]+[1-w]=0\quad\Rightarrow\quad w_{\mathrm{TD}}=2.$$
 
 后继状态因有损摘要而混叠时，一步自举共享同一尾值，仅见眼前代价而将长期更优动作排反（对应幻灯片 混叠下的自举（一）：动作排序偏移定理 与 混叠下的自举（二）：数值校验与翻转阈值）。
 
-**命题：后继状态混叠下的 λ-回报动作排序偏移**
+**命题：后继状态混叠下的 λ-回报动作排序偏移（本课推导）**
 考虑两步无折扣决策：首动作 $+$ 与 $-$ 分别付出即时代价 $c_+>c_-$，到达真实后继状态 $s'_+$、$s'_-$ 并获终局价值 $v_+>v_-$，且长期净优 $v_+-v_->c_+-c_->0$。若状态摘要将 $s'_+$ 与 $s'_-$ 混叠为同一摘要态并共享尾值估计 $\bar v$，记状态-动作价值差 $\Delta_\lambda\triangleq\hat q_\lambda(s_0,+)-\hat q_\lambda(s_0,-)$，则两支的 $\lambda$-回报分别为 $-c_\pm+(1-\lambda)\bar v+\lambda v_\pm$，相减后混叠尾值 $(1-\lambda)\bar v$ 严格抵消：
 
 $$\Delta_\lambda=-(c_+-c_-)+\lambda(v_+-v_-),\qquad \Delta_\lambda>0\;\Longleftrightarrow\;\lambda>\lambda^*\triangleq\frac{c_+-c_-}{v_+-v_-}\in(0,1).$$
@@ -20102,7 +20103,7 @@ $$\mathcal L_{\mathrm{SFT}}(\boldsymbol\theta)\triangleq -\mathbb E_{(x,y)\sim\m
 
 将偏离 $\pi_{\mathrm{ref}}$ 的 KL 散度按系数 $\beta>0$ 计入目标，最优分布即参考分布按 $e^{u/\beta}$ 指数重加权：
 
-**定理 13.1 KL 正则化策略优化的闭式最优策略与支撑包含**
+**定理 13.1 KL 正则化策略优化的闭式最优策略与支撑包含（Ziebart, 2010；Rafailov 等, 2023）**
 给定提示 $x$、有限或可数回答空间 $\mathcal Y$、有界奖励函数 $r(x,y)$、正温度系数 $\beta>0$ 与参考策略 $\pi_{\mathrm{ref}}(\cdot\mid x)$，考虑 KL 正则化策略优化目标
 $$J_\beta(\pi\mid x)\triangleq \mathbb E_{y\sim\pi(\cdot\mid x)}[r(x,y)] - \beta D_{\mathrm{KL}}\!\bigl(\pi(\cdot\mid x)\Vert\pi_{\mathrm{ref}}(\cdot\mid x)\bigr).$$
 若配分函数 $Z_\beta(x)\triangleq \sum_{y\in\mathcal Y}\pi_{\mathrm{ref}}(y\mid x)\exp\!\bigl(r(x,y)/\beta\bigr)<\infty$，则 $J_\beta(\pi\mid x)$ 存在唯一全局最优策略
@@ -20151,7 +20152,7 @@ $$\begin{aligned}
 
 承接定理 13.1 的序列级 KL 正则闭式解 $\pi^*_\beta(y\mid x)=\pi_{\mathrm{ref}}(y\mid x)e^{\hat u(x,y)/\beta}/Z(x)$，将其沿自回归词元前缀树反向展开，即可得到词元级软 Bellman 递推与隐式软优势（对应幻灯片 词元级软 Bellman 递推与隐式软优势）。
 
-**推论：自回归词元级软 Bellman 方程与软优势恒等式**
+**推论：自回归词元级软 Bellman 方程与软优势恒等式（Rafailov 等, 2024；本课推导）**
 在词元确定拼接、仅终局给奖 $\hat u(x,y)$ 且边界取 $v_{*,\beta}(x\circ y)\triangleq \hat u(x,y)$、$q_{*,\beta}(s,a)\triangleq v_{*,\beta}(s\circ a)$ 的自回归决策树上，反向递推定义软状态价值 $v_{*,\beta}(s)$ 与逐词最优策略 $\pi^*_\beta(a\mid s)$：
 
 $$v_{*,\beta}(s)=\beta\log\sum_{a\in\mathcal V}\pi_{\mathrm{ref}}(a\mid s)\,e^{q_{*,\beta}(s,a)/\beta},\qquad \pi^*_\beta(a\mid s)=\pi_{\mathrm{ref}}(a\mid s)\exp\!\left(\frac{q_{*,\beta}(s,a)-v_{*,\beta}(s)}{\beta}\right).$$
@@ -20198,7 +20199,7 @@ $$\nabla J_1=\mathbb E\!\left[\sum_{j=1}^{|y|}\big(S(c,y)-B_j\big)\nabla_{\bolds
 
 （图：横轴是当前的隐式效用差 $\Delta_\theta$，蓝色曲线给出该对样本的梯度权重 $1-\sigma(\Delta_\theta)$：$\Delta_\theta=-2$ 时约 .88，$\Delta_\theta=0$ 时为 .50，$\Delta_\theta=2$ 时约 .12。模型越低估胜者（$\Delta_\theta<0$），更新权重越大；胜者已明显靠前时推力变轻。）
 
-**定理 13.2 直接偏好优化（DPO）的隐式奖励重参数化与梯度等价性**
+**定理 13.2 直接偏好优化（DPO）的隐式奖励重参数化与梯度等价性（Rafailov 等, 2023）**
 假设人类成对偏好服从 Bradley–Terry 模型 $P^*(y_w\succ y_l\mid x)=\sigma\bigl(r^*(x,y_w)-r^*(x,y_l)\bigr)$，KL 正则系数 $\beta>0$，且参考策略 $\pi_{\mathrm{ref}}$ 覆盖偏好对支撑。记由定理 13.1 导出的隐式奖励为 $\hat r_{\boldsymbol\theta}(x,y)\triangleq \beta\log\frac{\pi_{\boldsymbol\theta}(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)}$，则：
 1. **配分函数消去与可辨识条件**：对 KL 正则最优策略 $\pi^*_\beta$，真实奖励与隐式奖励仅差依赖提示 $x$ 的加性项 $r^*(x,y)=\hat r_{\pi^*_\beta}(x,y)+\beta\log Z_\beta(x)$，配分函数在同提示比较中精确消去。无额外图条件时，$\pi^*_\beta$ 必属于 $L_{\mathrm{DPO}}$ 的总体极小解集；当且仅当对提示 $x$ 观测到的成对比较图覆盖整个参考支撑 $\operatorname{supp}(\pi_{\mathrm{ref}}(\cdot\mid x))$ 且连通时，全支撑总体极小解唯一，精确恢复两阶段 RLHF 最优策略 $\pi^*_\beta$。
 2. **解析梯度结构**：DPO 损失关于参数 $\boldsymbol\theta$ 的梯度为
@@ -20316,7 +20317,7 @@ $$k(z,w)=\log\frac{p_T(w\mid z)}{p_{\boldsymbol\theta}(w\mid z)},\qquad -\nabla_
 
 $$-\nabla D_{\mathrm{KL}}(P_{\boldsymbol\theta}\Vert P_T)=\mathbb E_{P_{\boldsymbol\theta}}\sum_j s_j\left[\underbrace{k_j}_{\text{当前词}}+\underbrace{\sum_{m>j}k_m}_{\text{所到达的后续前缀}}\right].$$
 
-**定理 13.3 同策略蒸馏（OPD）与同策略自蒸馏（OPSD）的逆向 KL 梯度与暴露偏差消除**
+**定理 13.3 同策略蒸馏（OPD）与同策略自蒸馏（OPSD）的逆向 KL 梯度与暴露偏差消除（Agarwal 等, 2024；本课推导）**
 设学生策略 $p_{\boldsymbol\theta}$ 与固定教师分布 $p_T$（OPSD 中冻结 $\boldsymbol\theta_{\mathrm{old}}$，取特权自教师 $p_T(\cdot\mid z)\triangleq p_{\boldsymbol\theta_{\mathrm{old}}}(\cdot\mid z,c_{\mathrm{priv}})$）在同一交互接口与环境核 $K$ 下生成完整轨迹分布 $P_{\boldsymbol\theta},P_T$。假设支撑覆盖 $\operatorname{supp}(P_{\boldsymbol\theta})\subseteq\operatorname{supp}(P_T)$ 且轨迹长度有界（或满足求导与期望可交换条件），记逐词对数概率比 $k_j\triangleq \log\frac{p_T(w_j\mid c_j)}{p_{\boldsymbol\theta}(w_j\mid c_j)}$ 与得分函数 $s_j\triangleq \nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(w_j\mid c_j)$，则：
 1. **固定学生前缀局部逆向 KL 梯度**：对任意固定前缀 $z$，有 $-\nabla_{\boldsymbol\theta} D_{\mathrm{KL}}\bigl(p_{\boldsymbol\theta}(\cdot\mid z)\Vert p_T(\cdot\mid z)\bigr)=\mathbb E_{w\sim p_{\boldsymbol\theta}(\cdot\mid z)}\bigl[k(z,w)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(w\mid z)\bigr]$；
 2. **整轨迹逆向 KL 精确展开**：在学生自采轨迹上最小化整轨迹逆向 KL 时，环境核 $K$ 精确相消。整轨迹期望梯度等价于以未来累计对数比 $\sum_{m\ge j}k_m$ 加权的同策略梯度 $\mathbb E_{\tau\sim P_{\boldsymbol\theta}}[\sum_{j=1}^{|\tau|}s_j\sum_{m\ge j}k_m]$，从分布支撑层面消除了离线前向 KL 蒸馏的暴露偏差。
@@ -21192,7 +21193,7 @@ $$Z_i-\bar Z=\tfrac{K-1}{K}(Z_i-\bar Z_{-i}),\qquad \widehat A_{ij}=\frac{Z_i-\b
 
 下面两个小节依次处理行动的价值与信息获取、词元级的信用分配。思考所用的后果模型与推理时计算，放到 13.6。
 
-**定理 13.5 组内基线的无偏性、方差缩放与 GRPO 难度及长度偏差分解**
+**定理 13.5 组内基线的无偏性、方差缩放与 GRPO 难度及长度偏差分解（Shao 等, 2024；本课推导，Lean 已核）**
 给定提示 $x$，从当前策略 $\pi_{\boldsymbol\theta}(\cdot\mid x)$ 独立同分布采样 $G\ge 2$ 条完整回答 $y_1,\dots,y_G$，对应二值或有界标量回报 $R_i=R(x,y_i)$，记组均值 $\bar R\triangleq\frac{1}{G}\sum_{k=1}^G R_k$、留一均值 $\bar R_{-i}\triangleq\frac{1}{G-1}\sum_{k\ne i}R_k$ 及组样本标准差 $s_R$。定义同策略单条得分函数 $g_i\triangleq \nabla_{\boldsymbol\theta}\log\pi_{\boldsymbol\theta}(y_i\mid x)=\sum_{t=1}^{|y_i|}\nabla_{\boldsymbol\theta}\log\pi_{\boldsymbol\theta}(y_{i,t}\mid x,y_{i,<t})$，则：
 1. **留一基线无偏性与组均值缩放**：留一估计量 $\hat g_{\mathrm{RLOO}}\triangleq \frac{1}{G}\sum_{i=1}^G (R_i-\bar R_{-i})g_i$ 对期望回报梯度 $\nabla_{\boldsymbol\theta}J(\boldsymbol\theta\mid x)$ 严格无偏。组均值差分估计量 $\hat g_{\mathrm{mean}}\triangleq \frac{1}{G}\sum_{i=1}^G (R_i-\bar R)g_i$ 满足 $\hat g_{\mathrm{mean}}=\frac{G-1}{G}\hat g_{\mathrm{RLOO}}$，其期望按因子 $1-\frac{1}{G}$ 等比例缩放，不改变单题梯度方向，并在二阶矩有限时满足精确协方差缩放 $\mathrm{Cov}(\hat g_{\mathrm{mean}}\mid x)=\bigl(\frac{G-1}{G}\bigr)^2\mathrm{Cov}(\hat g_{\mathrm{RLOO}}\mid x)$（注意该缩放本身并不保证 $\hat g_{\mathrm{mean}}$ 或 $\hat g_{\mathrm{RLOO}}$ 的方差普遍低于无基线 REINFORCE；与无基线比较须另控交叉项及有限 $G$ 基线估计误差）。
 2. **GRPO 标准差归一化的隐式难度重加权**：在二值奖励 $R_i\in\{0,1\}$（通过率 $p_x\in(0,1)$）下，当 $G\to\infty$ 且除以组标准差 $\sqrt{p_x(1-p_x)}$ 时，单题期望梯度由 $\nabla_{\boldsymbol\theta}p_x$ 变为 $\frac{\nabla_{\boldsymbol\theta}p_x}{\sqrt{p_x(1-p_x)}}=\nabla_{\boldsymbol\theta}\bigl(2\arcsin\sqrt{p_x}\bigr)$，赋予极易与极难题更大渐近权重。而在有限 $G$ 下，全同组（概率 $p_x^G+(1-p_x)^G$）被零化截断，使**非零更新组的频率** $1-p_x^G-(1-p_x)^G$ 在端点衰减至零（注意：就单位 $\nabla_{\boldsymbol\theta}p_x$ 的无条件期望权重而言，有限 $G$ 并未趋零，以样本标准差 $s_R$ 计在 $p_x\to 0,1$ 时趋于有限正常数 $\frac{G-1}{\sqrt G}$，例如 $G=2$、直接以 $p_x$ 参数化时无条件期望恒为 $1/\sqrt 2$；实际期望梯度幅度还取决于具体参数化下得分向量与 $\nabla_{\boldsymbol\theta}p_x$ 的大小）。
@@ -21551,7 +21552,7 @@ $v(a,O)$ 是读到观测 $O$ 后执行方案 $a$ 的期望回报，$c$ 是只读
 
 **组内比较何时失效。** 多轮任务里评论者可能重新划算这一判断可以算出一个边界：只能从开头重来时，组内基线把其他各轮的噪声都算进优势；轮数超过 $1+2e^2/\sigma^2$，学一个价值基线更划算。同时，在随机多轮工具交互中还存在两项与单轮截然不同的风险（对应幻灯片 多轮随机偏差、方差临界轮数与 TD 评论者回归判据）。其一是**机会节点的 Jensen 乐观偏差**：若直接对不可控的环境响应分布 $K$ 施加指数加权 $\beta\log\mathbb E_K[e^{U(H')/\beta}]$，等价于篡改环境概率并虚高估计高波动动作（例如公平抛硬币 $0.50/0.50$ 在 $\beta=1$ 指数加权下被虚构为 $0.731/0.269$，单步即虚增 $+0.12$）。其二是 **RAGEN / RAGEN-2 揭示的回声陷阱**：多轮自演化中即使词元熵维持表面高位，输出与环境状态之间的互信息却可能坍塌为固定模板，必须结合 StarPO-S 方差筛选与价值评论者加以修正。下面将随机多轮的乐观偏差，以及组内基线与价值基线的方差交点统一表述为严格定理：
 
-**定理 13.4 多轮随机交互中的 Jensen 乐观偏差与 TD 评论者临界轮数判据**
+**定理 13.4 多轮随机交互中的 Jensen 乐观偏差与 TD 评论者临界轮数判据（本课推导，Lean 已核）**
 考察 $T\ge 1$ 轮随机交互环境，其中策略在每轮决策节点选择消息，外部环境按不可控的条件响应分布 $K$ 返回观测并推进至下一历史 $H'$。
 1. **机会节点 Jensen 乐观偏差**：对任意有界后续效用 $U(H')$ 与温度 $\beta>0$，恒有
    $$\mathbb E_K\bigl[U(H')\bigr] \;\le\; \beta\log\mathbb E_K\!\bigl[\exp\!\bigl(U(H')/\beta\bigr)\bigr],$$
@@ -21922,7 +21923,7 @@ $$\nabla J=\mathbb E\!\left[(G-\bar G_0(h))\,\underbrace{\nabla\log g_{\boldsymb
 
 **挑错与有限采样定理。** 多次采样再挑一份时，验证器偶尔出错，采得越多是不是越好？先将覆盖率、二元验证挑对率与打分取最大（Best-of-$N$）统一写作如下定理：
 
-**定理 13.6 有限采样规模下的 Best-of-N 覆盖选择与 Goodhart 过优化标度律**
+**定理 13.6 有限采样规模下的 Best-of-N 覆盖选择与 Goodhart 过优化标度律（Gao 等, 2023；本课推导）**
 设对同一提示从参考策略 $\pi_{\mathrm{ref}}$ 独立同分布采样 $N\ge 1$ 份候选回答，单次正确率为 $p\in(0,1)$。
 1. **二元验证与三层全序尾部倒挂排序**。考察两类选择器：① **二元验证器**无漏报（真阳性率为 $1$），以固定误收率 $f\in(0,1)$ 独立误放错答，并在全部通过者中均匀随机取一。② **排序打分器**满足三层严格全序假设：错答中比例 $h\in(0,1)$ 为高分倒挂错答，其评分严格高于全部正确答案；全部正确答案的评分严格高于其余 $(1-h)$ 低分错答；选择器取最高分。记 $a\triangleq 1-(1-p)h$、$b\triangleq (1-p)(1-h)$，则覆盖率、二元挑对率与最高分挑对率分别为
    $$\begin{aligned}
@@ -22211,7 +22212,7 @@ $$J(\pi')-J(\pi)=\sum_{t<T}\mathbb E_{h\sim d_{\pi',t},\,a\sim\pi'(\cdot\mid h)}
 
 **不同意见**　有人认为恒等式的右边要用新策略采样，等于没有省下任何试验，实用价值有限。它的用处在于指明误差的来源。TRPO、PPO 一类方法用旧访问率近似新访问率，近似误差随两策略的距离增长，信任域正是为此而设；部署中策略走进旧数据未覆盖的故障情形时，这个近似最先失效。
 
-**定理 13.7 异步离策略重要性比率方差爆炸与截断偏差–方差分解**
+**定理 13.7 异步离策略重要性比率方差爆炸与截断偏差–方差分解（本课推导）**
 设异步推理—训练管线中，目标策略 $\pi$ 与滞后行为策略 $b$（含推理引擎数值精度或 MoE 路由差异）在长度为 $n$ 的自回归生成序列上共享相同环境响应分布且满足支撑覆盖 $\operatorname{supp}(P_\pi)\subseteq\operatorname{supp}(P_b)$。记第 $j$ 步条件概率比 $\rho_j\triangleq\frac{\pi(w_j\mid c_j)}{b_j(w_j\mid c_j)}$，整条序列重要性比 $\rho_{1:n}\triangleq\prod_{j=1}^n\rho_j$，以及步级条件卡方散度 $\chi_j^2(c_j)\triangleq D_{\chi^2}\bigl(\pi(\cdot\mid c_j)\Vert b_j(\cdot\mid c_j)\bigr)=\mathbb E_{b_j}[(\rho_j-1)^2\mid c_j]$。
 1. **二阶矩指数爆炸与有效样本量坍塌**：若在所有可达前缀上均有 $\chi_j^2(c_j)\ge\underline\chi^2>0$（或恒为 $\chi^2$），则整轨迹重要性比的二阶矩满足
    $$\mathbb E_b\bigl[\rho_{1:n}^2\bigr]\;\ge\;(1+\underline\chi^2)^n,\qquad \mathrm{ESS}_{\mathrm{ratio}}\triangleq\frac{1}{\mathbb E_b[\rho_{1:n}^2]}\;\le\;(1+\underline\chi^2)^{-n},$$
@@ -22524,7 +22525,7 @@ $$w(\tau)=\prod_j\frac{\pi_{\boldsymbol\theta}(y_j\mid c_j)}{b(y_j\mid c_j)}\cdo
 
 **② 数值不一致。** 同一组权重，推理引擎与训练框架给出不同的 $b$。MiniMax-M1 发现两边的词元概率相关系数仅约 0.9x（原文图 3 报告修正前 Pearson 相关系数为 0.987319），主要误差来自语言模型输出头的大幅激活，把输出头改成 FP32 后升至约 0.99x（[MiniMax 2025](https://arxiv.org/abs/2506.13585)）。vLLM 的实验里，不做处理时两边的 KL 在 100 步内从 $2\times10^{-3}$ 涨到 29.9；按位一致的实现差异为 0，吞吐是基线的 91.3%（[vLLM 2026](https://vllm.ai/blog/2026-10-14-train-inference-consistency)）。IcePop 只保留训练与推理概率之比落在 $[0.5,5]$ 内的词元，其余不回传梯度（[Ling Team 2025](https://arxiv.org/abs/2510.18855)）。
 
-**③ 动作记录不符。** 训练时看到的 $y_j$ 或采样条件与生成时不同。文本经过解析再重新分词，会与生成时的词元不一致，verl 因此要求词元进、词元出（[verl 文档](https://verl.readthedocs.io/en/latest/advance/agent_loop.html)）。DeepSeek-V3.2 在训练时沿用采样时的截断掩码与 MoE 路由，并采用离策略序列屏蔽（Off-Policy Sequence Masking）。它专门屏蔽采样策略与当前策略间平均 KL 散度超阈值 $\delta$ 的**负优势序列（$\hat A < 0$）**，仅将二值掩码 $M$ 乘在裁剪策略梯度替代项上，不屏蔽正优势序列并保留显式 KL 正则项（[DeepSeek-AI 2025](https://arxiv.org/abs/2512.02556)）。前三项有共同点：生成时把 $b$ 与采样条件原样记下，比率就算得出。
+**③ 动作记录不符。** 训练时看到的 $y_j$ 或采样条件与生成时不同。文本经过解析再重新分词，会与生成时的词元不一致，verl 因此要求词元进、词元出（[verl 文档](https://verl.readthedocs.io/en/latest/advance/agent_loop.html)）。DeepSeek-V3.2 在训练时沿用采样时的截断掩码与 MoE 路由，并采用离策略序列屏蔽。它专门屏蔽采样策略与当前策略间平均 KL 散度超阈值 $\delta$ 的**负优势序列（$\hat A < 0$）**，仅将二值掩码 $M$ 乘在裁剪策略梯度替代项上，不屏蔽正优势序列并保留显式 KL 正则项（[DeepSeek-AI 2025](https://arxiv.org/abs/2512.02556)）。前三项有共同点：生成时把 $b$ 与采样条件原样记下，比率就算得出。
 
 **④ 完成时间造成的选择。** 即上文的先完成先入批。它改的是第二个因子 $P(\text{入批}\mid\tau)$，逐动作的比率修正不了。在统计上这是抽样设计的问题，校正办法是按入批概率的倒数加权，或者换用对长度无偏的队列规则。
 
@@ -24354,7 +24355,7 @@ $$p_{k+1}=(1-\lambda)\frac{a p_k}{a p_k + b_U(1-p_k)}+\lambda,$$
 
 令 $p_{k+1}=p_k=p^*$ 即可直接解出全局吸引不动点 $p^*=\min\{1,\,\lambda/(1-a/b_U)\}$。例如在 $a=.9, b_U=1$ 时真值混入门槛为 $1-0.9/1=0.1$，此时 $\lambda=.05$ 停于 $.5$、$\lambda=.09$ 停于 $.9$、$\lambda=.11$ 收敛至 $1$。下述定理将上述三项条件与 RRSI 预提交门控统一给出严格刻画：
 
-**定理 13.8 不完备验证器下的递归自我改进（RRSI）漂移、Price 单代增益与真值混入门槛**
+**定理 13.8 不完备验证器下的递归自我改进（RRSI）漂移、Price 单代增益与真值混入门槛（本课推导）**
 设第 $k$ 代策略 $\pi_k$ 生成的回答真实正确指示变量为 $C\in\{0,1\}$（正确率 $p_k\triangleq\mathbb E_{\pi_k}[C]\in(0,1)$），筛选验证器以非负通过权重 $\mathrm{Ver}\ge 0$ 留下候选（设 $\mathbb E_{\pi_k}[\mathrm{Ver}]>0$），写回算子引入外部正确率误差 $\varepsilon_{\mathrm{wb},k}$。记正确回答与错答的平均通过率分别为 $a_k\triangleq\mathbb E_{\pi_k}[V\mid C=1]$ 与 $b_k\triangleq\mathbb E_{\pi_k}[V\mid C=0]$，则：
 1. **Price 单代增益分解**：筛选并写回后的单代正确率变化精确满足
    $$\Delta p_k \triangleq p_{k+1}-p_k = \frac{\mathrm{Cov}_{\pi_k}(\mathrm{Ver}, C)}{\mathbb E_{\pi_k}[\mathrm{Ver}]} - \varepsilon_{\mathrm{wb},k} = \frac{p_k(1-p_k)(a_k-b_k)}{p_k a_k+(1-p_k)b_k} - \varepsilon_{\mathrm{wb},k};$$
@@ -24915,7 +24916,7 @@ $$\text{有效改进}\ \approx\ \underbrace{\text{计算}}_{\text{规模}}\times
 
 这一小节给一个本章的推论，说明为什么固定的改进者不能一直加速。
 
-**推论 13.9 固定收缩改进算子的衰减上界**
+**推论 13.9 固定收缩改进算子的衰减上界（本课推导）**
 设：
 
 1. 环境 $\mathcal E$ 与外部评价器 $\mathrm{Ver}$ 固定；
@@ -24962,7 +24963,7 @@ $\varepsilon$ 就是 13.12 留出判定条件里的门槛。要做计算对齐�
 
 第二个量是反馈次数的下界。设智能体要弄清的目标 $Z$，比如 $N$ 个候选里哪个真的更好，只能经外部反馈 $F_1,\dots,F_Q$ 得知。所需的信息量记作 $\Delta I$。
 
-**命题 13.10 信息论反馈次数的下界**
+**命题 13.10 信息论反馈次数的下界（本课推导）**
 设智能体仅通过固定次数 $Q_\Phi$ 的有限/离散外部反馈序列 $F_1,\dots,F_{Q_\Phi}$ 观测未知目标 $Z$（允许后续查询自适应依赖历史反馈）。若由此获得至少 $\Delta I$ 比特香农互信息，则必满足
 $$\Delta I\ \le\ Q_\Phi\,\sup_k H(F_k).$$
 当 $\sup_k H(F_k)>0$ 时，所需外部反馈次数满足 $Q_\Phi\ge\Delta I/\sup_k H(F_k)$（若 $\sup_k H(F_k)=0$，常数反馈无法提供正互信息；若采用随机停时，须将停止事件计入观测通道）。
@@ -26364,7 +26365,7 @@ $$
 
 它可能比只读 $h$ 的最优策略差得多：只读 $h$ 的最优策略通常要先主动探索，教师却用不着主动探索，它的动作里没有主动探索可供模仿。Weihs 等称之为模仿差距。它与 14.4 的“示范者看到的比学习者多”是同一个问题，那里给出示例。补救有三种：限制教师只用学生推得出的信息；让学生在模仿之后再用强化学习补上主动探索；或像 RMA 那样，让学生显式估计教师用到的隐参数。以下定理从信息论与分布偏移两方面刻画特权师生蒸馏的不可约误差下界与域随机化（DomRand）的泛化误差分解。
 
-**定理 14.3（特权师生蒸馏的条件方差不可约下界与域随机化泛化分解）**
+**定理 14.3（特权师生蒸馏的条件方差不可约下界与域随机化泛化分解；本课推导）**
 设训练期环境隐参数 $\phi\sim\rho_{\mathrm{DomRand}}$，真机隐参数分布为 $\rho_{\mathrm{real}}$；特权教师在完整状态 $(x,\phi)$ 上输出动作 $a_T=\pi_T(x,\phi)\in\mathbb R^{d_a}$ 且满足二阶可积 $\mathbb E[\|a_T\|_2^2]<\infty$，学生仅观测本体历史 $h$ 并输出确定性动作 $\pi_S(h)$（设 $\mathbb E[\|\pi_S(h)\|_2^2]<\infty$）。设单回合回报有界 $0\le J_\phi(\pi)\le J_{\max}$。则：
 
 1. **特权蒸馏条件方差下界**：对任意基于历史 $h$ 的二阶可积确定性学生策略 $\pi_S$，均方蒸馏误差满足
@@ -26776,12 +26777,12 @@ $$J(\hat\pi)-J(\pi_E) \le \sum_{t=1}^H D_{\mathrm{TV}}(\mu_t^{\hat\pi},\mu_t^{\p
 $$J(\hat\pi)-J(\pi_E)\le \sum_{t=1}^H c_{\max}\,\mathbb E_{s_t\sim d_t^{\hat\pi}}\bigl[D_{\mathrm{TV}}(\hat\pi(\cdot\mid s_t),\pi_E(\cdot\mid s_t))\bigr] \le c_{\max}\varepsilon' H.$$
 若进入不可逆陷阱导致 $c_{\max}=\Theta(H)$，则线性界退回 $O(\varepsilon' H^2)$。
 
-**（三）动作分块（Action Chunking）的 $\frac{\varepsilon_{k_c}}{k_c}H^2$ 粗上界比较。**
+**（三）动作分块的 $\frac{\varepsilon_{k_c}}{k_c}H^2$ 粗上界比较。**
 在 $k_c\mid H$ 条件下，将每 $k_c$ 步合并为一个宏决策步，则新宏过程的有效视界为 $\tilde H = H/k_c$，单宏步累计代价上界缩放为 $\tilde c_{\max}=k_c$，单宏步在专家分布上的偏离率为 $\varepsilon_{k_c}$。直接将（一）中的粗上界按 $\tilde c_{\max}\cdot \varepsilon_{k_c}\cdot \tilde H^2$ 代换，即得总超额代价粗上界为 $k_c\cdot\varepsilon_{k_c}\cdot (H/k_c)^2 = (\varepsilon_{k_c}/k_c)H^2$。在固定 $k_c\mid H$ 下，比较两项粗上界 $(\varepsilon_{k_c}/k_c)H^2 < \varepsilon_1 H^2$ 当且仅当 $\varepsilon_{k_c} < k_c\varepsilon_1$（因概率 $\varepsilon_{k_c}\in[0,1]$ 对任意 $k_c\to\infty$ 恒满足 $\varepsilon_{k_c}/k_c\to 0$，不能用渐近记号 $\varepsilon_{k_c}=o(k_c)$ 作为有限视界判据；且该比较仅反映最坏上界的收紧条件，不直接保证具体任务的真实性能更优）。$\square$
 
 进一步从任务级成功率而非最坏步代价审视，开环长程执行面临更为直观的**乘法成功率指数衰减**：
 
-**命题 14.6（开环执行成功率指数衰减与闭环校验重入恢复界）**
+**命题 14.6（开环执行成功率指数衰减与闭环校验重入恢复界；本课推导，Lean 已核）**
 设长程物理任务由 $H$ 个串行子阶段（或独立开环动作块）构成，单步无闭环纠正时的条件成功概率均为 $p\in(0,1)$（单步失误率 $q\triangleq 1-p$）：
 
 1. **纯开环指数衰减**：无阶段验收与重入机制时，整条任务成功概率呈指数衰减，满足
@@ -26932,7 +26933,7 @@ $$\mathcal L_{\mathrm{CFM}}(\boldsymbol\theta)\triangleq\mathbb{E}_{u,\mathbf a^
 
 ### 14.5.2 动作分块与多模态生成策略的强化学习视角
 
-现代具身基础策略（ACT、Diffusion Policy、$\pi_0$、GR00T）普遍采用“**多模态连续生成结合动作分块（Action Chunking）**”的架构。仅从监督学习视角看，这像是工程技巧。从强化学习基本原理审视，它同时触及**非单峰最优策略表示**与**时间抽象（半马尔可夫选项 Options，直连第 20 章）**两项理论问题。
+现代具身基础策略（ACT、Diffusion Policy、$\pi_0$、GR00T）普遍采用“**多模态连续生成结合动作分块**”的架构。仅从监督学习视角看，这像是工程技巧。从强化学习基本原理审视，它同时触及**非单峰最优策略表示**与**时间抽象（半马尔可夫选项 Options，直连第 20 章）**两项理论问题。
 
 **1. 从单峰高斯到扩散与流匹配生成策略。** 在存在几何对称性、多解避障或双臂协同的任务中，最优策略（或人类示范分布）$\pi^*(\mathbf a\mid h)$ 通常是非单峰的。经典连续 RL 默认使用的单峰高斯策略 $\mathcal N(\mu_\theta(h),\Sigma_\theta(h))$ 在最大似然或均方拟合下必然坍缩到模式之间的低价值均值区。现代具身策略改用连续概率传输直接刻画高维动作块流形，其中 $\pi_0$ 与 GR00T 采用的**流匹配（Flow Matching）**学习从标准高斯噪声 $\mathbf a^{(0)}\sim\mathcal N(0,I)$ 到目标动作块 $\mathbf a^{(1)}$ 的直线常微分方程（ODE）速度场：
 
@@ -26949,7 +26950,7 @@ $$
 | 扩散策略（Diffusion Policy） | 多步随机微分方程（SDE）迭代去噪 | 需 10–100 步去噪，延迟较高 | 边缘 $\log\pi_\theta$ 需对路径积分，难以直接做 PPO |
 | 流匹配策略（$\pi_0$ / GR00T） | 直线速度场 ODE 传输，数步即可采样 | 4–10 步即可满足 50 Hz 实时块执行 | 同样无解析边缘 $\log\pi_\theta$，须借 14.6 的去噪链/噪声空间/AWR 微调 |
 
-**2. 动作分块 $\leftrightarrow$ 退化选项（Options）：缺失状态中断函数的半马尔可夫特例与实时截断（RTC）。** 从时间抽象原理看，现代具身模型广泛使用的**动作分块（Action Chunking）**是 [Sutton、Precup 与 Singh（1999）](https://doi.org/10.1016/S0004-3702%2899%2900052-1)半马尔可夫决策过程（semi-Markov decision process，SMDP）**选项（Options）**框架的严格退化特例。选项的权威形式化定义、中断函数学习与自主选项发现见 [第 20 章](https://yingwen.io/rl-course/reading/chapter-20.html)。
+**2. 动作分块 $\leftrightarrow$ 退化选项（Options）：缺失状态中断函数的半马尔可夫特例与实时截断（RTC）。** 从时间抽象原理看，现代具身模型广泛使用的**动作分块**是 [Sutton、Precup 与 Singh（1999）](https://doi.org/10.1016/S0004-3702%2899%2900052-1)半马尔可夫决策过程（semi-Markov decision process，SMDP）**选项（Options）**框架的严格退化特例。选项的权威形式化定义、中断函数学习与自主选项发现见 [第 20 章](https://yingwen.io/rl-course/reading/chapter-20.html)。
 
 **动作分块作为缺失状态中断函数的退化选项**
 设标准 SMDP 选项由三元组 $o=(\mathcal I_o,\pi_o,\beta_o)$ 规定，其中 $\mathcal I_o$ 为启动集、$\pi_o(a\mid s)$ 为选项内部闭环策略、$\beta_o(s)\in[0,1]$ 为**状态依赖的终止与中断函数**。设原始控制周期为 $\Delta t$，在时刻 $t$ 由动作分块策略一次输出的固定长度 $k_c$ 开环动作序列 $\mathbf a_{t:t+k_c-1}=(a_t,a_{t+1},\dots,a_{t+k_c-1})\in\mathcal A^{k_c}$，严格等价于如下退化选项：
@@ -26977,11 +26978,11 @@ $$
 
 （图：固定动作块的开环接触盲区与实时分块（RTC）异步衔接对比：上方固定块长 $k_c$ 在中途发生滑脱后仍须按旧观测 $o_t$ 盲行至块末；下方 RTC 在块 $k$ 执行前 $m$ 步时异步重算块 $k+1$ 并冻结重叠前缀，实现平滑过渡并压缩盲区。）
 
-这一标度律解释了工业界的普遍经验。叠衣服、桌面收拾等长程低扰动准静态任务（$H$ 大、$\sigma_{\mathrm{dist}}$ 小）适合 $0.5\text{–}1\;\mathrm s$ 的长动作块（如 50 Hz 下 $k_c=50$）。而刚性插拔、动态接球等高扰动接触突变任务（$L_f\sigma_{\mathrm{dist}}$ 极大）必须明显缩短 $k_c$，或辅以时序集成（Temporal Ensembling）、实时分块（RTC）与底层高频阻抗闭环。还须指出，RTC 与前缀重规划仅改善了推理延迟调度，尚未从强化学习目标中端到端习得依赖触觉或视觉异常的状态中断函数 $\beta_o(s)$。如何将开环动作块升级为带可学习中断语义与选项模型的完整时间抽象，详见 [第 20 章](https://yingwen.io/rl-course/reading/chapter-20.html)（Option-Critic 与奖励尊重子任务）。动作分块与生成式策略抬高了行为克隆的工程可用性，但二者均无法创造示范支撑之外的更优物理行为；突破模仿上限必须进入 14.6 节的真机强化学习与基础模型后训练。
+这一标度律解释了工业界的普遍经验。叠衣服、桌面收拾等长程低扰动准静态任务（$H$ 大、$\sigma_{\mathrm{dist}}$ 小）适合 $0.5\text{–}1\;\mathrm s$ 的长动作块（如 50 Hz 下 $k_c=50$）。而刚性插拔、动态接球等高扰动接触突变任务（$L_f\sigma_{\mathrm{dist}}$ 极大）必须明显缩短 $k_c$，或辅以时序集成、实时分块（RTC）与底层高频阻抗闭环。还须指出，RTC 与前缀重规划仅改善了推理延迟调度，尚未从强化学习目标中端到端习得依赖触觉或视觉异常的状态中断函数 $\beta_o(s)$。如何将开环动作块升级为带可学习中断语义与选项模型的完整时间抽象，详见 [第 20 章](https://yingwen.io/rl-course/reading/chapter-20.html)（Option-Critic 与奖励尊重子任务）。动作分块与生成式策略抬高了行为克隆的工程可用性，但二者均无法创造示范支撑之外的更优物理行为；突破模仿上限必须进入 14.6 节的真机强化学习与基础模型后训练。
 
 ### 14.5.3 多峰的命令
 
-示范的第二个结构性问题与协变量偏移无关，而源于专家动作分布本身的多峰性。最小化均方误差 $\mathbb E[\|f(h)-\mathbf a\|_2^2]$ 的理论最优解恒为条件均值 $\mathbb E[\mathbf a\mid h]$；当同一观测历史对应多个彼此分离的可行动作流形时，条件均值会坍缩至各峰之间的低价值空白区。行为克隆因此需要能表达多峰分布的生成式策略类，从单点均值预测 $\mathbb E[\mathbf a_t\mid o_t,g]$ 升级为条件分布采样 $\mathbf a_t\sim\pi_{\boldsymbol\theta}(\cdot\mid o_t,g)$。可选架构包括混合高斯、条件变分自编码器（ACT），以及去噪扩散（Diffusion Policy）与流匹配（$\pi_0$、GR00T）：从标准高斯噪声出发经数步迭代映射至动作流形，使每次采样都落在合法的单一峰上。[Diffusion Policy，RSS 2023 / arXiv:2303.04137](https://arxiv.org/abs/2303.04137)
+示范的第二个结构性问题与协变量偏移无关，而源于专家动作分布本身的多峰性。最小化均方误差 $\mathbb E[\|f(h)-\mathbf a\|_2^2]$ 的理论最优解恒为条件均值 $\mathbb E[\mathbf a\mid h]$；当同一观测历史对应多个彼此分离的可行动作流形时，条件均值会坍缩至各峰之间的低价值空白区。行为克隆因此需要能表达多峰分布的生成式策略类，从单点均值预测 $\mathbb E[\mathbf a_t\mid o_t,g]$ 升级为条件分布采样 $\mathbf a_t\sim\pi_{\boldsymbol\theta}(\cdot\mid o_t,g)$。可选架构包括混合高斯、条件变分自编码器（ACT），以及去噪扩散与流匹配（$\pi_0$、GR00T）：从标准高斯噪声出发经数步迭代映射至动作流形，使每次采样都落在合法的单一峰上。[Diffusion Policy，RSS 2023 / arXiv:2303.04137](https://arxiv.org/abs/2303.04137)
 
 多峰表示解决的是“学得像”；两峰之中哪一峰更近、更稳或更安全，纯模仿并不回答，示范者从哪边绕得多，生成策略就按同比例采样。要按后果优劣选峰，须进入 14.6 节引入奖励与价值。
 
@@ -27356,7 +27357,7 @@ $$
 
 （图：RLDG（专家 RL 轨迹离线蒸馏）三步闭环：步骤 1 在单任务上用高 UTD 真机 RL 训练超越遥操速度与精度的专家策略；步骤 2 采集高回报、低抖动的专家最优物理轨迹库；步骤 3 将多任务专家分布离线蒸馏入通用 VLA 基础模型，规避在线多任务遗忘。）
 
-**定理 14.8（流匹配随机链策略梯度无偏性与条件流匹配损失差似然比代理，ReinFlow / FPO++）**
+**定理 14.8（流匹配随机链策略梯度无偏性与条件流匹配损失差似然比代理，ReinFlow / FPO++；2025；本课推导）**
 设 $K$ 步随机流生成链满足与参数 $\boldsymbol\theta$ 无关的初态分布 $\mathbf a^0\sim p_0=\mathcal N(\mathbf 0,I)$ 与高斯转移 $\mathbf a^{k+1}\sim\mathcal N\bigl(\mu_{\boldsymbol\theta}(\mathbf a^k,s,u_k),\Sigma_{\boldsymbol\theta}(\mathbf a^k,s,u_k)\bigr)$（$k=0,\dots,K-1$），最终执行动作 $\mathbf a=\mathbf a^K$，边缘策略密度为 $\pi_{\boldsymbol\theta}(\mathbf a\mid s)=\int p_0(\mathbf a^0)\prod_{k=0}^{K-1}p_{\boldsymbol\theta}(\mathbf a^{k+1}\mid \mathbf a^k,s)\,\mathrm d\mathbf a^{0:K-1}$。则：
 
 1. **生成链联合得分无偏恒等式（ReinFlow / DPPO）**：若回报或优势函数 $A(s,\mathbf a^K)$ 与参数 $\boldsymbol\theta$ 无关，各步转移密度 $p_{\boldsymbol\theta}(\mathbf a^{k+1}\mid\mathbf a^k,s)$ 在公共支撑上严格为正且对 $\boldsymbol\theta$ 光滑可微，且 $|A(s,\mathbf a^K)\nabla_{\boldsymbol\theta} p_{\boldsymbol\theta}(\mathbf a^{0:K}\mid s)|$ 在局部参数邻域内存在可积包络函数（从而由控制收敛定理允许积分与求导交换），则有
@@ -27580,7 +27581,7 @@ $$0.55-0.50=+0.05,\quad 0.75-0.55=+0.20,\quad 0.60-0.75=-0.15,\quad 0.70-0.60=+0
 
 上述分布错配亦正是前节 50/50 对称混合回放与集成取小（RLPD / HIL-SERL，见 算法 14.5）着力化解的核心风险；以下定理从理论层面刻画其如何在高更新-数据比下抑制分布偏移与过估计发散。
 
-**定理 14.10（离线--在线高更新-数据比微调的分布偏移界与集成下界稳定性，RLPD / REDQ）**
+**定理 14.10（离线--在线高更新-数据比微调的分布偏移界与集成下界稳定性，Chen 等, 2021；Ball 等, 2023）**
 设在线策略 $\pi$ 诱导的状态--动作分布为 $d_\pi$，离线示范分布为 $\mu_{\mathrm{demo}}$，50/50 对称混合回放分布为 $\mu_{\mathrm{mix}}=\tfrac{1}{2}\mu_{\mathrm{demo}}+\tfrac{1}{2}\mu_{\mathrm{RL}}$（其中 $\mu_{\mathrm{RL}}$ 为在线经验池分布）。
 
 1. **对称混合回放的分布覆盖界**：设价值函数 $Q$ 在联合支撑上满足 $\mathbb E_{\mu_{\mathrm{mix}}}[(\mathcal T^\pi Q - Q)^2]\le \varepsilon_{\mathrm{TD}}^2$。记在线覆盖系数 $C_{\mathrm{on}}\triangleq \sup_{s,a}\frac{d_\pi(s,a)}{\mu_{\mathrm{RL}}(s,a)}$，则同时成立
@@ -27710,7 +27711,7 @@ $$
 
 ### 14.7.1 域随机化与仿真到真机
 
-**命题 14.11（Sim-to-Real 性能偏移界）**
+**命题 14.11（Sim-to-Real 性能偏移界；本课推导）**
 设真机与仿真共享同一初始状态分布 $d_0^{\mathrm{real}}=d_0^{\mathrm{sim}}$，有限时域 $H$ 步未折扣任务的单步当前状态--动作奖励满足 $r_{\mathrm{real}},r_{\mathrm{sim}}\in[0,R_{\max}]$（若改用对称有界 $|r|\le R_{\max}$，则因单步跨度为 $2R_{\max}$，下式动力学项中 $R_{\max}$ 须乘以 $2$），记仿真转移分布 $P_{\mathrm{sim}}$、真机转移分布 $P_{\mathrm{real}}$、奖励建模误差上界 $\sup_{s,a}|r_{\mathrm{real}}(s,a)-r_{\mathrm{sim}}(s,a)|\le\epsilon_r$、仿真占有分布 $d_\pi^{\mathrm{sim}}(s,a)=\frac{1}{H}\sum_{t=0}^{H-1}P_t^{\mathrm{sim}}(s,a)$ 与末端 $H$ 步价值函数的逐点误差 $\epsilon_V\triangleq\sup_s|V_H^{\mathrm{real}}(s)-V_H^{\mathrm{sim}}(s)|$（记跨度 $\mathrm{span}(V_H^{\mathrm{real}})\triangleq\sup_s V_H^{\mathrm{real}}(s)-\inf_s V_H^{\mathrm{real}}(s)$），则仿真引理给出：
 $$\big|J_{\mathrm{real}}(\pi)-J_{\mathrm{sim}}(\pi)\big|\le H\epsilon_r+\bigl(H(H-1)R_{\max}+H\,\mathrm{span}(V_H^{\mathrm{real}})\bigr)\cdot\mathbb E_{(s,a)\sim d_\pi^{\mathrm{sim}}}\!\big[D_{\mathrm{TV}}(P_{\mathrm{real}}(\cdot\mid s,a),\,P_{\mathrm{sim}}(\cdot\mid s,a))\big]+\epsilon_V.$$
 等价地，若不按逐点拆解而直接以 $\tilde\epsilon_V\triangleq\bigl|\mathbb E_{s_H\sim P_H^{\mathrm{real}}}[V_H^{\mathrm{real}}(s_H)]-\mathbb E_{s_H\sim P_H^{\mathrm{sim}}}[V_H^{\mathrm{sim}}(s_H)]\bigr|$ 界定两过程末端期望之差（纯截断无尾值 $V_H^{\mathrm{real}}=V_H^{\mathrm{sim}}\equiv 0$ 时 $\tilde\epsilon_V=\epsilon_V=\mathrm{span}(V_H^{\mathrm{real}})=0$），则上式动力学项中不再出现 $\mathrm{span}(V_H^{\mathrm{real}})$，末项改为 $+\tilde\epsilon_V$。
@@ -27767,7 +27768,7 @@ $$\mathfrak b_t(\xi)=\Pr(\xi\mid h_t)\propto p(\xi)\,p_\xi(o_0)\prod_{k<t}p_\xi(
 
 进一步，当真机动力学超出原始刚体仿真参数族（即不存在物理参数 $\xi$ 使 $P_\xi=P_{\mathrm{real}}$）时，ASAP（He 等，RSS 2025）提出的残差动作对齐模型可直接紧缩上述性能偏移界：
 
-**定理 14.12（残差动作对齐对真仿性能偏移界的紧缩效应，ASAP）**
+**定理 14.12（残差动作对齐对真仿性能偏移界的紧缩效应，He 等, 2025；本课推导）**
 承接命题 14.11 的有限时域设定（当前状态--动作奖励 $r_{\mathrm{real}},r_{\mathrm{sim}}\in[0,R_{\max}]$，奖励误差上界 $\epsilon_r$，两过程末端期望差上界 $\tilde\epsilon_V$，无尾值截断时 $\tilde\epsilon_V=0$），设残差动作网络 $\Delta a_\psi(s,a)$ 经真机采样轨迹拟合，保证修正动作 $a+\Delta a_\psi(s,a)$ 始终落于合法物理执行域内，并使校准后的仿真转移分布 $P_{\mathrm{sim}}^\psi(\cdot\mid s,a)\triangleq P_{\mathrm{sim}}\bigl(\cdot\mid s,\,a+\Delta a_\psi(s,a)\bigr)$ 在真机最优策略 $\pi_{\mathrm{real}}^\star$ 与校准最优策略 $\hat\pi_\psi\in\arg\max_\pi J_{\mathrm{sim}}^\psi(\pi)$ 二者的访问分布支撑上均满足一致紧缩动力学偏差
 $$\epsilon_{\mathrm{res}}\triangleq \sup_{(s,a)\in\mathrm{supp}(d_{\pi_{\mathrm{real}}^\star}^{\mathrm{sim},\psi})\cup\mathrm{supp}(d_{\hat\pi_\psi}^{\mathrm{sim},\psi})} D_{\mathrm{TV}}\bigl(P_{\mathrm{real}}(\cdot\mid s,a),\,P_{\mathrm{sim}}^\psi(\cdot\mid s,a)\bigr) < \epsilon_P.$$
 则 $\hat\pi_\psi$ 相对真机最优策略 $\pi_{\mathrm{real}}^\star$ 的次优间隙满足
@@ -27857,7 +27858,7 @@ $$
 
 上面的研究只用模型筛选策略。第 8 章的 Dyna 和第 12 章的 Dreamer 则在模型生成的经验上更新策略，两者的误差来源相同：单步误差沿展开累积。
 
-**定理 14.13（世界模型展开误差平方界）**
+**定理 14.13（世界模型展开误差平方界；Janner 等, 2019；本课推导）**
 设模型转移分布 $\hat p$ 与真机转移分布 $p$ 从同一初态执行同一策略 $\pi$，两过程共用同一到达状态奖励函数 $r(s_k)\in[0,R_{\max}]$（$k=1,\dots,H$），且在模型展开访问到的每个 $(s,a)$ 上满足 $D_{\mathrm{TV}}\big(\hat p(\cdot\mid s,a),p(\cdot\mid s,a)\big)\le\epsilon_P$。则第 $k$ 步状态分布总变差不超过 $k\epsilon_P$，从而 $H$ 步回报误差满足：
 $$\big|\hat J_H^{\mathrm{model}}(\pi)-J_H^{\mathrm{real}}(\pi)\big|\le\sum_{k=1}^{H}k\,\epsilon_P R_{\max}=\frac{H(H+1)}{2}\,\epsilon_P R_{\max}.$$
 **注**　此处按到达状态 $s_1,\dots,s_H$ 计奖，最后一步转移仍影响 $r(s_H)$，故系数为 $\frac{H(H+1)}{2}$；与上文命题 14.11 当前状态--动作奖 $r(s_k,a_k)$（$k=0,\dots,H-1$）对应的 $\frac{H(H-1)}{2}$ 仅差一步计时约定。
@@ -28014,7 +28015,7 @@ $$
 
 上文 Veo 的研究只用模型给策略排序。只做选择时，对模型的要求比训练低得多，这一点可以写成一个简单的引理。
 
-**引理 14.14（排序选择引理）**
+**引理 14.14（排序选择引理；本课推导）**
 设有限候选集 $\mathcal C$ 满足 $|\mathcal C|\ge 2$（从而 $\mathcal C\setminus\{a^*\}$ 非空），其中真实状态-动作价值最高者为 $a^*$，它与次高者的价值间隔为 $\Delta\triangleq q(a^*)-\max_{a\in\mathcal C\setminus\{a^*\}}q(a)$。若模型估值在所有候选上一致满足 $|\hat q(a)-q(a)|\le\delta$，且 $\Delta>2\delta$，则必唯一选对最优候选：
 $$\arg\max_{a\in\mathcal C}\hat q(a)=a^*.$$
 
@@ -28166,7 +28167,7 @@ $$
 
 当 $\ell=0.3\text{ s}$ 时，十几毫秒内发生的打滑根本来不及由慢层处理，必须交由快层（14.1 节延迟处理）。再看信用分配：14.1 节示相邻两动作单步价值差为 $4\Delta t$（$0.001\text{ s}$ 时仅 $0.004$，$0.1\text{ s}$ 时为 $0.4$）。多小的间隔会诱发选错，由下述引理界定：
 
-**引理 14.15（贪心选对的条件）**
+**引理 14.15（贪心选对的条件；本课推导）**
 若估计误差处处满足 $|\hat q-q|\le\delta$，且最优动作 $a^\ast$ 比其余任一动作 $a$ 领先 $\Delta=q(a^\ast)-q(a)>2\delta$，则对 $\hat q$ 贪心一定选中 $a^\ast$。
 
 **完整证明：引理 14.15（贪心动作选择充分条件）**
@@ -29183,7 +29184,7 @@ $$\pi_{\mathrm{rev}}^\star\triangleq\arg\min_{\pi_{\mathrm{rev}}}\;D_{\mathrm{JS
 
 部署中的轨迹按成败筛选后回到训练，更新后的策略再去部署，常称**数据飞轮**。
 
-**命题 14.17（成功筛选复制方程与 Fisher 方差单调增益）**
+**命题 14.17（成功筛选复制方程与 Fisher 方差单调增益；本课推导）**
 固定观测历史 $h$，记动作 $a$ 的成功概率为 $p_+(a)\triangleq\Pr(\text{成}\mid h,a)$，并假设旧策略平均成功率为正 $\mathbb E_{\pi^{\mathrm{old}}}[p_+(a)]>0$。若数据全自行为策略 $\pi^{\mathrm{old}}$ 采样且仅保留成功轨迹作充分极大似然拟合，则新策略按成功概率成比例重加权，期望成功率单调不降（当 $\mathrm{Var}_{\pi^{\mathrm{old}}}(p_+)>0$ 时严格上升），且支撑集不向外扩张，精确满足 $\mathrm{supp}(\pi^{\mathrm{new}}(\cdot\mid h))=\mathrm{supp}(\pi^{\mathrm{old}}(\cdot\mid h))\cap\{a:\,p_+(a)>0\}\subseteq\mathrm{supp}(\pi^{\mathrm{old}}(\cdot\mid h))$（零成功率动作会被剔除，仅当旧支撑上处处有 $p_+(a)>0$ 时支撑集保持不变）：
 $$\pi^{\mathrm{new}}(a\mid h)=\frac{\pi^{\mathrm{old}}(a\mid h)\,p_+(a)}{\mathbb E_{\pi^{\mathrm{old}}}[p_+(a)]}\;\Longrightarrow\;\mathbb E_{\pi^{\mathrm{new}}}[p_+]-\mathbb E_{\pi^{\mathrm{old}}}[p_+]=\frac{\mathrm{Var}_{\pi^{\mathrm{old}}}(p_+)}{\mathbb E_{\pi^{\mathrm{old}}}[p_+]}\ge 0 .$$
 
@@ -30398,7 +30399,7 @@ $$
 2. **智能体与内部结构分解**：智能体是一个历史条件动作分布 $\lambda:\mathcal H\to\Delta(\mathcal A)$。为显式刻画持续学习器的内部机制，可将其分解为两项映射：
    - **状态映射（state map）** $S:\mathcal H\to\mathcal S$，将无界历史压缩为有限内部表示 $S(h_t)$（精确对应本节前文学习器记忆中的快状态 $Z_t$，详见[第 18 章](https://yingwen.io/rl-course/reading/chapter-18.html)）；
    - **学习规则（learning rule）** $\sigma:\mathcal H\to\Delta(\Pi)$，根据截至时刻 $t$ 的历史 $h_t$ 给出当前策略 $\pi_t=\sigma(h_t)\in\Pi$（精确对应由初始记忆与更新规则 $(\nu_M,U)$ 共同诱导的慢参数策略映射），随后由 $\pi_t(\cdot\mid S(h_t))$ 采样动作 $A_t$。
-3. **后续世界递推**：当智能体与环境 $e$ 交互产生前缀历史 $h_t\in\mathcal H$ 后，剩余全生命期所面对的环境是一个条件化的**后续世界（subsequent world）**
+3. **后续世界递推**：当智能体与环境 $e$ 交互产生前缀历史 $h_t\in\mathcal H$ 后，剩余全生命期所面对的环境是一个条件化的**后续世界**
    $$
    e_{h_t}(h',a)\;\equiv\;e(h_t\cdot h',a),\qquad \forall\,h'\in\mathcal H,\;a\in\mathcal A.
    $$
@@ -30615,7 +30616,7 @@ $$
 
 [Subramanian 等，历史策略的有限期评价，命题 1](https://www.jmlr.org/papers/v23/20-1165.html)
 
-**推论 15.1（完整轨迹总奖励的蒙特卡洛无偏性与方差缩减）**
+**推论 15.1（完整轨迹总奖励的蒙特卡洛无偏性与方差缩减；本课推导）**
 当无法访问环境转移分布 $p_{\mathcal E}$、只能在线交互采样时，从相同初始先验 $\nu$ 与初始记忆分布 $\nu_M$ 独立启动 $N$ 条完整生命期，记第 $i$ 条轨迹总奖励为 $G^{(i)}\triangleq\sum_{t=0}^{T-1} R_{t+1}^{(i)}$，则
 $$
 \mathbb E_{\mathcal E\sim\nu,\,L}\bigl[G^{(i)}\bigr]\;=\;J_T(L;\nu),\qquad
@@ -30797,7 +30798,7 @@ $$
 
 上述“平稳大世界与有限容量导出主观非平稳目标”的机制，在一维随机游走标量追踪模型上具有完全闭式的解析解，直接说明为何经典 Robbins–Monro 退火步长 $\alpha_t=1/t$ 在持续流中必然失效。
 
-**命题 15.2（1D 随机游走稳态追踪均方误差与标量卡尔曼最优步长）**
+**命题 15.2（1D 随机游走稳态追踪均方误差与标量卡尔曼最优步长；本课推导）**
 设真实目标服从一维高斯随机游走 $\theta_{t+1}=\theta_t+\xi_t$（漂移噪声零均值独立，$\mathrm{Var}(\xi_t)=q>0$），带噪观测为 $y_t=\theta_t+\epsilon_t$（零均值独立，$\mathrm{Var}(\epsilon_t)=r>0$，独立于 $\{\xi_t\}$）。设初始误差 $\hat\theta_0-\theta_0$ 二阶可积（如确定性初始化）且与过程、观测噪声独立。采用常数步长指数滑动更新 $\hat\theta_{t+1}=(1-\alpha)\hat\theta_t+\alpha y_t$（$0<\alpha<2$），则稳态追踪均方误差 $P(\alpha)\triangleq\lim_{t\to\infty}\mathbb E[(\hat\theta_t-\theta_t)^2]$ 与常数步长族中的唯一最优步长 $\alpha^*$（高斯设定下亦即稳态标量卡尔曼最优增益）为：
 $$
 P(\alpha)\;=\;\frac{\alpha^2 r+q}{\alpha(2-\alpha)}
@@ -31194,7 +31195,7 @@ $$
 
 在理论速率上，必须严格区分**知晓变差预算的滑窗乐观界**与**无需预知 $V_T,L_T$ 的黑盒重启规约**：
 
-**定理 15.3（非平稳动态遗憾体系：SWUCRL2-CW 与 MASTER 黑盒规约）**
+**定理 15.3（非平稳动态遗憾体系：SWUCRL2-CW 与 MASTER 黑盒规约；Wei & Luo, 2021）**
 设非平稳表格 MDP 满足总变差预算 $V_T\ge 0$（奖励与转移变差分别记为 $B_r,B_p$）、分段切换数 $L_T\ge 1$，且假设内存与每步算力无界。两类代表性动态遗憾界分别为：
 $$
 \begin{aligned}
@@ -32030,7 +32031,7 @@ $$
 
 **延伸阅读**
 - Sutton 与 Barto，[《Reinforcement Learning: An Introduction》第 2 版](http://incompleteideas.net/book/the-book-2nd.html)（2018），第 2 章与第 10.3–10.4 节：赌博机累计遗憾与平均奖励设定是本章与第 16 章扩展的起点。
-- Ring，[*CHILD: A First Step Towards Continual Learning*](https://doi.org/10.1023/A:1007331723572)，*Machine Learning* 28(1):77–104（1997，提炼自 Ring 1994 年德克萨斯大学奥斯汀分校博士论文）。该文最早系统提出“持续学习（continual learning）”概念与非平稳非马尔可夫环境中的增量分层强化学习原型（15.1 与 15.3.2 节）。
+- Ring，[*CHILD: A First Step Towards Continual Learning*](https://doi.org/10.1023/A:1007331723572)，*Machine Learning* 28(1):77–104（1997，提炼自 Ring 1994 年德克萨斯大学奥斯汀分校博士论文）。该文最早系统提出“持续学习”概念与非平稳非马尔可夫环境中的增量分层强化学习原型（15.1 与 15.3.2 节）。
 - Liu、Kuang 与 Van Roy，*Non-Stationary Reinforcement Learning: A Perspective from Experience*（2023，[arXiv:2302.12202](https://arxiv.org/abs/2302.12202)）：以可观测经验序列平移不变性严格定义经验平稳性（15.3.1 节）。
 - Abel 等，*A Definition of Continual Reinforcement Learning*，NeurIPS 2023（[arXiv:2307.11046](https://arxiv.org/abs/2307.11046)）与有界智能体平稳域极限环分析（[arXiv:2307.11044](https://arxiv.org/abs/2307.11044)）；Abel、Ho 与 Harutyunyan，*Three Dogmas of Reinforcement Learning*，RLC 2024（[arXiv:2407.10583](https://arxiv.org/abs/2407.10583)）：给出定义 15.2、定理 15.1 与 15.5.4 节三大隐含假定反思。
 - Javed 与 Sutton，*[The Big World Hypothesis and its Ramifications for Artificial Intelligence](https://oaklab.ai/posts/the-big-world-hypothesis)*（2024）；Silver 与 Sutton，[*Welcome to the Era of Experience*](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf)（2025）：大世界假设与经验时代纲领性论述。
@@ -32234,7 +32235,7 @@ $r(z,a)$、$P$ 只在 16.4 节已知；$r(\pi)$、$r_*$ 与差分价值始终未
 
 ### 16.1.1 单链任务的奖励率、更新奖励定理与按趟偏差
 
-以下在一般有限模型上先给出长期平均奖励率的形式定义、符号体系与三种等价表征，再严格证明更新报酬强大数律及“按趟平均”产生系统偏差的精确协方差恒等式。
+以下在一般有限模型上先给出长期平均奖励率的形式定义、符号体系与三种等价表征，再严格证明更新奖励强大数律及“按趟平均”产生系统偏差的精确协方差恒等式。
 
 **前置背景：Cesàro 时间平均消除周期振荡的机理**
 如果一个系统在状态 $A$ 得 $0$、在状态 $B$ 得 $2$ 并来回循环，第 $t$ 步的期望即时奖励序列 $0,2,0,2,\dots$ 永远在振荡，普通极限 $\lim_{t\to\infty}\mathbb E_\pi[R_{t+1}\mid Z_0=z]$ 根本不存在。但若改为对前 $T$ 步求时间平均（即 **Cesàro 平均** $\frac{1}{T}\sum_{t=0}^{T-1}\mathbb E_\pi[R_{t+1}\mid Z_0=z]$），随着 $T$ 增大，奇偶步的波峰波谷彼此抵消，平均数稳定收敛到 $1$。有限单链马尔可夫链上，哪怕链存在周期，转移矩阵幂的 Cesàro 平均也必定收敛到平稳分布 $d_\pi$，使长期奖励率 $r(\pi)$ 恒有良好定义。
@@ -32269,7 +32270,7 @@ $$
 
 表征 ③ 揭示了单条无限轨迹为何能由反复回到常返态的“再生周期”直接算出真实平均率，并且给出了工程评测中“先按趟算率再平均”为何产生系统偏差的精确数学公式。
 
-**定理 16.1 更新报酬强大数律（Renewal–Reward Theorem）**
+**定理 16.1 更新奖励强大数律（Renewal–Reward Theorem）**
 设有限单链 MDP 上固定策略 $\pi$，单步奖励一致有界（或各状态期望绝对奖励有限）。任选唯一常返类中的常返态 $z_\circ$ 为再生参照态，设轨迹从 $z_\circ$ 启动。若从任意初态启动，可先分离几乎必然有限的首次命中段 $[0,\tau_0)$，其对长期平均的贡献几乎必然趋零。记轨迹依次返回 $z_\circ$ 的停时为 $0=\tau_0<\tau_1<\tau_2<\cdots$，第 $j$ 个再生周期（“第 $j$ 趟”）的原始步数为 $K_j\triangleq\tau_j-\tau_{j-1}\ge 1$，累计奖励为 $G_j\triangleq\sum_{\tau=\tau_{j-1}}^{\tau_j-1}R_{\tau+1}$。由强马尔可夫性，$(G_j,K_j)_{j\ge 1}$ 独立同分布，且有限单链结合单步奖励有界性保证 $0<\mathbb E_\pi[K]<\infty$、$\mathbb E_\pi[|G|]<\infty$。令 $N(t)\triangleq\max\{m\ge 0:\tau_m\le t\}$ 为前 $t$ 步内完成的完整周期数，则单条轨迹的按步时间平均几乎必然收敛至周期期望之比：
 $$
 \lim_{t\to\infty}\frac{1}{t}\sum_{\tau=0}^{t-1}R_{\tau+1}
@@ -32278,7 +32279,7 @@ $$
 \;=\; r(\pi).
 $$
 
-**完整证明：定理 16.1（更新报酬强大数律）**
+**完整证明：定理 16.1（更新奖励强大数律）**
 
 将前 $t$ 步累计奖励拆为已完成的前 $N(t)$ 个完整再生周期之和，加上当前尚未回到 $z_\circ$ 的末尾残余段 $R_{\mathrm{rem}}(t)\triangleq\sum_{\tau=\tau_{N(t)}}^{t-1}R_{\tau+1}$：
 $$
@@ -32296,7 +32297,7 @@ $$
 
 （图：更新奖励定理的再生周期切分：轨迹每次回访常返参照态 $z_\circ$（时刻 $\tau_0,\tau_1,\tau_2,\dots$）即按强马尔可夫性切出独立同分布再生块 $(K_j,G_j)$；前 $t$ 步含 $N(t)$ 个完整周期与 $o(1)$（a.s.）末尾余段，长趟在按步平均中自然占更高步数权重 $K_j$。）
 
-**命题 16.1 按趟平均偏差的协方差恒等式**
+**命题 16.1 按趟平均偏差的协方差恒等式（本课推导）（选读）**
 设单趟累计回报为 $G$、随机原始步数为 $K\ge 1$，满足 $\mathbb E_\pi[K]<\infty$ 与 $\mathbb E_\pi[|G|]<\infty$。则“先算每趟单位步回报 $G/K$ 再按趟等权平均”与真实按步长期奖励率 $r(\pi)=\mathbb E_\pi[G]/\mathbb E_\pi[K]$ 之差，精确等于步长 $K$ 与单趟率 $G/K$ 协方差的负比值：
 $$
 \mathbb E_\pi\!\left[\frac{G}{K}\right]-\frac{\mathbb E_\pi[G]}{\mathbb E_\pi[K]}
@@ -32360,7 +32361,7 @@ $$
 
 第 3–7 章的持续任务用折扣价值 $v_{\pi,\gamma}(z)\triangleq\mathbb E_\pi[\sum_{t\ge0}\gamma^tR_{t+1}\mid Z_0=z]$ 打分。把两者放进同一个加权平均形式，便可直接看出折扣价值与长期奖励率之间的两条精确联系：
 
-**命题 16.2 折扣稳态均值恒等式与阿贝尔极限**
+**命题 16.2 折扣稳态均值恒等式与阿贝尔极限（Puterman, 1994, §8.2）（选读）**
 设有限单链 MDP 奖励有界，策略 $\pi$ 的平稳分布为 $d_\pi$，则对任意折扣率 $\gamma\in[0,1)$ 与任意起点 $z\in\mathcal Z$，成立
 $$
 (1-\gamma)\,d_\pi^\top v_{\pi,\gamma}=r(\pi),\qquad
@@ -32521,7 +32522,7 @@ $$
 
 有了差分价值的定义与常数零空间的几何刻画，下面确立有限单链下平均奖励 Bellman 评价方程（亦称 **Poisson 方程**）的存在性与解集结构。
 
-**定理 16.2 Poisson 评价方程的存在唯一性**
+**定理 16.2 Poisson 评价方程的存在唯一性（Puterman, 1994, §8.2）**
 设有限单链 MDP 奖励有界，固定平稳策略 $\pi$ 的平稳分布为 $d_\pi$、长期平均奖励率为 $r(\pi)=d_\pi^\top r_\pi$。则平均奖励 Bellman 评价方程（Poisson 方程）
 $$
 \tilde v_\pi(z)=\mathbb E_\pi\!\bigl[R_{t+1}-r(\pi)+\tilde v_\pi(Z_{t+1})\bigm| Z_t=z\bigr]
@@ -32625,7 +32626,7 @@ $$
 
 借助 Drazin 群逆 $H_\pi$，无需假设链非周期，即可一步建立折扣价值 $v_{\pi,\gamma}$ 关于 $(1-\gamma)$ 的精确 **Laurent 级数展开定理**，并定量刻画收敛临界半径。
 
-**定理 16.3 折扣价值的 Laurent 级数展开（Puterman 定理 8.2.3）**
+**定理 16.3 折扣价值的 Laurent 级数展开（Puterman, 1994, 定理 8.2.3）（选读）**
 设有限单链 MDP（允许含周期）奖励有界，稳态投影为 $\Pi_\pi=\mathbf 1 d_\pi^\top$，Drazin 群逆为 $H_\pi=(I-P_\pi+\Pi_\pi)^{-1}-\Pi_\pi$，记 $H_\pi$ 的谱半径为 $\varrho(H_\pi)$（为避免与重要性比 $\rho_t$ 混淆，谱半径统一记作 $\varrho(\cdot)$）。当折扣率满足临界收敛半径条件
 $$
 \frac{1-\gamma}{\gamma}\,\varrho(H_\pi)<1
@@ -32789,7 +32790,7 @@ $$
 
 上一小节算出，在 $J_R$ 改选一次向右的差分优势是 $A_\pi(J_R,\text{右})=\tilde q_\pi(J_R,\text{右})-\tilde v_\pi(J_R)=17/4$（单位为奖励）。若此后在 $J_R$ 永久改选向右，长期奖励率从 $5/8$ 升到 $4/3$，净增 $17/24$（单位为每步奖励）。这两个数由第 3 章性能差异引理（PDL）与第 4 章策略改进定理的无折扣镜像精确联系在一起。
 
-**引理 16.1　平均奖励性能差异引理（单链 MDP）**
+**引理 16.1　平均奖励性能差异引理（单链 MDP；Cao, 1999；Puterman, 1994）**
 设 $\pi$ 与 $\pi'$ 均为单链平稳策略，平稳分布为 $d_\pi,d_{\pi'}$，定义 $\pi$ 下的差分优势 $A_\pi(z,a)=\tilde q_\pi(z,a)-\tilde v_\pi(z)$（与 $\tilde v_\pi$ 的常数零点无关）。则两者的长期奖励率精确满足
 $$
 r(\pi')-r(\pi)=\sum_z d_{\pi'}(z)\sum_a \pi'(a\mid z)\,A_\pi(z,a).
@@ -32846,7 +32847,7 @@ $$
 
 从 Schweitzer 摄动恒等式出发，再利用转移概率之差每行和为零的特性 $(P_2-P_1)(c\mathbf 1)=\mathbf 0$，可将放大系数由粗糙的无穷范数 $\|\tilde v_1^{0}\|_\infty$ 收紧为商空间度规，即**跨度半范数** $\mathrm{sp}(\tilde v_1^{0})$：
 
-**命题 16.3 跨度敏感度上界与 Kemeny 常数不变性**
+**命题 16.3 跨度敏感度上界与 Kemeny 常数不变性（Schweitzer, 1968；本课推导）（选读）**
 在 Schweitzer 摄动恒等式的条件下，长期平均奖励率的变化幅值满足
 $$
 \bigl|r(\pi_2)-r(\pi_1)\bigr|
@@ -32905,7 +32906,7 @@ $$
 
 与第 6 章 Q 学习依据的 $q_*(z,a)=\mathbb E[R_{t+1}+\gamma\max_{a'}q_*(Z_{t+1},a')]$ 相比，改了两处：每步扣去最优率 $r_*$；后继不乘 $\gamma$。但失去 $\gamma$-压缩后，如何保证差分最优性方程一定存在有限解？经典证明由 Blackwell 消失折扣法结合**有限直径**给出（[Puterman，1994](https://doi.org/10.1002/9780470316887)，定理 8.4.3）：
 
-**定理 16.4 差分最优性方程的存在性（Puterman 定理 8.4.3）**
+**定理 16.4 差分最优性方程的存在性（Puterman, 1994, 定理 8.4.3）**
 设有限平稳 MDP 奖励有界且**可通信**，即其直径
 $$
 D\triangleq\max_{z\neq z'}\min_{\pi}\mathbb E_\pi[T_{z'}\mid Z_0=z] < \infty.
@@ -32926,7 +32927,7 @@ $$
 
 虽已失去 $\gamma$-压缩，左乘平稳极限矩阵 $P_\pi^*$ 消去 $\tilde v$ 仍可唯一锁定最优标量 $r_*$（即使个别次优策略诱导多链亦然）：
 
-**命题 16.4　最优标量 r_* 的唯一性与贪心最优性**
+**命题 16.4　最优标量 r_* 的唯一性与贪心最优性（Puterman, 1994, §8.4）（选读）**
 设有限可通信平稳 MDP 奖励有界，$(r,\tilde v)$ 为差分最优性方程 $r\mathbf 1+\tilde v=\max_a(r_a+P_a\tilde v)$ 的任一解，则必有
 $$
 r=r_*\triangleq\max_{\pi}r(\pi),\qquad r(\pi_{\tilde v})=r_*
@@ -32969,7 +32970,7 @@ $$
 
 在有限单链 MDP 上，由 16.3 节的性能差异引理与策略改进定理可知，若在改进步坚持**“平局保留原动作”**规则，策略迭代可保证奖励率单调不降。即使仅在瞬态发生改进，它也能严格抬升瞬态偏差，按词典序严格推进并在有限步精确终止（[Puterman，1994](https://doi.org/10.1002/9780470316887)，定理 8.6.6）：
 
-**定理 16.5 Howard 策略迭代的词典序单调与有限步终止（Puterman 定理 8.6.6）**
+**定理 16.5 Howard 策略迭代的词典序单调与有限步终止（Puterman, 1994, 定理 8.6.6）（选读）**
 设有限平稳 MDP 为**单链**，执行 Howard 平均奖励策略迭代并在策略改进步遵守“平局保留原动作 $\pi_k(z)$”规则。在策略评价步按一般单链约定于当前常返类 $\mathcal R(\pi_k)$ 内选锚点 $z_\circ^{(k)}$ 置 $\tilde v_{\pi_k}(z_\circ^{(k)})=0$（常返类不变时沿用同一锚点；等价采用规范零均值偏差 $d_{\pi_k}^\top\tilde v_{\pi_k}=0$；若另设 $z_\circ$ 在所有平稳策略下均常返，则可全程固定 $z_\circ$）。只要本轮发生策略改动（$\pi_{k+1}\neq\pi_k$），二元组 $(r(\pi_k),\tilde v_{\pi_k})$ 必按**词典序严格递增**：
 $$
 \bigl(r(\pi_{k+1}),\,\tilde v_{\pi_{k+1}}\bigr)
@@ -33053,7 +33054,7 @@ $$
 
 每轮增量的最小值与最大值夹住 $r_*$，宽度界住贪心策略的损失，并且逐轮不增。
 
-**命题 16.5　RVI 残差跨度夹逼界与单调收缩性**
+**命题 16.5　RVI 残差跨度夹逼界与单调收缩性（Puterman, 1994, §8.5）（选读）**
 设 $\pi_{\tilde V}$ 对 $\tilde V$ 的一步更新取贪心，$r^-=\min_z(f-\tilde V)(z)$、$r^+=\max_z(f-\tilde V)(z)$。则从每个起点 $z$ 均有
 $$
 r^-\le r(\pi_{\tilde V};z)\le r_*\le r^+,
@@ -34239,7 +34240,7 @@ $$
 | ④ 策略移动与深网非线性失稳 | 策略梯度按 $d_\pi$ 加权免求 $\nabla d_\pi$；兼容无偏、Kemeny 信任域（ATRPO）与对齐显式 TD 误差 $\delta_t^{\mathrm{exp}}$ 抑制显/隐分裂 | 16.7 |
 | ⑤ 单条不重置轨迹的采样约束 | 单轨流量平衡恒等式：从某状态出发几次必先到达它几次，驱动异步更新频次不均与探索代价 | 16.5 |
 
-（图：第 16 章主线演进流程图：从 16.1 节均率与更新报酬律出发，经 16.2–16.3 节商空间与 Drazin 群逆、16.4–16.6 节规划、差分与中心化，推进至 16.7 节平均奖励策略梯度与深度差分评论者。）
+（图：第 16 章主线演进流程图：从 16.1 节均率与更新奖励律出发，经 16.2–16.3 节商空间与 Drazin 群逆、16.4–16.6 节规划、差分与中心化，推进至 16.7 节平均奖励策略梯度与深度差分评论者。）
 
 **第 16 章算法统一框架（四槽差分更新结构）。** 纵观全章核心迭代方法，它们共享同一条单步差分更新骨架，仅在四个核心槽位作结构替换：
 $$
@@ -34520,7 +34521,7 @@ $$
 **撤去 $\gamma$ 之后的反转：从绝对高度到相对势能。** 撤去人为折扣、用平均奖励与差分价值刻画“存在连续性（existential continuity）”，即把智能体视为在无终结时间流中持续运行的主体（而非奔向某个“回合终点”结算分数），整个价值理论的几何结构随之翻转。价值从“由零算起的绝对高度”转为**高出长期运行基准节律 $r(\pi)$ 之上的相对势能 $\tilde v_\pi^{0}$**：站在哪里比平均水准更从容（$\tilde v_\pi^{0}(z)>0$），站在哪里欠下了未来的时间账（$\tilde v_\pi^{0}(z)<0$），以及此刻改换一个动作能否创造超出日常节律的净势能差。
 
 这套从商空间 $\mathbb R^{|\mathcal Z|}/\mathrm{span}(\mathbf 1)$ 推导出的纯数学结构，与大脑的神经生理机制及人类的心理体验呈现出清晰的**数学同构**：
-- **多巴胺预测误差的双时间尺度架构**。如 16.6.1 节所述，计算神经科学研究指出（[Niv、Daw、Joel 与 Dayan，*Psychopharmacology* 2007](https://doi.org/10.1007/s00213-006-0502-4)），中脑边缘系统的**紧张性多巴胺（tonic dopamine）**水平在功能上对应环境的长期平均奖励率 $\bar R_t$，决定生物体的行动力与时间机会成本。脉冲式的**时相性多巴胺（phasic dopamine）**则编码扣除平均率后的差分预测误差 $\delta_t = R_{t+1}-\bar R_t + \tilde V(Z_{t+1})-\tilde V(Z_t)$。这与 16.5–16.6 节的双时间尺度差分 TD 与奖励中心化架构高度呼应。
+- **多巴胺预测误差的双时间尺度架构**。如 16.6.1 节所述，计算神经科学研究指出（[Niv、Daw、Joel 与 Dayan，*Psychopharmacology* 2007](https://doi.org/10.1007/s00213-006-0502-4)），中脑边缘系统的**紧张性多巴胺**水平在功能上对应环境的长期平均奖励率 $\bar R_t$，决定生物体的行动力与时间机会成本。脉冲式的**时相性多巴胺**则编码扣除平均率后的差分预测误差 $\delta_t = R_{t+1}-\bar R_t + \tilde V(Z_{t+1})-\tilde V(Z_t)$。这与 16.5–16.6 节的双时间尺度差分 TD 与奖励中心化架构高度呼应。
 - **享乐适应（Hedonic Adaptation）的计算必然性**。心理学中著名的“享乐跑步机”现象常被感性地视为人性的不知足。当一个人的物质条件或长期收入整体抬高 $+c$ 后，短暂的欣喜很快消退，主观幸福感重新回归基准线，只有相对新基准的得失才重新激发强烈情绪。然而从 [Naik 等（ICML/RLJ 2024）](https://arxiv.org/abs/2405.09999)的奖励中心化定理与差分价值商空间来看，**享乐适应是有限动态范围持续学习器为了维持奖励平移不变性与低方差表征所必须付出的计算代价**，而非认知缺陷。若大脑不把基准线 $\bar R_t$ 随环境均值上移，神经元发放率就会被巨大的公共常数 $\frac{r(\pi)}{1-\gamma}$ 推至饱和，失去分辨细微决策优劣的能力。
 
 **可证伪科学猜想：自适应基准追踪的平移不变性—步数差代价律**
@@ -35038,7 +35039,7 @@ $$
 
 将上述有限期因果转置与无限期多步算子的收缩性质统一陈述为如下定理：
 
-**定理 17.1　前向 λ-回报因果转置与 γ_λ-收缩性**
+**定理 17.1　前向 λ-回报因果转置与 γ_λ-收缩性（Tsitsiklis & Van Roy, 1997；本课推导）**
 1. **冻结参数因果转置**。在有限行程 $t=0,\dots,T-1$ 内固定线性权重 $\mathbf w$，置累积资格迹 $\mathbf e_{-1}=\mathbf 0$、$\mathbf e_t=\lambda\gamma_t\mathbf e_{t-1}+\mathbf x_t$，则整趟后向增量总和与前向 $\lambda$-回报更新总和逐分量精确相等：
    $$
    \sum_{t=0}^{T-1}\delta_t\mathbf e_t
@@ -35928,7 +35929,7 @@ $$
 
 **单步过冲翻号条件与赫尔德对偶上界。** 设某站估计值 $y(\tilde z)=\mathbf u^\top\mathbf w$（特征 $\mathbf u=\tilde{\mathbf x}$），单步位移 $\Delta\mathbf w=\alpha_t\delta_t\mathbf e_t\in\mathbb R^d$ 引起估值扰动 $\Delta y(\tilde z)=\mathbf u^\top\Delta\mathbf w$；对当前站记 $\mathbf g_t=\nabla_{\mathbf w}\hat v_t(Z_t)$ 与更新后残差 $\delta_t^+\triangleq y_t-\hat v_{t+1}(Z_t)\approx(1-\alpha_t\mathbf g_t^\top\mathbf e_t)\delta_t$。当且仅当 $\alpha_t\mathbf g_t^\top\mathbf e_t>1$ 时更新后残差发生过冲翻号。
 
-**命题 17.1　估值扰动的赫尔德对偶上界与 ObGD 过冲抑制条件**
+**命题 17.1　估值扰动的赫尔德对偶上界与 ObGD 过冲抑制条件（Elsayed 等, 2024；本课推导）**
 对任意共轭指数 $p,q\in[1,\infty]$（满足 $\tfrac1p+\tfrac1q=1$）、单步参数位移 $\Delta\mathbf w\in\mathbb R^d$ 与任一状态特征 $\mathbf u\in\mathbb R^d$，恒有
 $$
 \bigl|\Delta y(\tilde z)\bigr|=\bigl|\mathbf u^\top\Delta\mathbf w\bigr|\le\|\mathbf u\|_q\,\|\Delta\mathbf w\|_p.
@@ -36820,7 +36821,7 @@ $$
 
 （图：多源异构经验凸混合目标与低方差收益、偏置平方惩罚权衡曲线。）
 
-**命题 17.3　同向漂移多源 KKT 关断阈值定理**
+**命题 17.3　同向漂移多源 KKT 关断阈值定理（本课推导）**
 设 $K$ 个经验源的估计误差两两不相关、方差均严格正（$\sigma_k^2>0$）、同向偏置 $\Delta_k^{\mathrm{bias}}\ge 0$，且源 $1$ 为无偏锚源（$\Delta_1^{\mathrm{bias}}=0$）。记最优混合总偏置为 $\lambda_{\mathrm{bias}}\triangleq\sum_{j=1}^K w_j^* \Delta_j^{\mathrm{bias}}\ge 0$，单纯形拉格朗日乘子为 $\nu>0$。由 KKT 一阶驻点条件 $\sigma_k^2 w_k^* + \lambda_{\mathrm{bias}} \Delta_k^{\mathrm{bias}} = \nu + \mu_k$（$\mu_k\ge 0,\ \mu_k w_k^*=0$），最优权重满足精确硬截断与最优均方误差恒等式：
 $$
 w_k^* = \frac{1}{\sigma_k^2}\max\!\bigl(0,\,\nu - \lambda_{\mathrm{bias}}\,\Delta_k^{\mathrm{bias}}\bigr),\qquad
@@ -37165,7 +37166,7 @@ $$
 - Mahmood、Yu 与 Sutton，Multi-step Off-policy Learning Without Importance Sampling Ratios（[arXiv:1702.03006](https://arxiv.org/abs/1702.03006)，2017）：ABQ 用依赖动作的 $\lambda$ 代替重要性比，避免重要性比连乘的方差；迹会因此变短，长延迟的信用传不远。
 - Patterson、A. White 与 M. White，Generalized Projected Bellman Error for Off-policy Value Estimation in Reinforcement Learning（*JMLR* 23，2022，[arXiv:2104.13844](https://arxiv.org/abs/2104.13844)）：将投影 Bellman 误差推广至非线性函数逼近并提出无资格迹的单步 `QRC`（带迹拓展 `QRC(λ)` 见于下文 Elelimy 等 RLJ 2025 与后续流式工作如 Farr 等 2026）。
 - Elsayed、Vasan 与 Mahmood，Streaming Deep Reinforcement Learning Finally Works（[arXiv 2410.14606v2](https://arxiv.org/abs/2410.14606v2)；2026 年 v3 的作者另有 Lupu）。该文在深度网络上展示流式屏障，正式提出内部含 $\lambda$-资格迹的 `Stream-Q` 与 `Stream-AC`（`AC(λ)` 专指非流式基线）。作者借写入尺度控制让严格单遍学习在所测任务上学成，对应 17.5 节（仅含实验结果，任务均有回合复位）。
-- Elelimy、Daley、Patterson、Machado、A. White 与 M. White，Deep Reinforcement Learning with Gradient Eligibility Traces（*Reinforcement Learning Journal* / RLC 2025，[arXiv 2507.09087v2](https://arxiv.org/abs/2507.09087v2)）：将非线性广义投影 Bellman 误差推广至多步鞍点目标 $\overline{\mathrm{PBE}}(\mathbf w,\lambda)$，证明前向视图（Gradient PPO）与后向流式视图（`TDRC(λ)`/`QRC(λ)`）等价（定理 6.1），并在 MinAtar 流式控制上超越 Stream-Q，对应 17.4 节；非线性全局收敛性尚未完全证明。
+- Elelimy、Daley、Patterson、Machado、A. White 与 M. White，Deep Reinforcement Learning with Gradient Eligibility Traces（*Reinforcement Learning Journal* / RLC 2025，[arXiv 2507.09087v2](https://arxiv.org/abs/2507.09087v2)）：将非线性广义投影 Bellman 误差推广至多步鞍点目标 $\overline{\mathrm{PBE}}(\mathbf w,\lambda)$，证明前向视图与后向流式视图（`TDRC(λ)`/`QRC(λ)`）等价（定理 6.1），并在 MinAtar 流式控制上超越 Stream-Q，对应 17.4 节；非线性全局收敛性尚未完全证明。
 - Elelimy 与 M. White，On Adaptive Step Sizes for Eligibility Traces in Deep Reinforcement Learning（NeurIPS 2026 Spotlight，[arXiv 2611.29178v1](https://arxiv.org/abs/2611.29178v1)）。该文证明自适应向量步长必须内置于资格迹中才保前向–后向等价与加权 $\mathrm{LSTD}(\lambda)$ 不动点（定理 3.1/3.2），指出 Adam/RMSProp/TIDBD 无精确因果在线后向视图（命题 4.1）。并提出不含 $\delta_t^\lambda$ 的函数空间距离预条件器（FSD），使流式 `ARC(λ)` 与 `QRC(λ)` 以统一默认超参抗衡 PPO 与 DQN（对应 17.5 节与本章补充阅读）。
 - Sharifnassab、Elsayed、De Asis、Mahmood 与 Sutton，Intentional Updates（ICML 2026，[arXiv:2604.19033](https://arxiv.org/abs/2604.19033)）：在对角 RMSProp 缩放预条件下利用 Cauchy–Schwarz 不等式界定历史梯度与资格迹交叉项，并引入自适应 TD 误差裁剪与优势尺度，对应 17.5 节；它管当前估计值，不管其余状态的估计值。
 - Ramstedt 与 Pal，[Real-Time Reinforcement Learning](https://arxiv.org/abs/1911.04448)（NeurIPS 2019）：把选动作的耗时写成一步动作延迟的实时 MDP，对应 17.6 节；只处理恰好一步的延迟。
@@ -37532,7 +37533,7 @@ $$
 
 与 18.1.1 节的预测方差下界对称，当固定某一决策时刻及此后策略 $\pi_{\mathrm{after}}$ 时，二动作混叠诱发的单步决策遗憾同样存在与样本量无关的严格下界：
 
-**命题 18.1（二动作混叠的单步决策遗憾下界）**
+**命题 18.1（二动作混叠的单步决策遗憾下界；本课推导）（选读）**
 固定决策时刻与此后策略 $\pi_{\mathrm{after}}$，设仅有 $a,b$ 两个可行动作。两段历史 $h_1,h_2$ 混叠为同一状态 $z$，条件出现概率分别为 $p$ 与 $1-p$，且最优动作相反：$g_1\triangleq q(h_1,a)-q(h_1,b)>0$，$g_2\triangleq q(h_2,b)-q(h_2,a)>0$。则任何只读 $z$ 的策略 $\pi_a\triangleq\pi(a\mid z)\in[0,1]$ 的单步期望决策损失满足
 
 $$
@@ -38015,7 +38016,7 @@ $$
 
 上述 AIS 定理构造了显式压缩模型 $(\hat r,\hat P)$ 并在其上规划；在无模型持续强化学习中，不显式拟合转移概率而直接在压缩状态 $Z_t$ 上运行无模型值学习或策略梯度，能保住多少理论保证？
 
-**定理 18.6（AIS-RQL 无模型异步 Q 学习与 AIS-AAC 非对称策略梯度界）**
+**定理 18.6（AIS-RQL 无模型异步 Q 学习与 AIS-AAC 非对称策略梯度界；Subramanian 等, 2022）（选读）**
 设 $Z_t=\phi(H_t)$ 对**全体 $(h,a)$ 一致**满足相对参考模型 $(\hat r,\hat P)$ 的 $(\varepsilon_r,\varepsilon_p)$-AIS，奖励有界，令 $\delta\triangleq\varepsilon_r+\gamma\varepsilon_p\|\hat v_*\|_{\mathrm{Lip}}$：
 
 1. **AIS-RQL（Seyedsalehi 等，2023，[arXiv:2306.05991](https://arxiv.org/abs/2306.05991)）**：直接在压缩态 $Z_t$ 上以 Robbins–Monro 步长与无穷次访问条件运行无模型异步 Q 学习（免估转移概率 $\hat P$），几乎必然满足：
@@ -38170,7 +38171,7 @@ $$
 
 现在可将本节已建立的精确状态构造收束入同一公理体系（预测状态表示 PSR 的第四角归约将在 18.4.3 节 定义完 PSR 后正式闭合）：
 
-**定理 18.9（精确状态表示统一归约（一），Subramanian 等，JMLR 2022；Givan 等，AIJ 2003）**
+**定理 18.9（精确状态表示统一归约，Subramanian 等, JMLR 2022；Givan 等, AIJ 2003）**
 在近似信息状态公理框架下，已知模型下的 POMDP 信念滤波 $\mathfrak b_t$ 与精确互模拟商划分 $\mathcal P_{\mathrm{bisim}}$ 皆严格属于零误差精确信息状态 $\mathrm{AIS}(0,0)$ 的特例：
 
 $$
@@ -38222,7 +38223,7 @@ $$
 (\mathcal T_o v)(h)\triangleq\mathbb E\bigl[C+\Gamma\,v(Z_{t+K})\mid H_t=h,\ \text{执行 }o\bigr].
 $$
 
-**命题 18.3（广义多步选项后果算子的充要闭合条件）**
+**命题 18.3（广义多步选项后果算子的充要闭合条件；本课推导）（选读）**
 设选项 $o$ 内部仅读 $Z$ 且几乎必然有限终止（$K<\infty\ \mathrm{a.s.}$，或 $K=\infty$ 时 $\Gamma=0$），且满足 $\mathbb E[|C|\mid h,o]<\infty$ 与 $\mathbb E[|\Gamma|\mid h,o]<\infty$。设 $h,\tilde h$ 映到同一状态 $z$。则 $(\mathcal T_o v)(h)=(\mathcal T_o v)(\tilde h)$ 对所有有界可测尾价值函数 $v$ 成立，**当且仅当**以下两项分别相等：① 累积量均值 $\mathbb E[C\mid h,o]$；② 对任意可测终点集合 $E$ 的加权到达测度 $\mathbb E[\Gamma\,\mathbf 1\{Z_{t+K}\in E\}\mid h,o]$。
 
 **完整证明：命题 18.3（广义多步选项后果算子的充要闭合条件）**
@@ -38355,7 +38356,7 @@ $$
 2. 对每个 $z\in\mathcal Z$，按固定 $(a,y)$ 顺序构造签名表：若 $p(y\mid z,a)>0$，该格填 $(p(y\mid z,a),[u(z,a,y)]_k)$；否则填占位符 $(0,\bot)$。
 3. 在每个旧组内按整张签名表是否一致细分得 $\mathcal P_{k+1}$。若有新拆分，回到第 2 步；否则停机输出 $\mathcal P_*=\mathcal P_k$ 及每组查表转移。
 
-**定理 18.11（算法 18.2 的有限步终止、正确性与最粗性）**
+**定理 18.11（算法 18.2 的有限步终止、正确性与最粗性；Givan 等, 2003）（选读）**
 在有限参照状态集 $\mathcal Z$ 与确定性递推 $u$ 上，算法 18.2 至多严格细分 $|\mathcal Z|-|\mathcal P_0|$ 轮即停机；停机输出 $\mathcal P_*$ 是合格分组，且在一切合格分组中最粗（对任意合格分组 $\mathcal C$，均有 $\mathcal C$ 细于 $\mathcal P_*$）。
 
 **完整证明：定理 18.11（迭代分区细分的有限步终止、正确性与最粗性）**
@@ -39126,7 +39127,7 @@ $$
 
 破解坐标剪切失稳的严格几何律由下面的优化器不变群定理给出：
 
-**定理 18.19（特征漂移下的协变预条件运输律与优化器不变群）**
+**定理 18.19（特征漂移下的协变预条件运输律与优化器不变群；本课推导）（选读）**
 对任意静态（或局部冻结时间）可逆特征变换 $T\in GL(d)$（$\tilde{\boldsymbol\phi}=T\boldsymbol\phi,\ \tilde{\mathbf w}=T^{-\top}\mathbf w$），欲使预条件半梯度 TD 流 $\frac{\mathrm d\tilde{\mathbf w}}{\mathrm dt}=-\tilde{\mathbf P}\tilde A_{\mathrm{TD}}(\tilde{\mathbf w}-\tilde{\mathbf w}^*)$ 在映射 $\tilde{\mathbf w}=T^{-\top}\mathbf w$ 下对任意 $A_{\mathrm{TD}}$ 均与原流保持**向量场精确线性等变**（轨线逐点等价），预条件矩阵 $\mathbf P$ 必须满足**协变运输律**：
 
 $$
@@ -40863,7 +40864,7 @@ $$
 
 ### 19.2.2 方程的唯一性条件
 
-**定理 19.1（广义 Bellman 方程的唯一解与 m 步收缩）**
+**定理 19.1（广义 Bellman 方程的唯一解与 m 步收缩；Sutton 等, 2011；本课推导）**
 设递推状态 $Z_t$ 对问题 $q$ 预测充分，动力学、目标策略与预测问题时间齐次（平稳），且累积量 $C^q$ 有界（一般可测状态空间取有界可测函数空间 $\mathcal B(\mathcal Z)$）。若满足**一致衰减性**：存在 $m\ge1$ 使得
 $$
 \|(P^\Gamma_q)^m\|_\infty = \sup_z \mathbb E_{\pi_q}\!\left[\prod_{i=1}^m\Gamma_{t+i}^q\;\middle|\;Z_t=z\right]<1,
@@ -40914,7 +40915,7 @@ $$
 
 上一小节的谱半径条件 $\varrho(P_q^\Gamma)<1$ 保证了静态单矩阵方程解的唯一性，却尚未回答两个关键的定量稳定性问题：第一，当状态依赖延续在途中取 $\Gamma=1$、仅在终点归零时，模型误差或累积量估计误差会被放大多少倍？第二，当环境动力学或策略在非平稳单流中随时间切换时，每拍瞬时矩阵均满足 $\varrho(P_t^{\mathrm{sw}})<1$ 是否足以保证多步乘积收敛？
 
-**命题 19.1（广义预解式有限扰动恒等式与最坏终止时长上界）**
+**命题 19.1（广义预解式有限扰动恒等式与最坏终止时长上界；本课推导）**
 记广义转移矩阵 $P_q^\Gamma(z,z')\triangleq P_{\pi_q}(z'\mid z)\Gamma_q(z,z')$。若两个预测问题满足 $\varrho(P_1^\Gamma)<1$ 且 $\varrho(P_2^\Gamma)<1$，则其真实价值之差精确服从广义预解式扰动恒等式：
 $$
 v_2 - v_1 = (I - P_2^\Gamma)^{-1}\bigl[(c_2 - c_1) + (P_2^\Gamma - P_1^\Gamma)v_1\bigr].
@@ -40961,7 +40962,7 @@ $$
 
 智能体也可以不再孤立地学习每个 GVF，而是将一个 GVF 的预测值作为另一个 GVF 的累积量或状态输入，构造**时间差分网络（TD Network）**（[Sutton 与 Tanner，2004](https://proceedings.neurips.cc/paper/2004/hash/9d28de8ff9bb6a3fa41fddfdc28f3bc1-Abstract.html)；[Tanner 与 Sutton，2005](https://doi.org/10.1145/1102351.1102463)）或 **GVF 网络（GVFN）**（[Schlegel 等，*JAIR* 2021](https://jair.org/index.php/jair/article/view/12105)）。此时预测器之间形成耦合依赖图，引入了新的不动点唯一性与拓扑无环约束。
 
-**定理 19.2（TD 网络唯一不动点、TD(0) 死锁破缺与 GVFN 无环唯一性）**
+**定理 19.2（TD 网络唯一不动点、TD(0) 死锁破缺与 GVFN 无环唯一性；Sutton & Tanner, 2005；Schlegel 等, 2021）**
 1. **TD 网络同步收敛与 $\lambda>0$ 破滞**：衔接[第 18 章 18.4 节](https://yingwen.io/rl-course/reading/chapter-18.html)的 TD 网络，其耦合迭代算子对任意初值同步收敛（等价于 Neumann 级数 $\sum_{k=0}^\infty\bar P_{\boldsymbol\Gamma,\mathbf M}^k$ 绝对收敛）至唯一不动点当且仅当联合延续–耦合转移矩阵满足 $\varrho(\bar P_{\boldsymbol\Gamma,\mathbf M})<1$（线性代数方程存在唯一解仅要求 $1\notin\sigma(\bar P_{\boldsymbol\Gamma,\mathbf M})$）。在零初始化 $\mathbf W=\mathbf 0$ 处，纯一步 TD(0) 对高阶节点的初始期望梯度为零（须等待底层节点先由外生信号解锁并逐层传递；若底层无有效外生梯度或处于对称零初值耦合层，更可能陷入长期停滞）；引入多步资格迹 $\lambda>0$ 后，当多步外生相关非零（如 $\mathbb E[O_{t+2}\mathbf x_t]\neq\mathbf 0$）时可在原点直接产生非零梯度以打破初始停滞（[Tanner 与 Sutton，2005](https://doi.org/10.1145/1102351.1102463)）。
 2. **多步预测必要性与 GVFN 无环唯一解**：在部分可观测环境中，一步观测预测一般无法推导出多步预测（[Ni 等，ICLR 2024](https://arxiv.org/abs/2401.08898)，命题 12），因此必须组合多步预测网络。对于将其他预测头输出线性纳入累积量的 GVFN（若经隐状态递归耦合须另证服从该固定线性算子），记跨头耦合增益矩阵为 $B_{\mathrm{cyc}}$：当 $1\in\sigma(B_{\mathrm{cyc}})$ 时耦合方程失去唯一解；当依赖图成环且 $\varrho(B_{\mathrm{cyc}})\ge 1$ 时线性同步迭代与 Neumann 级数失稳，且 $\varrho(B_{\mathrm{cyc}})>1$ 时线性同步迭代不对所有初值收敛，**存在**沿 $\varrho^k$ 增长的发散方向（含可能的多项式 Jordan 因子；即使 $1\notin\sigma(B_{\mathrm{cyc}})$ 存在唯一代数解亦不稳定，但落在稳定子空间内的初始误差仍可收敛）。**依赖图严格无环（DAG）**是保证耦合矩阵幂零（$\varrho=0$）、同步有限步收敛至唯一不动点的充分拓扑条件（[Schlegel 等，*JAIR* 2021](https://jair.org/index.php/jair/article/view/12105)，定理 1 与命题 1）。
 
@@ -42096,7 +42097,7 @@ $$
 
 离线配对介入差 $U(j)$ 无法在单条不可逆轨迹上逐题重跑，在线筛选必须依赖可计算的读出代理 $\hat U_j$。在给出具体在线替换算法之前，先确立读出代理的理论依据与三道根本数学失效边界：非次模协同盲区、共线冗余条件数恶化，以及自举 GVF 的随时校验障碍。
 
-**定理 19.6（去中心化读出代理的一阶动作边际上界）**
+**定理 19.6（去中心化读出代理的一阶动作边际上界；本课推导，Lean 已核）**
 设主线性读出状态-动作价值为 $Q(z,a)=\sum_j w_{a,j}\hat y_j$，记第 $j$ 题的动作平均权重 $\bar w_j\triangleq\tfrac{1}{|\mathcal A|}\sum_{a\in\mathcal A}w_{a,j}$、预测均值 $\bar y_j$。若将第 $j$ 题屏蔽（以均值 $\bar y_j$ 替换 $\hat y_j$），任意两动作 $(a,a')$ 之间价值差的变化幅值严格受去中心化读出代理界定：
 $$
 \bigl|\Delta\bigl(Q(z,a)-Q(z,a')\bigr)\bigr|
@@ -42838,7 +42839,7 @@ $$
 
 ### 多步更新的尾值衰减
 
-**命题 19.3（多步更新消去初始尾值的充分条件）**
+**命题 19.3（多步更新消去初始尾值的充分条件；本课推导）**
 固定预测问题 $q=(\pi_q,C,\Gamma)$ 与预测充分状态 $Z_t$。设累积量 $C$ 有界，$0\le\Gamma\le 1$，问题与目标策略平稳。若存在步数 $m\ge 1$ 使一致 $m$ 步延续上界满足
 $$
 \bar\Gamma_m\triangleq\sup_{z\in\mathcal Z}\mathbb E_{\pi_q}\!\left[\prod_{i=1}^{m}\Gamma_{t+i}\;\middle|\;Z_t=z\right]<1,
@@ -43052,7 +43053,7 @@ o\;\triangleq\; (\mathcal{I}_o,\,\pi_o,\,\beta_o),\qquad \mathcal{I}_o\subseteq\
 每个原始动作 $a\in\mathcal{A}$ 均为 $\mathcal{I}_a=\{z:a\in\mathcal{A}(z)\}$、$\pi_a(a\mid\cdot)=1$、$\beta_a\equiv 1$（从而 $K_a\equiv 1$）的退化选项，可与多步选项放入同一张价值表并排比较。
 
 **术语辨析：强化学习选项（Option）与大模型智能体技能（Agent Skills）**
-在强化学习理论中，多步时间抽象行为严格称为选项（Option，$(\mathcal{I}_o,\pi_o,\beta_o)$），以区别于大语言模型智能体语境中的工具或提示词技能（Agent Skills）。后者通常指大语言模型可调用的外部软件接口、代码片段或提示词模板，未必具备状态依赖的启动集与随机终止函数；而前者是建立在 MDP 转移概率之上、诱导严格 SMDP 结构的数学控制对象。全章除显式对照大语言模型工具与代码库（如补充阅读中的 Voyager）或首次注记经典无监督文献原译名外，一律统一使用“选项”。
+在强化学习理论中，多步时间抽象行为严格称为选项（Option，$(\mathcal{I}_o,\pi_o,\beta_o)$），以区别于大语言模型智能体语境中的工具或提示词技能。后者通常指大语言模型可调用的外部软件接口、代码片段或提示词模板，未必具备状态依赖的启动集与随机终止函数；而前者是建立在 MDP 转移概率之上、诱导严格 SMDP 结构的数学控制对象。全章除显式对照大语言模型工具与代码库（如补充阅读中的 Voyager）或首次注记经典无监督文献原译名外，一律统一使用“选项”。
 
 在**调用至终止**（call-and-return）执行机制下，高层策略 $\mu(o\mid z)$ 仅在决策边界对当前可启动选项集 $\mathcal{O}(z)=\{o\in\mathcal{O}:z\in\mathcal{I}_o\}$ 分配选择概率。选中 $o$ 后至少执行一个原始动作；到达 $z'$ 后以概率 $\beta_o(z')$ 终止本次调用并将控制权交回高层，以概率 $1-\beta_o(z')$ 继续由 $\pi_o$ 决策下一原始动作。交回控制仅结束本次调用，物理环境与持续主奖励流照常推进。若高层同时保留全部原始动作 $a$ 作为退化选项，则在同一决策点既可直接执行单步动作，也可托付整段宏行为。
 
@@ -43084,7 +43085,7 @@ P(z',k\mid z,o)=\sum_{a,z''}\pi_o(a\mid z)\,P(z''\mid z,a)\Big[\beta_o(z'')\,\ma
 
 先在一个极简三状态随机走廊 $S_1\to S_2\to S_3$ 上考察多步转移如何折叠为一条 SMDP 宏边，以及随机持时在折扣计分下为何不可用平均时长直接替代。设底层动作“向右”在 $S_1$ 以概率 $1-p$ 原地滞留（奖励 $0$）、以概率 $p\in(0,1)$ 进入 $S_2$（奖励 $0$），在 $S_2$ 以概率 $1$ 进入 $S_3$（奖励 $1$）。定义选项 $o$：$\mathcal{I}_o=\{S_1,S_2\}$，内部恒选“向右”，$\beta_o(S_1)=\beta_o(S_2)=0$，$\beta_o(S_3)=1$。从 $S_1$ 启动 $o$ 后，中间状态 $S_2$ 被折叠进一条从 $S_1$ 直达 $S_3$ 的随机持时宏边，离开 $S_1$ 的步数服从 $K_{1\to 2}\sim\mathrm{Geom}(p)$，故总持时 $K_o=K_{1\to 2}+1$，期望持时与段奖励分别为 $\mathbb{E}[K_o\mid S_1,o]=1/p+1$ 与 $\mathbb{E}[G\mid S_1,o]=1$。
 
-**命题 20.1　随机持时下的严格 Jensen 效应**
+**命题 20.1　随机持时下的严格 Jensen 效应（本课推导）（选读）**
 对任意折扣率 $\gamma\in(0,1)$，函数 $f(k)=\gamma^k$ 关于 $k$ 严格凸（$f''(k)=(\ln\gamma)^2\gamma^k>0$）。因此，只要选项执行时长 $K_o$ 为非退化随机变量，由 Jensen 不等式必有严格不等式
 \[
 \mathbb{E}\big[\gamma^{K_o}\mid z,o\big] \;>\; \gamma^{\mathbb{E}[K_o\mid z,o]}.
@@ -43451,7 +43452,7 @@ Q^{\mathrm{int}}_o(s,a)\leftarrow Q^{\mathrm{int}}_o(s,a)+\alpha_{\mathrm{int}}[
 
 进入下一小节的选项中断改进定理与 20.6 节的净收益核算之前，先确立连接局部选项优势与长期平均奖励率之差的工具：**单链平均奖励 SMDP 性能差引理（SMDP-PDL）**（[Puterman，1994](https://doi.org/10.1002/9780470316887)，§11.4；[Wan、Naik 与 Sutton，NeurIPS 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/c058f544c737782deacefa532d9add4c-Abstract.html)，§2）。这样即可在章内自足完成定理证明，无需循环引用后续章节。
 
-**引理 20.1　单链平均奖励 SMDP 性能差引理（SMDP-PDL）**
+**引理 20.1　单链平均奖励 SMDP 性能差引理（SMDP-PDL；Puterman, 1994；Wan 等, 2021）**
 设选项策略 $\mu,\mu'$ 均诱导单链 SMDP，新策略 $\mu'$ 的**决策点平稳分布**为 $\nu_{\mu'}(z,o)$，期望选项持时为 $\bar\ell_{\mu'}\triangleq\mathbb{E}_{\nu_{\mu'}}[\ell(z,o)]>0$（相应每原始步调用频次为 $d_{\mu'}=\nu_{\mu'}/\bar\ell_{\mu'}$）；参考策略 $\mu$ 的平均奖励率 $r(\mu)$ 与差分价值 $(\tilde v_\mu,\tilde q_\mu)$ 满足 SMDP 泊松方程 $\tilde q_\mu(z,o)=r_o(z)-r(\mu)\ell(z,o)+\mathbb{E}[\tilde v_\mu(Z')\mid z,o]$。则两选项策略的平均奖励率之差严格等于新策略稳态下的期望局部优势除以期望持时：
 $$
 r(\mu') - r(\mu) \;=\; \frac{\mathbb{E}_{(z,o)\sim \nu_{\mu'}}\!\bigl[\tilde q_\mu(z,o) - \tilde v_\mu(z)\bigr]}{\mathbb{E}_{(z,o)\sim \nu_{\mu'}}\!\bigl[\ell(z,o)\bigr]}.
@@ -43478,7 +43479,7 @@ $$
 
 标准的**调用—交回**（call-and-return）规则要求高层选中 $o$ 后只能等待其固有终止函数 $\beta_o(z')$ 触发。在**可中断执行机制**（interruption）下，每步到达新状态 $z'$ 且固有终止未触发时，高层允许比较继续当前选项的价值与立即中断重选的价值。若继续不如重选，高层便主动中止本次调用并按 $\mu$ 改选。务必严格保持机制解耦：**主动中断属于高层执行调度规则，绝不修改选项自身固有的终止函数 $\beta_o$**。
 
-**定理 20.4　选项中断改进定理（折扣与单链平均奖励对照）**
+**定理 20.4　选项中断改进定理（Sutton 等, 1999；本课推导，Lean 已核）**
 给定任一高层策略 $\mu$ 及其真实选项价值，令到达状态 $z'$ 的重选价值为 $v_\mu(z')\triangleq\sum_{o'\in\mathcal{O}(z')}\mu(o'\mid z')q_\mu(z',o')$（平均奖励版对应 $\tilde v_\mu(z')\triangleq\sum_{o'}\mu(o'\mid z')\tilde q_\mu(z',o')$）。构造可中断策略 $\mu'$：在调用 $o$ 途经任一未触发固有终止的状态 $z'$ 时，若继续价值严格低于重选价值则立即中断并按 $\mu$ 重选，否则继续原选项（保持固有 $\beta_o$ 不变）。则：
 1. **折扣设定**（[Sutton、Precup 与 Singh，1999](https://doi.org/10.1016/S0004-3702%2899%2900052-1)，§5 定理 1）：对所有状态 $z\in\mathcal{Z}$ 逐点不降，
 \[
@@ -43604,7 +43605,7 @@ y_o \;\triangleq\; r - \bar R + \bigl(1-\beta_o(z')\bigr)\,\tilde Q(z',o) + \bet
 
 用已知终止概率 $\beta_o(z')$ 直接构造期望目标 $y_o$，而非按单次伯努利抽样结果决定自举哪一条分支，保持了目标的无偏性并严格消除了终止抽样引入的条件方差。
 
-**命题 20.2　终止分支求期望的方差消减（Rao–Blackwell 化）**
+**命题 20.2　终止分支求期望的方差消减（Rao–Blackwell 化；本课推导）（选读）**
 固定选项 $o$、单步转移 $T=(r,z')$ 与更新前的估值表，记继续值 $V^{\mathrm{cont}}\triangleq \tilde Q(z',o)$、重选值 $V\triangleq\max_{j\in\mathcal{O}(z')}\tilde Q(z',j)$ 与终止概率 $p\triangleq\beta_o(z')$。设实际执行中抽取的终止指示变量 $I\sim\mathrm{Bernoulli}(p)$，对应抽样目标 $y_I\triangleq r-\bar R+(1-I)V^{\mathrm{cont}}+IV$，与期望目标 $y_o\triangleq r-\bar R+(1-p)V^{\mathrm{cont}}+pV$ 相比有
 \[
 \mathbb{E}[y_I\mid T] = y_o,\qquad
@@ -44106,7 +44107,7 @@ I(Z';\mathfrak{z}\mid Z) \;\ge\; \mathbb{E}\!\left[\log\frac{q_\phi(\mathfrak{z}
 \]
 其中 $q_\phi$ 为学习的选项判别器，内在奖励取 $r_{\mathrm{int}}=\log q_\phi(\mathfrak{z}\mid z',z)-\log p(\mathfrak{z}\mid z)$。然而，纯互信息目标在连续空间与任务对齐上暴露出**双重结构性退化**。
 
-**命题 20.4　互信息目标的微分同胚不变退化**
+**命题 20.4　互信息目标的微分同胚不变退化（Park 等, 2024；本课推导）（选读）**
 在连续状态空间中，对任意光滑可逆局部收缩映射 $f_\varepsilon(z)\triangleq z_0+\varepsilon(z-z_0)$（无论缩放尺度 $\varepsilon>0$ 多么微小，例如 $\varepsilon=10^{-6}$），微分互信息严格保持不变：
 \[
 I\bigl(f_\varepsilon(Z');\,\mathfrak{z}\mid Z\bigr) \;=\; I\bigl(Z';\,\mathfrak{z}\mid Z\bigr).
@@ -44635,7 +44636,7 @@ $$
 
 （图：大语言模型推理与工具调用中的 SMDP 时间抽象映射：内部思维链推理步数 $K_{\mathrm{think}}$ 与外部工具及子智能体调用步数 $K_{\mathrm{env}}$ 共同折算为变长选项调用样本 $(G,K_o,Z')$ 并按验收回报 $G$ 统一计价。）
 
-此外，Voyager（[Wang 等，2023](https://arxiv.org/abs/2304.01203)）展示了大语言模型在开放沙盒中自主编写可执行代码技能（Agent Skills）并借另一语言模型验收后写入持久代码库的早期范式。从本章形式化视角，必须清晰区分经典**强化学习选项（RL Options）**与软件和大模型中的**代理技能（Agent Skills，含 MCP 工具与代码原语）**：
+此外，Voyager（[Wang 等，2023](https://arxiv.org/abs/2304.01203)）展示了大语言模型在开放沙盒中自主编写可执行代码技能并借另一语言模型验收后写入持久代码库的早期范式。从本章形式化视角，必须清晰区分经典**强化学习选项（RL Options）**与软件和大模型中的**代理技能（Agent Skills，含 MCP 工具与代码原语）**：
 
 | 对比维度 | 强化学习选项 $o=(\mathcal I_o,\pi_o,\beta_o)$ | 大模型 / Robot-Use 代理技能（Agent Skills / ROS-MCP） |
 |---|---|---|
@@ -45465,7 +45466,7 @@ $$
 
 为什么各决策点选局部优势非负的新选项必然抬高全局平均奖励率？下面的引理给出局部跨步优势与长期平均奖励率增量之间的精确换算公式，并给出三步泊松方程完整证明。
 
-**引理：平均奖励 SMDP 性能差引理（SMDP Performance Difference Lemma）**
+**引理：平均奖励 SMDP 性能差引理（Puterman, 1994；Wan 等, 2021）**
 在单链 SMDP 前提下，设新高层策略 $\mu'$ 诱导唯一的决策点稳态分布 $\nu_{\mu'}$（满足跨步状态转移概率 $P_{\mu'}(y\mid z)\triangleq\sum_o\mu'(o\mid z)P_o(y\mid z)$ 的不变方程 $\nu_{\mu'}^\top P_{\mu'}=\nu_{\mu'}^\top$），平均调用持时 $\bar\ell_{\mu'}\triangleq\sum_{z,o}\nu_{\mu'}(z)\mu'(o\mid z)\ell_o(z)\in[1,\infty)$。记新策略下**每原始步在 $z$ 发起一次选项调用的频次**为 $d_{\mu'}(z)\triangleq \nu_{\mu'}(z)/\bar\ell_{\mu'}$（总和为 $1/\bar\ell_{\mu'}$，勿与普通原始步的状态停留率混淆），则新旧策略长期平均奖励率之差满足：
 $$
 r(\mu')-r(\mu)=\frac{\mathbb{E}_{\nu_{\mu'},\mu'}[\tilde A_\mu(Z,O)]}{\bar\ell_{\mu'}}=\sum_{z,o} d_{\mu'}(z)\,\mu'(o\mid z)\,\tilde A_\mu(z,o).
@@ -45513,7 +45514,7 @@ $$
 
 当模型与在线平均奖励率估计都存在误差时，选项持时 $\hat\ell_o$ 在平均奖励设定下与折扣设定呈现相反的误差放大结构。折扣设定下拉长选项压缩折扣误差（21.5 节）；平均奖励设定下，奖励率估计的微小滞后会随期望持时**线性放大**。
 
-**命题 21.1 平均奖励选项 Bellman 算子扰动界（持时线性放大）**
+**命题 21.1 平均奖励选项 Bellman 算子扰动界（持时线性放大；本课推导）（选读）**
 给定真实选项模型 $(r_o,\ell_o,P_o)$ 与估计模型 $(\hat r_o,\hat\ell_o,\hat P_o)$、真实与估计平均奖励率 $r,\hat r$ 以及有界差分价值向量 $\tilde v\in\mathbb{R}^{|\mathcal{Z}|}$。定义跨步算子 $(\mathcal{T}_o^r \tilde v)(z)\triangleq r_o(z)-r\,\ell_o(z)+\sum_y P_o(y\mid z)\tilde v(y)$、跨度半范数 $\|\tilde v\|_{\mathrm{span}}\triangleq \max_z \tilde v(z)-\min_z \tilde v(z)$ 及全变差距离 $\mathrm{TV}(\hat P_o,P_o)\triangleq \tfrac12\|\hat P_o(\cdot\mid z)-P_o(\cdot\mid z)\|_1$，则对任意 $z\in\mathcal{I}_o$ 有：
 $$
 \big|\hat{\mathcal{T}}_o^{\hat r}\tilde v(z)-\mathcal{T}_o^r \tilde v(z)\big|
@@ -45582,7 +45583,7 @@ $$
 
 进一步地，当固定选项库本身无法表达全局最优策略时（称为**选项库次优性差距**，例如持续四房间中仅用门口选项无法停在房间内部非门口格 $G$），强迫选项执行到原终止条件会带来分层次优性。[Sutton、Precup 与 Singh（1999，§4）](https://doi.org/10.1016/S0004-3702%2899%2900052-1)据此提出**模型驱动的规划期提前中断（Option Interruption）**机制：在途经状态直读跨步模型估值，一旦重选优于继续原选项即提前交回。
 
-**推论：模型驱动提前中断的单调改进**
+**推论：模型驱动提前中断的单调改进（Sutton 等, 1999；本课推导）（选读）**
 给定有限单链 SMDP 中的高层策略 $\mu$ 与**精确**跨步估值 $\tilde q_\mu(z,o)$，记途经状态 $z$ 处按 $\mu$ 重选的期望价值为 $\tilde v_\mu(z)=\sum_{o'\in\mathcal{O}(z)}\mu(o'\mid z)\tilde q_\mu(z,o')$（$\mu$ 贪心时特化为 $\max_{o'}\tilde q_\mu(z,o')$）。若在一切满足 $\tilde v_\mu(z)>\tilde q_\mu(z,o)$ 的途经状态覆写终止条件 $\beta'_o(z)\triangleq 1$ 并转交 $\mu(z)$ 决策，记所得中断策略为 $\mu^{\mathrm{int}}$，则必有单调改进保证：
 $$
 \tilde v_\mu(z)\;>\;\tilde q_\mu(z,o)\;\Longrightarrow\;\beta'_o(z)\triangleq 1\text{（转交 }\mu(z)\text{）},\qquad r(\mu^{\mathrm{int}})\;\ge\;r(\mu).
@@ -46277,7 +46278,7 @@ $$
 
 一般地，固定高层策略及正确的 $r(\mu),\tilde v_\mu$ 后，简记 $q(o)=\tilde q_\mu(z,o)$（[定义](https://yingwen.io/rl-course/reading/chapter-20.html)）为真实差分分数，$\widehat Q(o)$ 为模型估值。先立排序不变的误差间隔充分条件。
 
-**命题 21.2 选项排序不变的误差间隔充分条件与值损界**
+**命题 21.2 选项排序不变的误差间隔充分条件与值损界（本课推导）（选读）**
 设真实最优候选为 $o^*\in\arg\max_o q(o)$，次优真值间隔为 $\Delta\triangleq q(o^*)-\max_{o\neq o^*}q(o)>0$，模型贪心选出 $\hat o\in\arg\max_o\widehat Q(o)$。若每个参与比较的候选均满足一致估值误差 $|\widehat Q(o)-q(o)|\le\varepsilon$，则决策损失满足
 $$
 q(o^*)-q(\hat o)\;\le\;[q(o^*)-\widehat Q(o^*)]+[\widehat Q(\hat o)-q(\hat o)]\;\le\;2\varepsilon,
@@ -46317,7 +46318,7 @@ $$
 $$
 当引入跨步选项抽象后，折扣 SMDP 模拟引理揭示了时间抽象对有效规划视界的压缩红利，同时也要求严格区分精确有效折扣 $\bar\gamma_o$ 与粗糙均值近似 $\gamma^{\bar\ell}$。
 
-**引理：折扣 SMDP 模拟引理**
+**引理：折扣 SMDP 模拟引理（Kearns & Singh, 2002；本课推导）（选读）**
 设真实与近似选项模型均具有非负次随机折扣转移分布 $P_o^\gamma,\hat P_o^\gamma\ge 0$，且满足一致奖励误差 $\varepsilon_r\triangleq\max_{z,o}|\hat r_o^\gamma(z)-r_o^\gamma(z)|$ 与转移分布误差 $\varepsilon_P\triangleq\max_{z,o}\|\hat P_o^\gamma(\cdot\mid z)-P_o^\gamma(\cdot\mid z)\|_1$。记两核有效单次调用折扣的共同上界为
 $$
 \bar\gamma_o\triangleq\max_{z,o}\max\!\left(\sum_y P_o^\gamma(y\mid z),\,\sum_y \hat P_o^\gamma(y\mid z)\right)<1
@@ -46557,7 +46558,7 @@ $$
 把上述覆盖要求写成正式条件，即如下支持域包含关系：
 
 **支持域覆盖与反事实可分辨条件**
-记第 20–21 章中的旧选项层策略（policy over options）$\mu(o\mid z)$（与原始动作层的行为策略 $b(a\mid z)$ 严格区分）诱导的状态–选项访问分布为 $d_\mu(z,o)$，其数据覆盖支持域为 $\mathrm{supp}(d_\mu)\triangleq\{(z,o):d_\mu(z,o)>0\}$，则候选新选项策略 $\mu'$ 满足支持域覆盖条件当且仅当：
+记第 20–21 章中的旧选项层策略$\mu(o\mid z)$（与原始动作层的行为策略 $b(a\mid z)$ 严格区分）诱导的状态–选项访问分布为 $d_\mu(z,o)$，其数据覆盖支持域为 $\mathrm{supp}(d_\mu)\triangleq\{(z,o):d_\mu(z,o)>0\}$，则候选新选项策略 $\mu'$ 满足支持域覆盖条件当且仅当：
 $$
 \mathrm{supp}(d_{\mu'})\subseteq\mathrm{supp}(d_\mu)\;\Longleftrightarrow\;\forall(z,o),\;\;d_{\mu'}(z,o)>0\;\Longrightarrow\;d_\mu(z,o)>0.
 $$
@@ -46578,7 +46579,7 @@ $$
 
 持续学习中选项会改写版本。旧模型和旧数据还能否回答新版本的价值？先给出统计可识别性与不可识别情形下的极大极小误差下界。
 
-**定理 21.6 行为覆盖缺失下的极大极小不可识别下界**
+**定理 21.6 行为覆盖缺失下的极大极小不可识别下界（本课推导）**
 给定环境模型类下的观测分布族 $\{P_M\}$ 与待估选项价值目标 $q_M(z,o)$：若对类中任意两环境满足 $P_{M_1}=P_{M_2}\Rightarrow q_{M_1}(z,o)=q_{M_2}(z,o)$，则称该目标在该采样设计下**统计可识别**。反之，若存在两环境 $M_+,M_-$ 诱导完全相同的观测分布 $P_{M_+}=P_{M_-}\triangleq P$，则对任意仅依观测样本 $D\sim P_M$ 构造且使用同一随机化机制 $U$（独立于 $M$）的确定性或随机化估计量 $\hat q(D,U)$，必有极大极小期望绝对风险下界（对任意固定输出 $x=\hat q(D,U)$，逐点最坏误差 $\max_M|x-q_M(z,o)|$ 亦满足同一右端下界）：
 $$
 P_{M_+}=P_{M_-}\;\Longrightarrow\;\inf_{\hat q}\max_{M\in\{M_+,M_-\}}\mathbb{E}_{D\sim P_M,\,U}\bigl|\hat q(D,U)-q_M(z,o)\bigr|\;\ge\;\frac12\big|q_{M_+}(z,o)-q_{M_-}(z,o)\big|.
@@ -47020,7 +47021,7 @@ $$
 
 在无折扣持续任务（如下一小节的四区非平稳仓库）中，当后台规划直接复用真实探索步学得的外部奖励率估计 $\bar R$ 时，会发生剧烈的估值漂移与策略塌缩。这一现象源自无折扣平均奖励 Bellman 最优算子的数学结构（[Puterman，1994](https://doi.org/10.1002/9780470316887)，§§8.5, 11.4.2；[Mahadevan，1996](https://doi.org/10.1023/A:1018064306595)；[Wan、Naik 与 Sutton，NeurIPS 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/c058f544c737782deacefa532d9add4c-Abstract.html)）。
 
-**定理 21.9 平均奖励 Bellman 算子有界充要条件与线性发散率**
+**定理 21.9 平均奖励 Bellman 算子有界充要条件与线性发散率（本课推导）**
 给定固定有限单链选项模型 $\hat m=(\hat r_o,\hat\ell_o,\hat P_o)$（满足正有限持时界 $0<\ell_{\min}\le\hat\ell_o(z)\le\ell_{\max}<\infty$，且存在最优平均奖励率 $r^*_{\mathrm{m}}\triangleq r^*_{\mathrm{model}}$ 对应的有限泊松不动点 $\tilde v^*$）与外部固定参数 $\bar R$，定义平均奖励 Bellman 最优算子
 $$
 (\mathcal{T}_{\bar R} V)(z)\;\triangleq\;\max_{o:\,z\in\mathcal{I}_o}\!\left[\hat r_o(z)-\bar R\,\hat\ell_o(z)+\sum_y \hat P_o(y\mid z)\,V(y)\right].
@@ -49453,7 +49454,7 @@ P_{\mathrm{prior}}(\alpha) = \frac{\alpha^2 r + q}{\alpha(2-\alpha)},\qquad
 $$
 单个静态体制内总能通过网格搜索找到唯一的谷底 $\alpha^\star$；但在真实持续流中，漂移–噪声比 $q_t/r_t$ 本身是未知且随环境阶段分段切换的。
 
-**命题 23.1 静态最优步长的跨体制失配放大下界**
+**命题 23.1 静态最优步长的跨体制失配放大下界（本课推导）**
 设一维高斯随机游走的漂移–噪声比 $q_t/r_t$ 在慢体制 $0.01$ 与快体制 $1.0$ 之间未知切换（取 $r=1$）。定义相对最优稳态误差倍率 $\mathcal{R}(\alpha;q/r)\triangleq P_{\mathrm{prior}}(\alpha)/P_{\mathrm{prior}}(\alpha^\star(q/r))$。则两体制各自的最优步长分别为
 $$
 \alpha_1^\star \approx 0.095 \quad (P_{\mathrm{prior},1}^\star \approx 0.105),\qquad
@@ -50012,7 +50013,7 @@ $$
 
 前文始终假定行为分布固定。在持续控制任务中，学到的估值一旦参与动作选择，改写步长或更新规则就会改变动作概率，进而改写智能体随后访问的整条经验轨迹分布 $p_{\boldsymbol{\eta}}(\tau)$。固定历史日志求导会完全遗漏分布偏移效应。
 
-**定理 23.3 全元梯度定理（轨迹分布耦合）**
+**定理 23.3 全元梯度定理（轨迹分布耦合；Xu 等, 2018；本课推导）**
 设轨迹 $\tau\sim p_{\boldsymbol{\eta}}(\tau)$ 由动作策略 $\pi_{\boldsymbol{\eta}}(\cdot\mid M_t)$ 与更新规则 $U_{\boldsymbol{\eta}}$ 共同生成，环境状态转移概率与初始状态分布独立于 $\boldsymbol{\eta}$，$F_{\boldsymbol{\eta}}(\tau)$ 为轨迹评价量。在公共支撑、可微且积分与求导可换序的条件下，有
 $$
 \nabla_{\boldsymbol{\eta}}\mathbb{E}_{p_{\boldsymbol{\eta}}}\!\bigl[F_{\boldsymbol{\eta}}(\tau)\bigr]
@@ -50065,7 +50066,7 @@ $$
 
 回到确定可微更新算子 $M_{t+1}=U_{\boldsymbol{\eta}}(M_t,\chi_t)$ 与独立初态 $M_0$ 情形，如何将跨步敏感度 $\mathbf{S}_t$ 与策略对数概率梯度联立成单条轨迹上的无偏在线估计器？
 
-**定理 23.4 有限期控制元梯度的因果无偏估计**
+**定理 23.4 有限期控制元梯度的因果无偏估计（本课推导）**
 设满足四项条件：① $U_{\boldsymbol{\eta}}$ 确定且可微；② 评价段 $t=0,\dots,T-1$ 内固定 $\boldsymbol{\eta}$；③ 初态 $M_0$、主奖励机制与环境转移分布均独立于 $\boldsymbol{\eta}$；④ 策略 $\pi_{\boldsymbol{\eta}}(\cdot\mid M_t)$ 公共支撑可微且满足积分求导换序。定义耦合对数概率梯度 $\boldsymbol{\psi}_t$ 与因果累计得分迹 $\mathbf{e}_t^{\mathrm{sc}}$（与全书资格迹符号体系对齐，上标 $\mathrm{sc}$ 区分于 TD 资格迹 $\mathbf{e}_t$）：
 $$
 \boldsymbol{\psi}_t \triangleq \nabla_{\boldsymbol{\eta}}\log\pi_{\boldsymbol{\eta}}(A_t\mid M_t) + \mathbf{S}_t^\top\nabla_M\log\pi_{\boldsymbol{\eta}}(A_t\mid M_t),\qquad
@@ -51308,7 +51309,7 @@ $$
 
 审视命题 24.1 的证明会发现一个直接推论：只要延拓函数族满足两条边值条件，伸缩求和就无条件成立。那么在 $L_0$ 从未到达的历史（$d_t^{L_0}(h)=0$）上更换不同的延拓，究竟改变了什么，又保持了什么不变？
 
-**命题 24.2 反事实延拓的规范等价类（Gauge Freedom）**
+**命题 24.2 反事实延拓的规范等价类（Gauge Freedom；本课推导）**
 设 $\{V_t^0(h)\}$ 满足命题 24.1 的边值条件，任取有界可测势能函数族 $\{\Phi_t(h)\}_{t=0}^T$ 满足 $\Phi_T\equiv 0$ 且 $\mathbb E[\Phi_0(H_0)]=0$（例如仅在未达区 $d_t^{L_0}(h)=0$ 上非零）。定义变换后的延拓价值 $\tilde V_t^0(h)\triangleq V_t^0(h)+\Phi_t(h)$，则对应的单步参照优势按势能差精确变换为
 $$
 \tilde A_t^0(h,a)=A_t^0(h,a)+\mathbb E_{p_{\mathcal E}}\bigl[\Phi_{t+1}(H_{t+1})\mid H_t=h,A_t=a\bigr]-\Phi_t(h),
@@ -51488,7 +51489,7 @@ $$
 
 一个站点的局部改选会同时改变该站瞬时收益与整个仓库的站间稳态访问频次。下面先给出平均奖励半马尔可夫决策过程（SMDP）下的精确性能差引理（记号对齐[第 20–21 章](https://yingwen.io/rl-course/reading/chapter-20.html)），再用三站仓库第 $60{,}000$ 步快照逐位核对。
 
-**引理 24.1 平均奖励 SMDP 占用–优势耦合**
+**引理 24.1 平均奖励 SMDP 占用–优势耦合（本课推导）**
 设单链有限 SMDP 给定旧、新高层选项策略 $\mu,\mu'$，旧策略稳态平均奖励率为 $r(\mu)$、站点差分价值为 $\tilde v_\mu$，在站点 $i$ 选用选项至 $j$ 站的优势定义为
 $$
 A_\mu(i,j)\triangleq \mathbb E\bigl[G_o - r(\mu)K_o + \tilde v_\mu(j)-\tilde v_\mu(i)\mid i,j\bigr],\qquad
@@ -51680,7 +51681,7 @@ $$
 
 当策略、价值、GVF 与世界模型等 $K$ 个功能角色共享同一有限参数向量 $\boldsymbol\theta\in\mathbb R^d$ 时，跨角色非加性首先在梯度一阶近似下表现为一个精确的预条件 Gram 矩阵条件。
 
-**命题 24.5 K 角色共享参数同步更新的单步净收益下界**
+**命题 24.5 K 角色共享参数同步更新的单步净收益下界（本课推导）**
 设 $K$ 个功能目标 $f_1,\dots,f_K:\mathbb R^d\to\mathbb R$ 各自 $L_j$-光滑，记当前梯度 $g_i\triangleq\nabla f_i(\boldsymbol\theta)$，预条件内积（Gram 矩阵元）$\mathcal G_{ij}\triangleq g_i^\top P g_j$（其中 $P\succ 0$ 为对称正定预条件矩阵）。对任意正权重同步上升更新 $\Delta\boldsymbol\theta=\alpha P\sum_{i=1}^K w_i g_i$（$\alpha>0,w_i>0$），第 $j$ 个角色的单步净收益满足下界
 $$
 f_j(\boldsymbol\theta+\Delta\boldsymbol\theta)-f_j(\boldsymbol\theta)
@@ -51727,7 +51728,7 @@ $$
 
 一阶 Gram 矩阵分析自然诱发一个直觉想法：既然负内积 $d_A^\top d_B<0$ 导致冲突，那么只要用梯度投影强行令两路更新在欧氏空间中正交（$d_A^\top d_B=0$），是否即可完全消除两部件的相互干扰？下面的二阶微扰命题揭示了一个关键反直觉事实：**欧氏正交梯度在各向异性曲率下依然会产生剧烈碰撞**。
 
-**命题 24.6 共享骨干更新的二阶非加性交叉项**
+**命题 24.6 共享骨干更新的二阶非加性交叉项（本课推导）**
 设两个模块分别对共享骨干参数 $\boldsymbol\theta\in\mathbb R^d$ 施加小步更新 $d_A,d_B\in\mathbb R^d$，光滑目标损失 $L\in C^2(\mathbb R^d)$ 的二阶 Hessian 矩阵记为 $H_L(\boldsymbol\theta)\triangleq\nabla^2 L(\boldsymbol\theta)$。记基于损失 $L$ 的二阶非加性交互项为 $I_2^L(d_A,d_B)$（注意上标 $L$ 标明其按损失口径定义，故 $I_2^L>0$ 表示损失抬升的**坏干扰**，与按回报定义的 $I_2<0$ 方向相反），则其满足
 $$
 I_2^L(d_A,d_B)\triangleq \bigl[L(\boldsymbol\theta+d_A+d_B)-L(\boldsymbol\theta)\bigr]
@@ -52136,7 +52137,7 @@ $$
 
 固定评价期限 $T$，记第 $j$ 次调度起至期限末实收的外部主回报为 $G_j\triangleq\sum_{t=t_j}^{T-1}R_{t+1}$。固定续行规则 $\sigma$，将 24.2 节有限期价值记为 $Q(I,c,m)\triangleq Q_{T-t_j}^\sigma(I,(c,m))$，依次对分配与提议取条件期望得两层价值 $V(I,c)\triangleq\sum_m s_\eta(m\mid I,c)Q(I,c,m)$ 与 $V(I)\triangleq\sum_c \rho_\eta(c\mid I)V(I,c)$。其中 $V(I,c)-V(I)$ 度量“提出候选 $c$”相对平均提议的净优势，$Q(I,c,m)-V(I,c)$ 度量“对已知候选 $c$ 执行分配 $m$”相对平均分配的净优势。
 
-**定理 24.3 两阶段元选择策略梯度定理**
+**定理 24.3 两阶段元选择策略梯度定理（本课推导）**
 作三项假设。(i) 评价段内固定元参数 $\eta$ 与底层探索规则 $\sigma$，且给定实际抽样与历史后，$\eta$ 仅通过提议规则 $\rho_\eta$ 与分配规则 $s_\eta$ 的抽样概率影响轨迹。(ii) 调度次数与单步奖励有界，$\log\rho_\eta,\log s_\eta$ 对 $\eta$ 可微且导数有界（允许交换求导与期望）。(iii) 提议基线 $\widehat V(I_j)$ 在抽样 $c_j$ 前冻结（对信息流 $\mathcal F_{t_j}$ 可测），分配基线 $\widehat V(I_j,c_j)$ 在抽样 $m_j$ 前冻结（对 $(I_j,c_j)$ 可测）。记两阶段对数概率得分为
 $$
 \psi_j^\rho\triangleq \nabla_\eta\log\rho_\eta(c_j\mid I_j),\qquad
@@ -52636,7 +52637,7 @@ $$
 
 固定环境与比较历史集合 $\mathcal H$，记旧、新状态编码映射分别为 $f^-,f^+:\mathcal H\to\mathcal Z$，希望保留的目标答案（真值或旧输出）为 $y(h)$（已固定测量单位、目标策略与时限）。
 
-**命题 24.7 状态重编码的读出保真充要条件**
+**命题 24.7 状态重编码的读出保真充要条件（本课推导）**
 在新编码 $f^+$ 上存在精确读出函数 $g^+$ 使得 $g^+(f^+(h))=y(h)$ 对一切 $h\in\mathcal H$ 成立，**当且仅当**新编码从不将目标答案不同的两段历史合并到同一状态格中：
 $$
 \exists\,g^+:\;g^+\bigl(f^+(h)\bigr)=y(h)\quad(\forall h\in\mathcal H)
@@ -53075,7 +53076,7 @@ $$
 
 判断旧估值还能否沿用，须先严格固定其回答的规划查询（选项内部策略或终止条件改写后的可识别性衔接第 21 章[变更内部策略后的选项价值与可识别性](https://yingwen.io/rl-course/reading/chapter-21.html)）。在大期限稳态近似（$n\gg K_o$，局部评估窗 $H$ 与规划尾值 $V$ 固定，$V_0\equiv 0$）下，建立动作排序稳健条件。
 
-**命题 25.1 选项评估算子与动作排序稳健条件**
+**命题 25.1 选项评估算子与动作排序稳健条件（本课推导）（选读）**
 固定启动历史、局部评估窗 $H$ 与规划尾值 $V$（$V_0\equiv 0$）。执行新版选项 $o'$ 直至自然终止或评估窗届满，截断持时记为 $K=\min(K_{o'},H)$，段内累计主奖励为 $G_K$，定义新版选项评估算子：
 $$
 \mathcal T_{o'}V \triangleq \mathbb E_{o'}\bigl[G_K + V_{H-K}(Z_{t+K})\bigr].
@@ -53120,7 +53121,7 @@ $$
 
 对已覆分支与新采分支的有限次调用，智能体在单流中常采用“边采样边判断是否定序”的数据依赖停时策略。在固定评估窗 $H$ 与尾值 $V$ 下，设第 $j$ 次合格启动时刻为 $t_j$，$\mathcal F_{t_j}$ 为启动前全部历史（含启动决定），完整结算得分为 $Y_j=G_{K_j}+V_{H-K_j}(Z_{\mathrm{end}})$。
 
-**定理 25.1 有界鞅差随时有效置信序列**
+**定理 25.1 有界鞅差随时有效置信序列（Howard 等, 2021）**
 设各次调用满足三项前提：① 启动决定在见到本次得分前完成；② 各次调用**互不重叠**（上一次完整结算后才启动下一次），保证信息流 $\mathcal F_{t_1}\subseteq\mathcal F_{t_2}\subseteq\cdots$ 嵌套，且每次结算得分在下次启动前已完全揭晓（$Y_j\in\mathcal F_{t_{j+1}}$，即 $Y_j$ 关于 $\mathcal F_{t_{j+1}}$ 可测）；③ 满足有界鞅差条件 $g_-\le Y_j\le g_+$（几乎处处成立）且 $\mathbb E[Y_j\mid\mathcal F_{t_j}]=q$（被总期限截断的轨迹不得混入完整均值估算）。分配总误报预算 $p_{\mathrm f}\in(0,1)$，对第 $m\ge 1$ 次样本切分 $p_{\mathrm f,m}=p_{\mathrm f}/[m(m+1)]$，记样本均值 $\bar Y_m=\tfrac1m\sum_{j=1}^m Y_j$，定义半宽与区间
 $$
 h_m\triangleq(g_+-g_-)\sqrt{\frac{\ln\bigl(2m(m+1)/p_{\mathrm f}\bigr)}{2m}},\qquad
@@ -53196,7 +53197,7 @@ $$
 
 对增广信念 Bellman 方程 $V_H^*(\mathfrak b_t,M_t)$ 作单步截断，即可导出全章共用的可计算**策略切换净增准则**。具体而言，仅允许在当前决策点执行一次维护操作 $u$ 获取信息 $Y$，随后按固定续行规则 $\sigma_1$ 对未来 $N$ 次决策机会作一次性策略承诺。
 
-**命题 25.2 单步截断 EVSI 精确性与下界**
+**命题 25.2 单步截断 EVSI 精确性与下界（Raiffa & Schlaifer, 1961；本课推导）（选读）**
 记当前信念下维持现行策略的最优动作为 $a_0\in\arg\max_a\mathbb E[Q(a)]$，执行维护操作 $u$ 获得反馈 $Y$ 后的更新最优动作为 $a(Y)\in\arg\max_a\mathbb E[Q(a)\mid Y]$。记单次改选的状态-动作价值净增为 $\Delta Q\triangleq Q(a(Y))-Q(a_0)$（第 $j$ 次复用对应 $\Delta Q_j$），执行 $u$ 消耗 $k_u$ 步少收的主回报代价为 $c_u$（与规划分同尺度缩放）。假设三项独立前提同时成立：① 两支面对余期内同一复用次数 $N$（可为确定整数或非负随机变量），且在给定 $(N,Y)$ 下每次复用的条件收益均值恒等，即 $\mathbb E[\Delta Q_j\mid N,Y]=\mathbb E[\Delta Q\mid Y]$；② “维持”分支不顺带泄露关于未知分支的新信息（排除对偶控制信息增益）；③ 执行 $u$ 结束后的状态访问分布与维持分支一致。在此前提下，单步截断续行 $\sigma_1$ 的净价值精确满足
 $$
 \Delta_H^{\sigma_1}(u)\;=\;\mathbb E[N]\cdot\mathrm{EVSI}(u)+\operatorname{Cov}\bigl(N,\,\mathbb E[\Delta Q\mid Y]\bigr)-c_u,
@@ -53246,7 +53247,7 @@ Q_n^\sigma(M,u)=\mathbb E\Big[\sum_{k=1}^{k_u}R_{t+k}+V_{n-k_u}^\sigma(M_{t+k_u}
 $$
 并涵盖控制论中的**对偶控制**（dual control，Feldbaum，1960），即同一动作既产生即时主奖励又压缩后验不确定性。对于单步 EVSI，其非负性与严格正性拥有完全精确的凸几何充要刻画。
 
-**定理 25.2 EVSI 凸性与策略翻转充要条件**
+**定理 25.2 EVSI 凸性与策略翻转充要条件（本课推导）**
 设各动作的真实价值向量为 $q_a$，定义信念空间上的最优价值上包络 $g(\mathfrak b)\triangleq\max_a\langle \mathfrak b, q_a\rangle$ 及动作 $a$ 的最优法锥 $\mathcal C_a\triangleq\{\mathfrak b:\langle \mathfrak b,q_a\rangle=g(\mathfrak b)\}$。令观测 $Y$ 诱导的后验信念为 $\mathfrak b'=\mathcal B(\mathfrak b,Y)$（由全期望律满足鞅恒等式 $\mathbb E[\mathfrak b']=\mathfrak b$）。则恒有
 $$
 \mathrm{EVSI}(u)=\mathbb E[g(\mathfrak b')]-g(\mathbb E[\mathfrak b'])\;\ge\; 0,
@@ -53385,7 +53386,7 @@ $$
 
 （图：随时有效 $e$-过程直观先导：携带初始资本 $E_0=1$，观测前按 $\mathcal F_{t-1}$-可测押注 $\lambda_t\in[0,1/\mu_0]$ 构造非负超鞅 $E_t=E_{t-1}[1+\lambda_t(Y_t-\mu_0)]\ge 0$；零假设 $H_0$ 下任意停时触及 $1/\alpha_{\mathrm{sig}}$ 的概率严格不超过 $\alpha_{\mathrm{sig}}$，与固定样本 $p$ 值在持续窥视下的误报崩溃形成本质分野。）
 
-**定理 25.3 Ville 不等式（随时有效检验根基）**
+**定理 25.3 Ville 不等式（Ville, 1939；Ramdas 等, 2023）**
 设 $\{E_t\}_{t\ge 0}$ 为定义 25.3 中满足 $E_0=1$ 且在 $H_0$ 下为非负超鞅的 $e$-过程。对任意几乎处处有限停时 $T_{\mathrm{stop}}$ 有 $\mathbb E_P[E_{T_{\mathrm{stop}}}]\le 1$。若允许 $T_{\mathrm{stop}}=+\infty$，约定 $E_\infty\triangleq\liminf_{n\to\infty}E_n$（由非负超鞅收敛定理几乎处处存在）。对任意显著性水平 $\alpha_{\mathrm{sig}}\in(0,1)$ 与任意 $P\in H_0$，全时域一致成立：
 $$
 \Pr_P\!\Bigl(\exists\,t\ge 1:\; E_t\ge \frac{1}{\alpha_{\mathrm{sig}}}\Bigr)\;\le\;\alpha_{\mathrm{sig}}.
@@ -53428,7 +53429,7 @@ $$
 **边试边看的三种区间**
 每试一次就看一次区间，单次看的错误概率会随检视次数累积。左图是一次试走序列，横轴为试走次数（对数刻度），点线为样本均值，黑点为最新均值，三组彩线为三种区间的上下界，黑色水平线为真值 $\mu$。右图是批量运行中到第 $m$ 次为止至少漏掉过一次真值的比例，虚线为 $p_{\mathrm f}=.05$。点“试走一次”或“连续试走”推进左图，“计算过程”列出 $\bar Y$、三种半宽，以及换算成新版分数后与备选的比较。默认 $\mu=.6$、$20000$ 次运行，三条曲线到第 $1000$ 次约为 $.51$、$.09$、$.0002$，与上表在统计误差内。切到 $\mu=.9$，三种区间定序所需的次数是上表的 $4$、$21$、$68$。
 
-**命题 25.3 Kelly 押注 KL 增长最优性**
+**命题 25.3 Kelly 押注 KL 增长最优性（Kelly, 1956）（选读）**
 检验单边条件均值零假设 $H_0:\mathbb E_P[Y_j\mid\mathcal F_{j-1}]\le\mu_0$（$Y_j\in[0,1]$）对伯努利备择假设 $H_1:Y_j\stackrel{\text{i.i.d.}}{\sim}\mathrm{Bern}(\mu_1)$（$0<\mu_0<\mu_1<1$），考虑乘积押注 $e$-过程 $E_t=\prod_{j=1}^t[1+\lambda(Y_j-\mu_0)]$（满足 $0\le\lambda<1/\mu_0$，从而单步乘子严格为正且在 $H_0$ 下构成非负超鞅）。则对数财富的单步期望增长率最大值精确等于 KL 散度：
 $$
 \max_{0\le\lambda<1/\mu_0} \;\mathbb E_{\mu_1}\!\bigl[\ln\bigl(1+\lambda(Y-\mu_0)\bigr)\bigr] \;=\; D_{\mathrm{KL}}(\mu_1\|\mu_0),
@@ -53463,7 +53464,7 @@ $$
 
 必须诚实划定 SAVI 理论的当前边界。定理 25.3 的 Ville 不等式适用于任意非负超鞅。但命题 25.3 这类逐帧押注 $e$-过程的构造依赖**可预测零假设目标与有限步可结清观测**（如赌博机或外部短视界验收）。一旦尝试将 $e$-过程直接推广至持续强化学习的自举通用价值函数（GVF），会接连撞上三重结构性障碍。
 
-**命题 25.3b SAVI 推广至自举 GVF 的超鞅破缺（开放边界）**
+**命题 25.3b SAVI 推广至自举 GVF 的超鞅破缺（开放边界；本课推导）（选读）**
 考虑持续在线更新的自举 GVF 预测器 $v_{\mathbf w_t}(Z_t)\approx\mathbb E_{\pi_t}[G_t^C\mid Z_t]$，其一步 TD 误差为 $\delta_t=C_{t+1}+\Gamma_{t+1}v_{\mathbf w_t}(Z_{t+1})-v_{\mathbf w_t}(Z_t)$。在持续闭环学习中，即便零假设“模型无恶化”成立，一步 TD 误差亦不再自动构成零均值鞅差：
 $$
 \delta_t \;=\; C_{t+1}+\Gamma_{t+1}v_{\mathbf w_t}(Z_{t+1})-v_{\mathbf w_t}(Z_t)
@@ -53584,7 +53585,7 @@ B_{\mathrm{ver}}\;\triangleq\;\frac{I(Y_{\mathrm{ext}};\,R_{\mathrm{true}}\mid H
 $$
 核心困难在于：只要 $\rho>0$，挑选噪声就会线性渗入验收评分；而外部独立校准又受限于稀疏验证带宽 $B_{\mathrm{ver}}$。
 
-**命题 25.4 相关赢家诅咒与候选池极值增长**
+**命题 25.4 相关赢家诅咒与候选池极值增长（本课推导）（选读）**
 在上述相关挑选模型中，假设噪声零均值（$\mathbb E[e_i]=\mathbb E[e_i']=0$），且挑中索引 $i^*=\arg\max_{1\le i\le K} b_i$（包括任何平局破除规则所用随机性）与验收独立残差 $\{e_i'\}_{i=1}^K$ 相互独立（从而 $\mathbb E[e_i'\mathbf 1\{i^*=i\}]=0$）。则验收者的期望高估偏差严格满足：
 $$
 \mathbb E\bigl[y_{i^*}-v_{i^*}^*\bigr]\;=\;\rho\,\mathbb E[e_{i^*}].
@@ -53707,7 +53708,7 @@ $$
 
 当真实奖励与代理奖励的切空间夹角 $\theta$ 未知时，KL 信任球仍能锁住最坏偏离幅度；与此同时，外部不可篡改验证带宽 $B_{\mathrm{ver}}$ 从信息论上硬性决定了发现代理偏移的最小时间延迟。
 
-**定理 25.5b Pinsker 偏离界与稀疏验证带宽延迟下界**
+**定理 25.5b Pinsker 偏离界与稀疏验证带宽延迟下界（本课推导）（选读）**
 采用归一化状态—动作占用分布 $d^\pi$ 定义回报 $J_{\mathrm t}(\pi)\triangleq\langle R_{\mathrm t},d^\pi\rangle$ 与 $J_{\mathrm p}(\pi)\triangleq\langle R_{\mathrm p},d^\pi\rangle$（若采用非归一化折扣总回报，下式右端须乘 $(1-\gamma)^{-1}$），设代理与真实单步奖励之差一致有界 $|R_{\mathrm p}(s,a)-R_{\mathrm t}(s,a)|\le\Delta_{\max}$，且 $d^\pi\ll d^{\pi_0}$（KL 散度取自然对数，不满足绝对连续时右端为 $+\infty$）。则对任意策略 $\pi$ 相对参考锚点 $\pi_0$，代理—真实偏差的变化量受占用度量 KL 散度控制：
 $$
 \bigl|(J_{\mathrm t}-J_{\mathrm p})(\pi)-(J_{\mathrm t}-J_{\mathrm p})(\pi_0)\bigr|
@@ -53819,7 +53820,7 @@ $$
 
 为此，本章确立独立验证的结构性公理。
 
-**公理 25.1 验证器与估值器分离公理**
+**公理 25.1 验证器与估值器分离公理（本课框架约定）**
 在持续学习闭环中，参与高频策略梯度更新的内部估值器 $\hat V(s)$（或代理奖励模型 $r_{\mathrm p}$）承受持续优化压力。作为面向晋升、早停与回滚裁决的**结构性架构分离准则**，针对**有限容量、存在非单调保序失真（可利用代理漏洞）或含有限样本估计噪声**的独立验证器 $V_{\mathrm{ver}}$，须与训练梯度保持**物理零反传隔离**：
 $$
 \nabla_{\boldsymbol\theta} J_{\mathrm{train}} \;\perp\; V_{\mathrm{ver}}
@@ -53889,7 +53890,7 @@ $$
 
 下面给出预提交验证门控抑制多代累积技能污染的定量概率界。
 
-**定理 25.5c RRSI 预提交验证门控抑制累积技能污染的概率界**
+**定理 25.5c RRSI 预提交验证门控抑制累积技能污染的概率界（本课推导）（选读）**
 考虑经历 $K$ 代递归自改进的持续学习器。第 $k\in\{1,\dots,K\}$ 代候选 $c_k$ 及其退化事件 $H_{0,k}: J_{\mathrm t}(M_{k-1}\cup\{c_k\}) \le J_{\mathrm t}(M_{k-1})$ 在本代验证启动前锁定（$\mathcal F_0^{(k)}$-可测），由独立外部验证器 $B_{\mathrm{ver}}$ 执行随时有效预提交 $e$-过程检验并分配裂项预算 $\alpha_{\mathrm{sig},k} = \frac{\alpha_{\mathrm{sig}}}{k(k+1)}$（$\sum_{k=1}^\infty \alpha_{\mathrm{sig},k} = \alpha_{\mathrm{sig}}$）。假设非负可积财富满足 $E_0^{(k)}\le 1$ 及退化事件上的掩码条件超鞅不等式
 $$
 \mathbb E\bigl[\mathbf 1_{H_{0,k}}E_t^{(k)}\mid\mathcal F_{t-1}^{(k)}\bigr]\;\le\;\mathbf 1_{H_{0,k}}E_{t-1}^{(k)}
@@ -54081,7 +54082,7 @@ van der [Laan 与 Kallus（2025）](https://arxiv.org/abs/2512.23694)的原始�
 
 Murphy 分解中的 $\mathrm{Res}$ 与定理 25.6b 中的细化误差衡量的是**预测**层面能否更准；在记忆容量受限的持续学习器中，决定是否把历史特征 $X$ 写入共享**决策**状态 $Z_t$，必须检验它对动作选择的**局部控制价值 $\Delta_z$**。
 
-**命题 25.5 局部控制价值与多动作分辨力必要条件**
+**命题 25.5 局部控制价值与多动作分辨力必要条件（本课推导）（选读）**
 固定旧状态 $z$ 合并的历史类及有限可行动作（或选项）集 $\mathcal A$。对行动前可由历史递推出的候选特征 $X$，记条件规划分为 $\bar G_a(x)\triangleq\mathbb E[G\mid z,X=x,a]$，各动作自身的分辨力为 $\mathrm{Res}_a(X)\triangleq\mathrm{Var}(\bar G_a(X)\mid z)$。暂不计槽位代价，定义历史特征 $X$ 的**局部控制价值**：
 $$
 \Delta_z\;\triangleq\;\mathbb E_X\Bigl[\max_{a\in\mathcal A}\bar G_a(X)\Bigr]\;-\;\max_{a\in\mathcal A}\mathbb E_X\bigl[\bar G_a(X)\bigr]\;\ge\; 0.
@@ -54323,7 +54324,7 @@ $$
 
 单条经验流在一次机会上仅实现 $G=G^D$ 中的一支。在看到 $(I,c)$ 后，学习器以受界离开 $0,1$ 的真实倾向分 $\pi\triangleq\Pr(D=1\mid I,c)\in[\epsilon,1-\epsilon]$ 独立随机抽签（记估计倾向分为 $\hat\pi$），并在抽签前固定两支的事前预测基线 $\hat d_1(I,c),\hat d_0(I,c)$。由此构造的**双重稳健（Doubly Robust, DR / AIPW）延迟标签**同时实现了双重无偏保障与极限方差缩减。
 
-**命题 25.6 DR 估计量的双重稳健性偏差恒等式**
+**命题 25.6 DR 估计量的双重稳健性偏差恒等式（Jiang & Li, 2016；Lean 已核）**
 在无干涉假设（SUTVA）与随机化条件独立（条件于 $(I,c)$，抽签 $D\in\{0,1\}$ 与潜在回报 $(G^1,G^0)$ 独立）下，设真实倾向与事前可测的估计倾向均一致远离端点（$\pi,\hat\pi\in[\epsilon,1-\epsilon]$，$\epsilon>0$；也可在严格正重叠 $0<\pi,\hat\pi<1$ 几乎必然的前提下直接要求相关加权项与 $Y^{\mathrm{DR}}$ 可积，注意该条件严格弱于倾向一致远离端点，二者并不等价——且仅逐点 $0<\hat\pi<1$ 不足以保证一阶矩有限，如 $\hat\pi=U\sim\mathrm{Unif}(0,1)$ 时 $\int_0^1 (2u)^{-1}\,\mathrm du=\infty$），且潜在回报与事前可测基线 $\hat d_1,\hat d_0$ 可积。观测 $G=G^D$，定义双重稳健延迟标签（令 $\hat d_1=\hat d_0=0$ 即退化为裸逆概率加权 IPS 标签）：
 $$
 Y^{\mathrm{DR}}\;\triangleq\;\hat d_1-\hat d_0+\frac{D}{\hat\pi}(G-\hat d_1)-\frac{1-D}{1-\hat\pi}(G-\hat d_0).
@@ -54353,7 +54354,7 @@ $$
 
 （图：命题 25.6 双重稳健（DR）双分支加权结构：按倾向分 $\pi$ 与 $1-\pi$ 随机分配练习与暂缓分支，结合事前基线 $\hat d_1,\hat d_0$ 与逆概率残差校正，使期望偏差呈乘积误差形式，倾向分与基线二者居一准确即保无偏。）
 
-**定理 25.8 DR 估计量的精确条件方差与最优基线**
+**定理 25.8 DR 估计量的精确条件方差与最优基线（Jiang & Li, 2016；本课推导）（选读）**
 在 SUTVA 与有限二阶矩（$\mathbb E[(G^a)^2\mid I,c]<\infty$）前提下，设抽签 $D$ 给定 $(I,c)$ 与潜在回报 $(G^1,G^0)$ 条件独立，且学习器精确知晓并保存自身抽签概率 $\hat\pi=\pi\in(0,1)$。记两支潜在回报的条件方差为 $\sigma_a^2\triangleq\mathrm{Var}(G^a\mid I,c)$，事前基线偏置为 $u_a\triangleq\mu_a-\hat d_a$（$a\in\{0,1\}$）。则 DR 标签的条件方差精确分解为“不可约环境方差下界”与“基线偏置完全平方项”之和：
 $$
 \begin{aligned}
@@ -54492,7 +54493,7 @@ $$
 
 评判写入域 $r$ 相对暂缓 $0$ 是否真的提升主回报，须依托第 24 章第 24.2 节[性能差分恒等式](https://yingwen.io/rl-course/reading/chapter-24.html)在单笔写入上的精确特化。从同一写入前快照与可见历史 $h_0$ 出发，记新写法分支第 $t$ 步的历史分布为 $d_t^r$，两分支在历史 $h$ 下诱导的动作选择概率为 $\pi_t^r(a\mid h)$ 与 $\pi_t^0(a\mid h)$。置 $V_T^0\equiv 0$，递推参照状态-动作价值 $Q_t^0(h,a)=\mathbb E[R_{t+1}+V_{t+1}^0(H_{t+1})\mid H_t=h,A_t=a]$ 与 $V_t^0(h)=\sum_a\pi_t^0(a\mid h)Q_t^0(h,a)$。其切换语义为时刻 $t$ 选动作 $a$ 后连同内部记忆一并切回参照 $0$ 直至期限 $T$（参见第 17 章[状态-动作价值](https://yingwen.io/rl-course/reading/chapter-17.html)），并记参照优势 $A_{0,t}(h,a)\triangleq Q_t^0(h,a)-V_t^0(h)$。
 
-**命题 25.7 写入域切换的全程回报差恒等式**
+**命题 25.7 写入域切换的全程回报差恒等式（本课推导）（选读）**
 在有限期 $T$ 下，设两写入分支从**共同初始外部历史分布 $d_0$** 出发，共用环境反馈分布与可行动作集。内部写入机制差异全部体现于外部可见历史 $H_t$ 上的动作策略 $\pi_t^r(a\mid H_t)$，且参照续行在 $d_t^r$ 支集上良定义。则写入方案 $r\in\{P,\mathrm{Sh},D\}$ 相对暂缓 $0$ 的全程主回报差精确满足：
 $$
 \begin{aligned}
@@ -54544,7 +54545,7 @@ $$
 $$
 对一般非线性网络，一步更新 $\Delta\boldsymbol\psi=-\alpha g_q$ 使任意另一损失 $\ell_j$ 产生一阶偏移 $-\alpha\nabla_{\boldsymbol\psi}\ell_j^\top g_q$（即 NTK 核耦合）。
 
-**推论 25.7a 四域写入 0/P/Sh/D 定量最优判据**
+**推论 25.7a 四域写入 0/P/Sh/D 定量最优判据（本课推导）（选读）**
 设记忆容量上限 $B_{\mathrm{mem}}$ 的拉格朗日影子价格为 $\lambda_{\mathrm{mem}}\ge 0$，各候选域均满足硬容量约束，唯有开辟正交分组支路 $D$ 需支付增量槽位机会成本 $\lambda_{\mathrm{mem}}\Delta B_D\ge 0$。记分组 $D$ 与共享 $\mathrm{Sh}$ 通过规划可见性兑现的共同控制切换净增为 $\Delta J_{\text{规划切换}}(D)$，共享写入 $\mathrm{Sh}$ 经非零内积额外引入的跨任务正向迁移收益与跨读出误翻转损失分别为 $\Delta J_{\text{正迁移}}(\mathrm{Sh})$ 与 $\Delta J_{\text{误翻转}}(\mathrm{Sh})$。则在拉格朗日净目标 $\mathcal L(r)\triangleq J_T^r-\lambda_{\mathrm{mem}}\Delta B_r$ 下，严格占优的充要判据为：
 $$
 \begin{aligned}
@@ -54627,7 +54628,7 @@ $$
 
 在非平稳长流中，当某项曾学得的选项或低秩模块暂时退出当前活跃域时，应立即删除覆盖，还是将其置入**域门控休眠（domain-gated hibernation）**以备旧域回归时零代价唤醒？同时，若要在共享慢权重上施加二阶曲率保护（如 EWC，[Kirkpatrick 等，*PNAS* 2017](https://doi.org/10.1073/pnas.1611835114)），应当计算何种 Fisher 信息矩阵？这两项判断在现代持续学习中尤为关键。
 
-**推论 25.7b 域门控版本休眠留存准则**
+**推论 25.7b 域门控版本休眠留存准则（本课推导）（选读）**
 在单一维护周期内，设旧模块复现概率为 $p\in[0,1]$，复现时相对从零重学的条件平均净增益为 $D>0$。记两方案相同的存储机会成本为 $c>0$，共享参数空间内对活跃任务的跨任务干扰代价为 $M\ge 0$。则共享活跃留存严格优于删除须满足 $pD>c+M$。引入**域门控版本休眠**将非活跃模块与当前梯度物理隔离后，$M\to 0$，安全留存门槛放宽至：
 $$
 pD \;>\; c + M \;\xrightarrow{\;M\to 0\;}\; pD \;>\; c.
@@ -54900,7 +54901,7 @@ $$
 
 将本节的物理安全屏障、随时有效漂移统计监控、5+2 只读诊断总线与滞回优先级仲裁整合为单步实时执行的系统闭环。在给出算法前，先形式化只读隔离总线阻断二阶监控博弈的核心性质。
 
-**命题 25.9 Stop-Grad 物理只读总线的在线梯度零污染性**
+**命题 25.9 Stop-Grad 物理只读总线的在线梯度零污染性（本课推导）（选读）**
 设持续学习器的策略与表征参数为 $\boldsymbol\theta_t$，每步主损失为 $\mathcal L_{\mathrm{CRL}}(\boldsymbol\theta_t)$。在此之外，5+2 诊断探针 $\mathbf m_t = \Phi(\mathrm{sg}[\mathbf h_t],\, \mathrm{sg}[\delta_t],\, \mathrm{sg}[\hat v_t])$ 经自动微分截断算子 $\mathrm{sg}[\cdot]$ 构造（前向恒等赋值 $\mathrm{sg}[\mathbf z]=\mathbf z$，反向传播声明为零线性映射 $\mathrm{VJP}_{\mathrm{sg}}\equiv\mathbf 0$）。同时要求监控标量回到 $\boldsymbol\theta_t$ 的每条反传路径均经该截断节点（无隐式可变状态旁路），且不作为可微正则项并入 $\mathcal L_{\mathrm{CRL}}$。则任意由 $\mathbf m_t$ 派生的辅助监控函数 $\mathcal J(\mathbf m_t)$ 在自动微分计算图上对 $\boldsymbol\theta_t$ 的梯度贡献恒为零：
 $$
 \widehat\nabla_{\boldsymbol\theta_t}^{\mathrm{AD}}\,\mathcal J(\mathbf m_t) \;=\; \mathbf 0,
@@ -55169,7 +55170,7 @@ $$
 h_m=\sqrt{\frac{\ln\bigl(2m(m+1)/p_{\mathrm f}\bigr)}{2m}}.
 $$
 
-**定理 25.10 非平稳漂移叠加界**
+**定理 25.10 非平稳漂移叠加界（本课推导）（选读）**
 设当前目标条件均值为 $\vartheta_*$。若能依据外部变化速率上限保证历史平均漂移满足 $\frac{1}{m}\sum_{i=1}^m|\vartheta_i-\vartheta_*|\le d_m$（例如每步漂移上限 $\bar d$、调用时刻 $t_i$ 时取 $d_m=\min\bigl(1,\bar d\sum_{i=1}^m(t_*-t_i)/m\bigr)$），则由三角不等式，当前真值 $\vartheta_*$ 的随时有效置信区间扩宽为：
 $$
 \vartheta_*\;\in\;\Bigl[\max(0,\;\bar Y_m-h_m-d_m),\;\min(1,\;\bar Y_m+h_m+d_m)\Bigr].
@@ -55220,7 +55221,7 @@ $$
 
 何时能把旧候选上学到的效用读出直接复用于全新生成的候选程序 $x'$？精确判据取决于冻结编码空间中的条件期望映射是否保持不变。
 
-**定理 25.11 跨机会分布迁移的精确超额风险**
+**定理 25.11 跨机会分布迁移的精确超额风险（本课推导）（选读）**
 在旧、新两种机会分布下冻结同一编码 $Z=f_\vartheta(I,c)$，记条件均值 $m_{\mathrm{old}}(z)\triangleq\mathbb E_{\mathrm{old}}[\Delta\mid Z=z]$ 与 $m_{\mathrm{new}}(z)\triangleq\mathbb E_{\mathrm{new}}[\Delta\mid Z=z]$。假设 $\Delta$ 在旧、新机会分布下均平方可积，且已选定在新支集上可测并在新分布下平方可积（$\mathbb E_{\mathrm{new}}[m_{\mathrm{old}}(Z)^2]<\infty$）的旧条件均值版本 $m_{\mathrm{old}}$。注意仅要求各自方差有限且同支集，仍可因重尾令跨分布平方风险发散。则用旧读出替代理想新读出多付的平方风险精确等于：
 $$
 \mathbb E_{\mathrm{new}}\bigl[(\Delta-m_{\mathrm{old}}(Z))^2-(\Delta-m_{\mathrm{new}}(Z))^2\bigr]
@@ -55688,7 +55689,7 @@ $$
 **单流 CRN 工程安全屏障：相关性自检与留一控制变量回退**
 在存在行动塑流与内生切换的持续环境中，绝不可默认假设 CRN 必然降方差。标准工程纪律要求在配对运行期间实时监控两臂样本配对相关系数 $\hat\rho_{\mathrm{CRN}}$。一旦因轨迹失步或机制切换导致 $\hat\rho_{\mathrm{CRN}} < 0.20$，须立刻放弃配对降方假设，退回保守独立抽样区间。亦可改用上文 26.1.2 节不依赖协方差符号的**留一控制变量法（LOO-CV）**，保持有限样本无偏并渐近降噪（极小样本下仍须留意斜率估计方差）。
 
-**非复位在线学习中的策略遗憾（Policy Regret）与日志回放失效。** 为什么不能只跑基线 $L_0$ 一段全生命期，再把 $L$ 放到 $L_0$ 的历史日志上回放？原因既有经验层面的动作覆盖缺口（第 6 章 6.7 节与第 12 章 12.1 节要求行为策略对目标动作有正概率），更有因果层面的遗憾定义分歧。在无状态赌博机中，经典外部遗憾（External Regret）用 $\sum_t [r(S_t^L,A_t^{L_0})-r(S_t^L,A_t^L)]$ 衡量固定基准在学习器自身产生的历史序列上的反事实收益。但在有状态的持续世界里，智能体动作通过 $S_{t+1}=f(S_t,A_t,\xi_i,t)$ 永久改写后续状态分布，在一条轨迹上强套另一策略的动作违背因果反事实逻辑。为此，非复位在线学习理论引入了**策略遗憾（Policy Regret；[Arora, Dekel & Tewari, 2012](https://arxiv.org/abs/1206.6400)）**：
+**非复位在线学习中的策略遗憾与日志回放失效。** 为什么不能只跑基线 $L_0$ 一段全生命期，再把 $L$ 放到 $L_0$ 的历史日志上回放？原因既有经验层面的动作覆盖缺口（第 6 章 6.7 节与第 12 章 12.1 节要求行为策略对目标动作有正概率），更有因果层面的遗憾定义分歧。在无状态赌博机中，经典外部遗憾（External Regret）用 $\sum_t [r(S_t^L,A_t^{L_0})-r(S_t^L,A_t^L)]$ 衡量固定基准在学习器自身产生的历史序列上的反事实收益。但在有状态的持续世界里，智能体动作通过 $S_{t+1}=f(S_t,A_t,\xi_i,t)$ 永久改写后续状态分布，在一条轨迹上强套另一策略的动作违背因果反事实逻辑。为此，非复位在线学习理论引入了**策略遗憾（Policy Regret；[Arora, Dekel & Tewari, 2012](https://arxiv.org/abs/1206.6400)）**：
 
 **非复位策略遗憾（Policy Regret；Arora, Dekel & Tewari 2012）**
 对同一外生分布与资源预算下的学习器 $L$ 与参照学习器 $L_0$，**非复位策略遗憾**定义为两者各自自洽诱导的完整轨迹总回报之差：
@@ -56350,7 +56351,7 @@ $$
 
 **不同意见**　有人主张用序贯检验：一对一对地跑，实证依据够了就停，平均所需的全生命期更少。全生命期昂贵的世界适合这种做法。代价是停止规则必须事前固定，并按序贯检验或 26.2.9 节置信序列的方法计算区间；看到结果再决定是否多跑几对，会使显著性失真。
 
-**命题 26.1 多算法全排序的 Holm–Bonferroni 样本膨胀**
+**命题 26.1 多算法全排序的 Holm–Bonferroni 样本膨胀（Holm, 1979；本课推导）**
 在 $M$ 种候选算法之间执行两两成对比较（共 $K\triangleq\binom{M}{2}=\frac{M(M-1)}{2}$ 对比较）：
 1. **无分布误报控制**：只要各真零假设对应的边际 $p$ 值有效，Holm–Bonferroni 步降校正即严格保证族错误率 $\mathrm{FWER}\le\alpha$。
 2. **次高斯联合功效充分运行数**：若各算法独立运行 $N$ 条全生命期，配对差具有统一次高斯代理方差 $\sigma_\Delta^2$，且全部待分辨配对的真实间隙满足 $|\mu_{ij}|\ge\delta_{\mathrm{gap}}>0$，则同时以 $\alpha/K$ 控误报、以 $\beta/K$（或对相邻 $M-1$ 对取 $\beta/(M-1)$）控联合漏检，达到全排序联合功效 $\ge 1-\beta$ 的充分每算法运行数为
@@ -56438,7 +56439,7 @@ $$
   $$
   （其中 $q_\alpha(R)$ 为回报分布的下 $\alpha$ 分位数，如 $\alpha=0.05$ 或 $0.10$），以及受限马尔可夫决策过程（CMDP）下的**硬安全约束违约率** $\Pr(\text{发生不可逆损伤/撕裂})$，作为并行指标或一票否决门槛。
 
-**3. 算力匹配扩展前沿（Compute-Matched Pareto Frontier）与防数据污染控制。**
+**3. 算力匹配扩展前沿与防数据污染控制。**
 - **沿预算维度绘制帕累托前沿**：由于不同学习器的试探开销 $C$ 与后期斜率不同，在单一固定预算点 $\kappa=(T, B_{\mathrm{mem}}, B_{\mathrm{comp}})$（其中单步计算预算 $B_{\mathrm{comp}}\equiv C_{\mathrm{step}}$）上谁胜谁负，往往取决于该点落在两条曲线回本交点的左侧还是右侧。标准评测流程应沿 $T$、$B_{\mathrm{mem}}$ 与 $B_{\mathrm{comp}}$ 扫描，实测绘制 **Compute-Matched Pareto 前沿与交叉回本曲线**。
 - **预训练基础模型的防数据污染机制（Contamination Control）**：当学习器的初始记忆 $\nu_M$ 来自大型预训练基础模型时，静态公开基准极易落入预训练语料，导致将“预训练记忆激活”误判为“部署期在线学习”。评测流程须引入**动态参数化新题生成器**并设置冻结权重对照与污染检测探针。
 
@@ -56671,7 +56672,7 @@ $$
 
 配对全生命期差给出了比较量。它能否反映部署中的学习，取决于环境是否具备部署期学习能够产生控制价值的必要结构。
 
-**定理 26.7 部署期学习产生控制价值的必要条件**
+**定理 26.7 部署期学习产生控制价值的必要条件（本课推导，Lean 已核）**
 在有限期、有限动作设定下，仅当过去交互所得的历史经验能在未来余期的至少某一决策点打破无记忆静态策略的动作一致最优性时，历史依赖策略（及部署期持续学习）才具有严格正的控制价值。具体而言，至少须存在某一当前观测 $o$（含时刻信息 $t$），使得不存在对全部以正概率可达该 $(t,o)$ 的历史 $h$ 共同最优的单一动作（即 $\bigcap_h\arg\max_a Q_t^*(h,o,a)=\emptyset$；特别地，当最优动作无并列时表现为两段历史最优动作不同；若历史空间连续，则上述逐点正概率条件须改为几乎处处版本）。若在每个 $(t,o)$ 处均存在对全部可达历史共同最优的单一动作，则预测变准也无法改善控制，不依赖历史的马尔可夫策略即可达优。（注：须区分**信息记忆价值**与**部署期参数学习效果**——“新规律会重现”并非历史策略具有正价值的必要条件，例如首步观察公平比特、末步见恒定观测并猜测该比特后终止，单次记忆即可带来正收益而无需同一决策重现；若基准旨在检验部署期参数或规律学习而非单次记忆，则常额外要求可辨别规律在余期重现。）
 
 **完整证明：定理 26.7（部署期学习产生控制价值的必要条件）**
@@ -57103,7 +57104,7 @@ $$
 
 将“测一次并整理成知识”（净收益 $nq_{\mathrm{comp}}D-c-C$）分别与不学、每次重测和仅存日志重推三类基线的期望净收益作差移项，即可得到知识形成必须同时满足的三项必要上界：
 
-**命题 26.2 知识形成优势的三项必要上界**
+**命题 26.2 知识形成优势的三项必要上界（本课推导）**
 在最小持续世界 $(n,q_{\mathrm{comp}},q_{\mathrm{test}},q_{\mathrm{raw}},D,c,C,\rho)$ 中，分别记编译后知识准确率、每次重测准确率与原始日志重推准确率为 $q_{\mathrm{comp}},q_{\mathrm{test}},q_{\mathrm{raw}}$（允许三者存在差异，常见情形为 $q_{\mathrm{test}}=q_{\mathrm{raw}}$）。整理成知识严格胜过无记忆先验、每次重测与留日志重推三类基线，当且仅当一次性整理代价 $C$ 同时满足
 $$
 C \;<\; \min\!\Bigl\{\;\underbrace{n\bigl(q_{\mathrm{comp}}-\tfrac12\bigr)D-c}_{\text{胜无记忆先验}},\;\underbrace{(n-1)\,c+n(q_{\mathrm{comp}}-q_{\mathrm{test}})D}_{\text{胜每次重测}},\;\underbrace{n\rho+n(q_{\mathrm{comp}}-q_{\mathrm{raw}})D}_{\text{胜留日志重推}}\;\Bigr\}.
@@ -57383,7 +57384,7 @@ $c^*$ 恰是无记忆做法的盈亏临界点：**一次估计值单独看刚好
 
 **大世界五类固有失真与跨越非传递循环的操作性评测准则。** 受限学习器在开放大世界中永久面临五类固有失真：历史 $\to$ 主观状态（续学信息丢失，第 18 章）、单流 $\to$ 预测价值（条件数放大噪声，第 16、19 章）与世界 $\to$ 选项模型（值等价压缩在漂移下生盲区，第 20–21 章）。其余两类来自更新几何与物理时钟（思考耗时折损收益，第 17、22 章），以及代理 $\to$ 外部回报（稀疏 $B_{\mathrm{ver}}$ 诱发 Goodhart 退化，第 25 章）。正因如此，无纪律追加外存或局部修补极易引发块级遗忘与冲突工作流反转（实证见 Chen 等，2026，[arXiv:2610.25858](https://arxiv.org/abs/2610.25858)）。极端情形下，这更会演变为“修好任务 B 却破坏任务 A”的**非传递循环**。
 
-**命题 26.3 跨越非传递循环实现跨期正复利的操作性评测准则**
+**命题 26.3 跨越非传递循环实现跨期正复利的操作性评测准则（本课推导）**
 为在连续部署周期 $k=1,2,\dots$ 中检验持续学习器 $L$ 是否跨越非传递振荡并呈现跨期正复利，本课采用如下三项操作性评测准则（各项均须同步报告统计不确定性）：
 $$
 \begin{aligned}
@@ -58035,7 +58036,7 @@ Rule 110 是一维元胞自动机：一行格子每一拍按自身与左右两�
 - [Sutton 与 Barto，《Reinforcement Learning: An Introduction》第 2 版第 10.3 节](http://incompleteideas.net/book/the-book-2nd.html)“Average Reward: A New Problem Setting for Continuing Tasks”：平均奖励与差分值的教科书定义，26.2 节把 $D_z^Y$ 折成长期率、读指示多停一步扣去 $5/8$，用的都是这套记号。
 - Patterson、Neumann、M. White 与 A. White，[*Empirical Design in Reinforcement Learning*](https://jmlr.org/papers/v25/23-0183.html)，*JMLR* 25(318): 1–63（2024）：63 页权威实证方法论手册，系统建立中位数与容忍区间、去最大化偏见算法（Algorithm F.3）、校准基线、配对差分、SAC vs DDPG 重评与实证谬误清单，对应 26.2 节实证方法论四部曲。
 - Machado、Bellemare、Talvitie、Veness、Hausknecht 与 Bowling，[*Revisiting the Arcade Learning Environment: Evaluation Protocols and Open Problems for General Agents*](https://doi.org/10.1613/jair.5699)（*JAIR* 61: 523–562，2018；[arXiv:1709.06009](https://arxiv.org/abs/1709.06009)）：重新规范 ALE 评测协议，引入粘性动作（sticky actions）消除确定性开环记忆、剔除失命终止人工信号并厘清训练期回报与离线快照口径分歧，对应 26.2.7 与 26.3.2 节。
-- Jordan、A. White、Castro da Silva、M. White 与 Thomas，*Position: Benchmarking is Limited in Reinforcement Learning Research*（ICML 2024，[arXiv 2406.16241v1](https://arxiv.org/abs/2406.16241v1)）：普查显示 $91\%$ 论文依赖基准排名并证明可靠排序需每对数百至数千次独立运行，确立假设驱动的科学检验（Scientific Testing）正交范式，对应 26.2 节。
+- Jordan、A. White、Castro da Silva、M. White 与 Thomas，*Position: Benchmarking is Limited in Reinforcement Learning Research*（ICML 2024，[arXiv 2406.16241v1](https://arxiv.org/abs/2406.16241v1)）：普查显示 $91\%$ 论文依赖基准排名并证明可靠排序需每对数百至数千次独立运行，确立假设驱动的科学检验正交范式，对应 26.2 节。
 - Vandergrift、Elelimy 与 M. White，*Position: RL Researchers Need to Distinguish Between Solving Simulators and Using Simulators as a Proxy*（ICML 2026，[arXiv:2606.28433](https://arxiv.org/abs/2606.28433)）：严正二分“求解仿真器”与“将仿真器作为部署代理”，剖析并行化、重置、网格调参与离线冻结回放四类混淆并倡议论文意图声明，对应 26.3 节与 26.2 节。
 - Tang、Xiong、Hakhverdyan、Patterson、Adkins、He、Elelimy、Panahi、M. White 与 A. White，*Forager: a lightweight testbed for continual learning with partial observability in reinforcement learning*（*RLJ* 2026，[arXiv:2605.01131](https://arxiv.org/abs/2605.01131)）：恒定内存二维环面测试床，证实部分可观测下在线状态构造（RTU-PPO）优先于单纯可塑性缓解，对应 26.3 节与本章补充阅读基准卡。
 - Bloor、Torraca、Sandoval、Ahmed、M. White、Mercangöz、Tsay、Del Rio Chanona 与 Mowbray，*PC-Gym: Benchmark environments for process control problems*（*Computers & Chemical Engineering* 204，Art. 109363，2025；[arXiv 2410.22093v4](https://arxiv.org/abs/2410.22093v4)）：将 CSTR、多级萃取塔、结晶器与四容水箱等非线性化工过程控制、约束违约率 $P_{\mathrm{violation}}$ 与 NMPC Oracle 引入 RL 评测，对应本章补充阅读基准卡及[第 14 章](https://yingwen.io/rl-course/reading/chapter-14.html)、[第 19 章](https://yingwen.io/rl-course/reading/chapter-19.html)。
@@ -58053,8 +58054,8 @@ Rule 110 是一维元胞自动机：一行格子每一拍按自身与左右两�
 - Javed 与 Sutton，[*The Big World Hypothesis and its Ramifications for Artificial Intelligence*](https://khurramjaved.com/papers/the_big_world_hypothesis.pdf)（Finding the Frame Workshop，RLC 2024）：提出世界远大于智能体时学习器须持续取舍；怎样在基准中单独操纵这一条件，仍待设计。对应 26.3 节的大世界对照。
 - Dohare 等，[*Loss of plasticity in deep continual learning*](https://doi.org/10.1038/s41586-024-07711-7)，*Nature* 632（2024），以及 Abbas、Zhao、Modayil、White 与 Machado，[*Loss of Plasticity in Continual Deep Reinforcement Learning*](https://arxiv.org/abs/2303.07507)（CoLLAs 2023）：长序列上标准深度网络逐渐失去学习能力，并给出维持可塑性的办法；可塑性的损失怎样计入全程回报，仍要按配对全生命期检验。
 - Blackwell，[*Equivalent Comparisons of Experiments*](https://doi.org/10.1214/aoms/1177729032)，*Annals of Mathematical Statistics* 24（1953）：一个实验对所有决策问题都不差于另一个，当且仅当后者是它的加噪版本；取得观测信号的代价与学会使用观测信号的代价不在其中。对应 26.2 节接口信息序的讨论。
-- Law 与 Kelton，[《Simulation Modeling and Analysis》](https://www.averill-law.com/simulation-book/)（第 3 版，2000）及 Glasserman，[《Monte Carlo Methods in Financial Engineering》](https://doi.org/10.1007/978-0-387-21617-1)（2004）：共同随机数（CRN）单调耦合方差缩减定理、事件对齐耦合与控制变量法（Control Variates）的经典仿真统计教材，对应 26.1 节配对耦合理论。
-- Arora、Dekel 与 Tewari，[*Online Bandit Learning Against an Adaptive Adversary: from Regret to Policy Regret*](https://arxiv.org/abs/1206.6400)（ICML 2012）：有状态非复位环境中的策略遗憾（Policy Regret）与切换代价理论，统一解释了 26.1 节记录回放失效与全程配对计分。
+- Law 与 Kelton，[《Simulation Modeling and Analysis》](https://www.averill-law.com/simulation-book/)（第 3 版，2000）及 Glasserman，[《Monte Carlo Methods in Financial Engineering》](https://doi.org/10.1007/978-0-387-21617-1)（2004）：共同随机数（CRN）单调耦合方差缩减定理、事件对齐耦合与控制变量法的经典仿真统计教材，对应 26.1 节配对耦合理论。
+- Arora、Dekel 与 Tewari，[*Online Bandit Learning Against an Adaptive Adversary: from Regret to Policy Regret*](https://arxiv.org/abs/1206.6400)（ICML 2012）：有状态非复位环境中的策略遗憾与切换代价理论，统一解释了 26.1 节记录回放失效与全程配对计分。
 - Howard，[*Information Value Theory*](https://doi.org/10.1109/tssc.1966.300074)，*IEEE Transactions on Systems Science and Cybernetics* 2（1966），以及 Kakade 与 Langford，[*Approximately Optimal Approximate Reinforcement Learning*](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/KakadeLangford-icml2002.pdf)（ICML 2002）：决策信息价值（VoI）与性能差引理（PDL），对应 26.2 节单次观测优势 $17/8$ 向稳态每步增益 $17/24$ 的严格推导。
 - Imbens 与 Rubin，[《Causal Inference for Statistics, Social, and Biomedical Sciences》](https://doi.org/10.1017/CBO9781139025751)（2015）：逆概率加权与无干扰前提（SUTVA），对应 26.2 节算法 26.1 的无偏条件及单一不可重置轨迹下的违约分析。
 - Le Cam，[*Convergence of Estimates Under Dimensionality Restrictions*](https://doi.org/10.1214/aos/1193342380)，*Annals of Statistics* 1（1973），以及 Tsybakov，[《Introduction to Nonparametric Estimation》](https://doi.org/10.1007/b13794)（2009）：两点法（Le Cam）与 Fano 信息论极小极大下界，将 26.2 节接口全变差与 KL 散度定量转化为最小交互样本量下界。
@@ -58088,7 +58089,7 @@ Rule 110 是一维元胞自动机：一行格子每一拍按自身与左右两�
 某投稿论文宣称提出了一种“面向真实世界非平稳部署的通用持续强化学习算法”，其实验包含四项做法。第一，在 GPU 上并行开启 $256$ 个仿真副本运行 $10^7$ 交互步；第二，反复重置仿真器，在完整 $10^7$ 步上对 $200$ 组超参数做网格搜索，仅保留平均分最高的一组。第三，训练期间每 $5\times 10^5$ 步冻结策略权重，另开独立重置副本跑 $20$ 条离线测试轨迹绘制学习曲线。第四，拿该曲线对比另一篇论文在单流无重置设定下报告的在线回报。
 
 1. **逐条诊断方法论混淆。** 对照 26.3 节 [Vandergrift 等（ICML 2026）](https://arxiv.org/abs/2606.28433)与 26.2 节 [Mesbahi 等（ICML 2025）](https://proceedings.mlr.press/v267/mesbahi25a.html)，指出上述实验触犯了哪四类核心混淆或泄漏错误，并说明每一处如何系统性扭曲“面向真实持续部署”的科学主张。
-2. **重写合规的意图声明与改造方案。** 若作者坚持维持“真实世界持续部署代理”这一研究目标，请替其撰写一段完整的**意图声明（Declaration of Intent）**，并给出可执行改造细则。方案须明确交互并行度 $n$、重置限制、**$k$-百分比调参方案**（取 $k=1\%\text{–}5\%$ 的具体步数窗口与锁定规则）、在线累积主指标，以及与算法 26.2 衔接的配对评测与独立预算报告要求。
+2. **重写合规的意图声明与改造方案。** 若作者坚持维持“真实世界持续部署代理”这一研究目标，请替其撰写一段完整的**意图声明**，并给出可执行改造细则。方案须明确交互并行度 $n$、重置限制、**$k$-百分比调参方案**（取 $k=1\%\text{–}5\%$ 的具体步数窗口与锁定规则）、在线累积主指标，以及与算法 26.2 衔接的配对评测与独立预算报告要求。
 
 *提示*。(1) 分别触犯四项错误：① 并行副本混淆（$n=256$ 并行采样掩盖 $n=1$ 单流下的墙钟降速、UTD 失配与算力–样本权衡，且跨范式与单流基线不公平对比）。② 全生命期调参泄漏（在 $100\%$ 完整周期上反复重置扫 $200$ 组超参等价于“窥视测试集”，触发致盲效应与严重赢家诅咒）。③ 离线冻结评估回放混淆（屏蔽探索失分与恢复代价）；④ 未区分“求解仿真器”与“仿真器即代理”。(2) 改造方案须声明“仿真器仅作部署代理”，强制 $n=1$ 单环境无特权重置流，仅允许在总步数 $10^7$ 的前 $1\%\text{–}5\%$（$10^5\text{–}5\times 10^5$ 步）独立开发流中选参并永久锁定。随后取消冻结回放主曲线，改报从第 $1$ 步起计的全程累积与平均回报 $J_T(L)$ 及配对差 $\Delta_i$，并单独公布前段调参消耗的独立总步数。
 
@@ -58096,7 +58097,7 @@ Rule 110 是一维元胞自动机：一行格子每一拍按自身与左右两�
 某研究团队提出了一种针对部分可观测持续环境的新算法 $A$，希望验证“$A$ 相比标准 PPO 与 L2-Init，主要通过更有效的在线状态构造而非单纯可塑性保护来提升性能”。团队原计划在 $10$ 个 Atari 游戏上各跑 $5$ 次独立运行，汇报均值 $\pm$ 单个标准误（$1\text{-SE}$），并在表格中按总均值将 $A$ 排在第一名。
 
 1. **批判原基准排榜方案的三处统计缺陷。** 结合 [Jordan 等（ICML 2024）](https://arxiv.org/abs/2406.16241)与 [Patterson 等（*JMLR* 2024）](https://jmlr.org/papers/v25/23-0183.html)，逐项回答三问。(a) 为何 $5$ 次独立运行在多峰与重尾 RL 分布下极易漏检坏模态，且 $1\text{-SE}$ 严重欠覆盖？(b) 为何仅凭 $10$ 个游戏 $\times\ 5$ 次运行的平均分排名在统计上无法确认谁是第一名？(c) 即使 $A$ 在混合多任务总分上略高，为何端到端总分无法验证“状态构造 vs 可塑性保护”的机理假设？
-2. **设计可证伪的科学检验（Scientific Testing）与稳健统计流程。** 参照 26.2 节实证方法论四部曲与本章补充阅读的 Forager / PC-Gym 原型，重新设计一份完整实验方案。方案须写明：① 受控诊断环境与自变量操纵（如可调 FOV 的 Forager 生态区，或带约束扰动的 PC-Gym CSTR）；② 机理级诊断指标（如仿照双目标四房间测 $\|v_\pi-v_*\|_2$，或测 $P_{\mathrm{violation}}(\pi)$、冻结更新 vs 继续更新差、有效秩 $\mathrm{srank}_\delta$）。③ 双向校准基线（随机基线与 Search / NMPC Oracle）；④ 超参数去最大化偏见（Algorithm F.3 或独立验证流）；⑤ 稳健分布报告（中位数与容忍区间、$10{,}000$ 次百分位自助法区间与配对差分）。
+2. **设计可证伪的科学检验与稳健统计流程。** 参照 26.2 节实证方法论四部曲与本章补充阅读的 Forager / PC-Gym 原型，重新设计一份完整实验方案。方案须写明：① 受控诊断环境与自变量操纵（如可调 FOV 的 Forager 生态区，或带约束扰动的 PC-Gym CSTR）；② 机理级诊断指标（如仿照双目标四房间测 $\|v_\pi-v_*\|_2$，或测 $P_{\mathrm{violation}}(\pi)$、冻结更新 vs 继续更新差、有效秩 $\mathrm{srank}_\delta$）。③ 双向校准基线（随机基线与 Search / NMPC Oracle）；④ 超参数去最大化偏见（Algorithm F.3 或独立验证流）；⑤ 稳健分布报告（中位数与容忍区间、$10{,}000$ 次百分位自助法区间与配对差分）。
 
 *提示*。(1)(a) [Patterson 等（2024）](https://jmlr.org/papers/v25/23-0183.html)在 PuddleWorld DQN 上证明双峰分布下跑 $10$ 次仍有约 $60\%$ 概率漏掉坏模态，$5$ 次风险更高，且 $10$ 次运行时 $1\text{-SE}$ 仅约对应 $50\%$ 置信区间。(1)(b) [Jordan 等（2024）](https://arxiv.org/abs/2406.16241)表明可靠跨环境排榜往往需每对数百至数千次独立运行，无统计捷径；(1)(c) 端到端回报混杂了探索、表示、可塑性与超参巧合。(2) 诊断方案可在 Forager 中扫描 FOV 尺寸并设“冻结参数仅更新隐状态 vs 继续更新权重”对照，联合监测回报（以随机与 Search Oracle 归一化校准）、与理想状态价值之差或有效秩 $\mathrm{srank}_\delta$。随后锁定等量调参预算并用独立测试运行（或 Algorithm F.3）消除最大化偏见，最终汇报中位数与容忍区间、配对差分及 $10{,}000$ 次百分位自助法置信区间。
 
