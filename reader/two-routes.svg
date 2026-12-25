@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="375" viewBox="0 0 880 375" role="img" aria-labelledby="title desc">
+<title id="title">冰面取鱼：左路一步得一条，右路两步得四条</title>
+<desc id="desc">企鹅在同一起点选路，左路一步结束，右路第一步经过空冰面，第二步才收到四条鱼。</desc>
+<defs>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0.15" y2="1">
+    <stop offset="0%" stop-color="#DBEAFE"/>
+    <stop offset="55%" stop-color="#BFDBFE"/>
+    <stop offset="100%" stop-color="#93C5FD"/>
+  </linearGradient>
+  <linearGradient id="iceTop" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="100%" stop-color="#EFF6FF"/>
+  </linearGradient>
+  <linearGradient id="iceEdge" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#CBD5E1"/>
+    <stop offset="100%" stop-color="#93C5FD"/>
+  </linearGradient>
+  <linearGradient id="fishBody" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F59E0B"/>
+    <stop offset="100%" stop-color="#D97706"/>
+  </linearGradient>
+  <symbol id="fish" viewBox="0 0 60 34">
+    <path d="M2 7 L14 14 Q29 1 48 11 Q55 15 58 17 Q48 30 29 28 Q19 27 14 20 L2 28 L6 17 Z"
+          fill="url(#fishBody)" stroke="#92400E" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M18 13 Q32 6 44 12" fill="none" stroke="#FEF3C7" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M39 12 Q35 17 39 22" fill="none" stroke="#92400E" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="47.5" cy="15.2" r="2.1" fill="#1E293B"/>
+    <circle cx="48.2" cy="14.6" r="0.7" fill="#FFFFFF"/>
+  </symbol>
+  <symbol id="penguin" viewBox="0 0 76 98">
+    <path d="M25 87 Q15 94 7 91 Q9 85 23 82 M40 85 Q52 87 58 91 Q52 96 34 91"
+          fill="#D97706" stroke="#92400E" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M21 23 Q21 6 38 4 Q53 3 58 16 L56 32 Q52 38 56 51 Q66 76 53 86 Q36 97 19 83 Q8 71 13 52 Q17 39 21 23 Z"
+          fill="#1E293B" stroke="#0F172A" stroke-width="1.6"/>
+    <path d="M42 26 Q52 24 54 20 Q58 30 50 36 Q49 44 54 55 Q60 75 48 84 Q37 90 27 77 Q19 59 31 44 Z"
+          fill="#FFFFFF"/>
+    <path d="M20 40 Q25 33 29 41 Q29 56 10 69 Q6 69 11 60 Z"
+          fill="#334155" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M54 17 Q66 17 72 22 L54 25 Z"
+          fill="#F59E0B" stroke="#92400E" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="48" cy="14" r="2.8" fill="#FFFFFF"/>
+    <circle cx="49" cy="14" r="1.4" fill="#0F172A"/>
+  </symbol>
+  <symbol id="foot" viewBox="0 0 16 14">
+    <path d="M1 10 Q1 7 5 6 L6 2 L9 5 L12 1 L12 6 L15 5 Q16 8 9 12 Q4 14 1 10Z" fill="currentColor"/>
+  </symbol>
+</defs>
+
+<g font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">
+  <!-- Soft academic-blue arctic ocean backdrop -->
+  <path d="M16 196 Q30 144 126 128 Q228 104 306 102 Q396 76 462 100 Q560 66 666 94 Q818 96 862 162 Q886 222 798 248 Q696 262 612 254 Q524 276 412 266 Q296 258 228 272 Q92 276 26 232 Q4 218 16 196 Z"
+        fill="url(#ocean)" stroke="#93C5FD" stroke-width="1.4"/>
+  <!-- Subtle water ripples -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+    <path d="M56 238 Q88 244 122 240"/>
+    <path d="M742 232 Q782 236 818 224"/>
+    <path d="M524 88 Q560 80 598 86"/>
+  </g>
+
+  <!-- Ice floe 3D bevel edge -->
+  <path d="M36 198 Q46 164 114 148 Q170 132 230 138 Q276 132 324 112 Q370 94 408 124 Q456 138 492 118 Q542 94 584 106 Q632 118 672 120 Q742 112 794 134 Q836 150 850 174 L836 206 Q772 232 698 218 Q628 212 566 234 Q502 256 424 246 Q366 236 294 246 Q214 260 150 242 Q82 232 36 212 Z"
+        transform="translate(0 9)" fill="url(#iceEdge)" stroke="#94A3B8" stroke-width="1.3"/>
+  <!-- Ice floe top snow surface -->
+  <path d="M36 198 Q46 164 114 148 Q170 132 230 138 Q276 132 324 112 Q370 94 408 124 Q456 138 492 118 Q542 94 584 106 Q632 118 672 120 Q742 112 794 134 Q836 150 850 174 L836 206 Q772 232 698 218 Q628 212 566 234 Q502 256 424 246 Q366 236 294 246 Q214 260 150 242 Q82 232 36 212 Z"
+        fill="url(#iceTop)" stroke="#BFDBFE" stroke-width="1.5"/>
+
+  <!-- Subtle crystalline ice cracks -->
+  <g stroke="#CBD5E1" stroke-width="1.3" stroke-linecap="round" fill="none">
+    <path d="M156 236 l13 -10 -5 -8 m5 8 l13 -3"/>
+    <path d="M642 214 l9 -9 -4 -6 m4 6 l14 -2"/>
+    <path d="M376 115 l8 10 -2 6 m2 -6 l9 2"/>
+  </g>
+
+  <!-- Subtle dashed guide arcs -->
+  <path d="M352 188 Q276 172 188 164" fill="none" stroke="#FCA5A5" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M392 192 Q528 170 718 166" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-dasharray="5 5"/>
+
+  <!-- Left route footprints (muted crimson) -->
+  <g transform="translate(332,186) rotate(-158)" color="#DC2626"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(296,178) rotate(-164)" color="#DC2626"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(256,172) rotate(-168)" color="#DC2626"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(216,166) rotate(-172)" color="#DC2626"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+
+  <!-- Right route footprints (academic blue) -->
+  <g transform="translate(414,191) rotate(-4)" color="#1D4ED8"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(458,185) rotate(-8)" color="#1D4ED8"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(502,178) rotate(-8)" color="#1D4ED8"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(572,170) rotate(-6)" color="#1D4ED8"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(618,166) rotate(0)" color="#1D4ED8"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(664,167) rotate(5)" color="#1D4ED8"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+  <g transform="translate(706,169) rotate(6)" color="#1D4ED8"><use href="#foot" x="-7" y="-6" width="14" height="12"/></g>
+
+  <!-- Step-1 intermediate waypoint on right route -->
+  <circle cx="538" cy="175" r="5.5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+
+  <!-- Start marker + Penguin + Fish -->
+  <ellipse cx="368" cy="195" rx="18" ry="5" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <use href="#penguin" x="337" y="110" width="62" height="86"/>
+  <use href="#fish" x="112" y="146" width="66" height="38"/>
+  <use href="#fish" x="734" y="130" width="48" height="27"/>
+  <use href="#fish" x="784" y="143" width="48" height="27"/>
+  <use href="#fish" x="723" y="162" width="48" height="27"/>
+  <use href="#fish" x="777" y="175" width="48" height="27"/>
+
+  <!-- Crisp orthogonal leader lines -->
+  <g fill="none" stroke="#64748B" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M134 134 L120 96 L88 96"/>
+    <path d="M760 122 L774 96 L816 96"/>
+    <path d="M538 183 L558 268 L576 268"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="34" y="54" text-anchor="start" font-size="24" font-weight="700" fill="#B91C1C">左路 · 第 1 步</text>
+  <text x="36" y="82" text-anchor="start" font-size="19" font-weight="500" fill="#475569">收获 1 条，终止</text>
+
+  <text x="844" y="54" text-anchor="end" font-size="24" font-weight="700" fill="#1D4ED8">右路 · 第 2 步</text>
+  <text x="842" y="82" text-anchor="end" font-size="19" font-weight="500" fill="#475569">收获 4 条，终止</text>
+
+  <!-- Clean white badge for Step 1 · 0 fish (zero border collision!) -->
+  <rect x="576" y="252" width="142" height="30" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="647" y="273" text-anchor="middle" font-size="17.5" font-weight="600" fill="#1D4ED8">第 1 步 · 0 条</text>
+
+  <text x="368" y="222" text-anchor="middle" font-size="17" font-weight="600" fill="#1E293B">起点</text>
+
+  <text x="440" y="324" text-anchor="middle" font-size="22.5" font-weight="600" fill="#1E293B">每条鱼记 1 分，离开起点后只能沿所选路线前进。</text>
+  <text x="440" y="356" text-anchor="middle" font-size="17.5" font-weight="400" fill="#475569">鱼的位置和每一步的奖励固定；折扣因子决定晚一步得分的权重。</text>
+</g>
+</svg>

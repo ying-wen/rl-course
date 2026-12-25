@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>强化学习交互式动画课 · 强化学习：问题、方法与持续学习智能体</title><meta name="description" content="温颖的强化学习课程，共 26 章，分表格方法、近似与现代智能体、持续强化学习三部分。配有基础、进阶、总览三套课件，连续阅读稿，交互动画，以及含形式化证明覆盖的强化学习研究地图。"><meta name="author" content="温颖"><link rel="canonical" href="https://yingwen.io/rl-course/lessons/lesson.html"><meta property="og:type" content="article"><meta property="og:site_name" content="强化学习：问题、方法与持续学习智能体"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="强化学习交互式动画课 · 强化学习：问题、方法与持续学习智能体"><meta property="og:description" content="温颖的强化学习课程，共 26 章，分表格方法、近似与现代智能体、持续强化学习三部分。配有基础、进阶、总览三套课件，连续阅读稿，交互动画，以及含形式化证明覆盖的强化学习研究地图。"><meta property="og:url" content="https://yingwen.io/rl-course/lessons/lesson.html"><meta property="og:image" content="https://yingwen.io/rl-course/assets/og-cover.webp"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="强化学习交互式动画课 · 强化学习：问题、方法与持续学习智能体"><meta name="twitter:description" content="温颖的强化学习课程，共 26 章，分表格方法、近似与现代智能体、持续强化学习三部分。配有基础、进阶、总览三套课件，连续阅读稿，交互动画，以及含形式化证明覆盖的强化学习研究地图。"><meta name="twitter:image" content="https://yingwen.io/rl-course/assets/og-cover.webp"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="lib/rl-morph-engine.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://yingwen.io/rl-course/lessons/lesson.html#webpage","url":"https://yingwen.io/rl-course/lessons/lesson.html","name":"强化学习交互式动画课","description":"温颖的强化学习课程，共 26 章，分表格方法、近似与现代智能体、持续强化学习三部分。配有基础、进阶、总览三套课件，连续阅读稿，交互动画，以及含形式化证明覆盖的强化学习研究地图。","inLanguage":"zh-CN","author":{"@id":"https://yingwen.io/#person"},"isPartOf":{"@id":"https://yingwen.io/rl-course/#book"},"dateModified":"2026-12-25T19:52:16+08:00","image":"https://yingwen.io/rl-course/assets/og-cover.webp","isAccessibleForFree":true,"breadcrumb":{"@id":"https://yingwen.io/rl-course/lessons/lesson.html#breadcrumb"},"@type":["WebPage","LearningResource"],"learningResourceType":"阅读稿"},{"@type":"BreadcrumbList","@id":"https://yingwen.io/rl-course/lessons/lesson.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"强化学习：问题、方法与持续学习智能体","item":"https://yingwen.io/rl-course/"},{"@type":"ListItem","position":2,"name":"强化学习交互式动画课","item":"https://yingwen.io/rl-course/lessons/lesson.html"}]},{"@type":"Book","@id":"https://yingwen.io/rl-course/#book","name":"强化学习：问题、方法与持续学习智能体","url":"https://yingwen.io/rl-course/","author":{"@id":"https://yingwen.io/#person"},"inLanguage":"zh-CN"},{"@type":"WebSite","@id":"https://yingwen.io/rl-course/#website","name":"强化学习：问题、方法与持续学习智能体","url":"https://yingwen.io/rl-course/","inLanguage":"zh-CN","author":{"@id":"https://yingwen.io/#person"}},{"@type":"Person","@id":"https://yingwen.io/#person","name":"温颖","alternateName":"Ying Wen","url":"https://yingwen.io","affiliation":{"@type":"CollegeOrUniversity","name":"上海交通大学人工智能学院","alternateName":"Shanghai Jiao Tong University, School of Artificial Intelligence","url":"https://soai.sjtu.edu.cn/"},"sameAs":["https://orcid.org/0000-0003-1247-2382","https://scholar.google.com/citations?user=_A1CxG8AAAAJ","https://github.com/ying-wen","https://dblp.org/pid/41/4203-1.html"]}]}</script></head>
+<body>
+<h1 id="sr-h1" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">强化学习交互式动画课</h1>
+<div id="rlm-app"></div>
+<script src="lib/katex/katex.min.js"></script>
+<script src="lib/rl-morph-engine.js"></script>
+<script>
+(function () {
+  const qs = new URLSearchParams(window.location.search);
+  const raw = qs.get("ch") || "01";
+  const num = Math.max(1, Math.min(26, parseInt(String(raw).replace(/^ch/i, ""), 10) || 1));
+  const id = "ch" + String(num).padStart(2, "0");
+  const sc = document.createElement("script");
+  sc.src = "chapters/" + id + ".js";
+  sc.onload = function () { window.RLMorph.mountByQuery(); };
+  sc.onerror = function () {
+    document.getElementById("rlm-app").innerHTML =
+      '<div style="padding:40px;font-size:15px;">章节动画脚本加载失败（' + id + '），请返回 <a href="index.html">全部 26 章动画书架</a>。</div>';
+  };
+  document.body.appendChild(sc);
+})();
+</script>
+</body>
+</html>
